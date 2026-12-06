@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0b2545;
+  --navy: #0b2545;
+  --navy-mid: #163a5f;
+  --teal: #1b7a74;
+  --teal-soft: #bce4da;
+  --orange: #e87a14;
+  --gold: #f7c948;
+  --paper: #fdfbf5;
+  --muted: #3b556e;
+  --line: #d4e4df;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 4% 8%, rgba(82, 178, 164, 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 96% 14%, rgba(247, 178, 52, 0.16), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.7;
+  user-select: none;
+}
+
+/* Signature Watercolor Theme Surfaces (Teal -> Sunlit Cream -> Golden Saffron) */
+.mss-theme-hero {
+  background-color: #fff8df;
+  background-image:
+    radial-gradient(ellipse 52% 85% at 6% 52%, rgba(27, 122, 116, 0.42), transparent 68%),
+    radial-gradient(ellipse 46% 80% at 24% 25%, rgba(123, 200, 184, 0.38), transparent 65%),
+    radial-gradient(ellipse 50% 88% at 94% 62%, rgba(232, 108, 20, 0.44), transparent 68%),
+    radial-gradient(ellipse 48% 82% at 76% 24%, rgba(250, 198, 58, 0.46), transparent 66%),
+    linear-gradient(108deg, #9dd8cb 0%, #dcf2ea 24%, #fff9e3 50%, #ffe38e 78%, #f49b2c 100%);
+}
+
+.mss-theme-ribbon {
+  background-image: linear-gradient(
+    96deg,
+    #b6e3d8 0%,
+    #def3ec 22%,
+    #fff7d6 50%,
+    #ffdf85 78%,
+    #f6ad3c 100%
+  );
+}
+
+.mss-theme-panel {
+  background-image: linear-gradient(
+    125deg,
+    #e2f4ef 0%,
+    #fffdf2 48%,
+    #ffeab8 100%
+  );
+}
+
+.mss-theme-canvas {
+  background-color: #fdfbf5;
+  background-image:
+    radial-gradient(ellipse 60% 35% at 0% 0%, rgba(82, 178, 164, 0.11), transparent 65%),
+    radial-gradient(ellipse 60% 35% at 100% 6%, rgba(246, 173, 60, 0.13), transparent 65%);
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"],
+.allow-copy {
+  user-select: text !important;
+}
+
+h1, h2, h3, .serif-marathi {
+  font-family: 'Noto Serif Devanagari', serif;
+}
+
+.font-shree {
+  font-family: 'Rozha One', 'Yatra One', 'Noto Serif Devanagari', serif;
+  letter-spacing: -0.015em;
+}
+
+.font-yatra {
+  font-family: 'Yatra One', cursive, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Standard scrollbar handling */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  header, footer, nav, .no-print {
+    display: none !important;
+  }
+  #appointment-letter-sheet {
+    box-shadow: none !important;
+    border: 2px solid #d4af37 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 25px !important;
+  }
+  .vacancy-report-page {
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+  }
+}
+
+/* Professional lightweight GPU-composited animations (transform & opacity only) */
+@keyframes mhsFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mhsFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mhs-tab-enter {
+  animation: mhsFadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mhs-modal-enter {
+  animation: mhsFadeIn 0.18s ease-out both;
+}
+
+.mhs-stagger-1 {
+  animation: mhsFadeSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) 0.03s both;
+}
+.mhs-stagger-2 {
+  animation: mhsFadeSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) 0.07s both;
+}
+.mhs-stagger-3 {
+  animation: mhsFadeSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) 0.11s both;
+}
+.mhs-stagger-4 {
+  animation: mhsFadeSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.mhs-card-interactive {
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+  will-change: transform;
+}
+
+.mhs-card-interactive:hover {
+  transform: translate3d(0, -3px, 0);
+}
+
+.mhs-card-interactive:active {
+  transform: translate3d(0, 0, 0) scale(0.99);
+}
+
+.mhs-btn-press {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mhs-btn-press:active {
+  transform: scale(0.97);
+}
+
+@keyframes mhsPulseGlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+.mhs-pulse-glow {
+  animation: mhsPulseGlow 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mhs-tab-enter,
+  .mhs-modal-enter,
+  .mhs-stagger-1,
+  .mhs-stagger-2,
+  .mhs-stagger-3,
+  .mhs-stagger-4,
+  .mhs-pulse-glow {
+    animation: none !important;
+  }
+  .mhs-card-interactive,
+  .mhs-btn-press {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+.admin-panel {
+  user-select: text !important;
+}
+
+.admin-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(239, 178, 75, 0.45) transparent;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(239, 178, 75, 0.35);
+  border-radius: 9999px;
+}
+
+.admin-sidebar-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(239, 178, 75, 0.65);
+}

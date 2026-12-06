@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="मराठा सेवा संघ अधिकृत मानचिन्ह">
+  <defs>
+    <!-- Curved path for inner slogan: मराठा तितुका मेळवावा -->
+    <path id="sloganArc" d="M 118,200 A 82,82 0 1,1 282,200" fill="none"/>
+    <!-- Curved path for bottom magenta ribbon: मराठा सेवा संघ -->
+    <path id="ribbonTextArc" d="M 78,340 Q 200,295 322,340" fill="none"/>
+  </defs>
+
+  <!-- 1. Official Vibrant Yellow Rounded-Square Base -->
+  <rect x="4" y="4" width="392" height="392" rx="46" ry="46" fill="#F8D200"/>
+
+  <!-- 2. Outer Royal Blue Circular Ring -->
+  <circle cx="200" cy="186" r="154" fill="#0068A9"/>
+
+  <!-- 3. Seven Crisp Yellow Radial Spokes Dividing the 8 Principles -->
+  <g stroke="#F8D200" stroke-width="5.5" stroke-linecap="butt">
+    <!-- Angles measured from 12 o'clock (top = -90deg):
+         Segments span from 166 deg to 374 deg (~208 deg total across 8 segments = 26 deg each)
+         Dividers at: -168, -142, -116, -90, -64, -38, -12 degrees (in standard math angles where 0=right, -90=top) -->
+    <!-- Spoke between सेवा & स्नेह (-165 deg) -->
+    <line x1="200" y1="186" x2="50" y2="146"/>
+    <!-- Spoke between स्नेह & कर्म (-140 deg) -->
+    <line x1="200" y1="186" x2="82" y2="87"/>
+    <!-- Spoke between कर्म & ज्ञान (-115 deg) -->
+    <line x1="200" y1="186" x2="135" y2="46"/>
+    <!-- Spoke between ज्ञान & क्रीडा (-90 deg, straight top) -->
+    <line x1="200" y1="186" x2="200" y2="30"/>
+    <!-- Spoke between क्रीडा & श्रद्धा (-65 deg) -->
+    <line x1="200" y1="186" x2="265" y2="46"/>
+    <!-- Spoke between श्रद्धा & शक्ती (-40 deg) -->
+    <line x1="200" y1="186" x2="318" y2="87"/>
+    <!-- Spoke between शक्ती & कृषी (-15 deg) -->
+    <line x1="200" y1="186" x2="350" y2="146"/>
+  </g>
+
+  <!-- 4. Eight White Devanagari Values on the Blue Ring -->
+  <g fill="#FFFFFF" font-family="'Noto Sans Devanagari', 'Nirmala UI', sans-serif" font-weight="800" font-size="22" text-anchor="middle" dominant-baseline="middle">
+    <!-- 1. सेवा (left, ~180 deg) -->
+    <text transform="translate(74, 186) rotate(-90)">सेवा</text>
+    <!-- 2. स्नेह (~-152 deg) -->
+    <text transform="translate(88, 126) rotate(-63)">स्नेह</text>
+    <!-- 3. कर्म (~-127 deg) -->
+    <text transform="translate(122, 85) rotate(-38)">कर्म</text>
+    <!-- 4. ज्ञान (~-102 deg) -->
+    <text transform="translate(172, 62) rotate(-13)">ज्ञान</text>
+    <!-- 5. क्रीडा (~-78 deg) -->
+    <text transform="translate(228, 62) rotate(13)">क्रीडा</text>
+    <!-- 6. श्रद्धा (~-53 deg) -->
+    <text transform="translate(278, 85) rotate(38)">श्रद्धा</text>
+    <!-- 7. शक्ती (~-28 deg) -->
+    <text transform="translate(312, 126) rotate(63)">शक्ती</text>
+    <!-- 8. कृषी (right, ~0 deg) -->
+    <text transform="translate(326, 186) rotate(90)">कृषी</text>
+  </g>
+
+  <!-- 5. Inner Pale Green Circle -->
+  <circle cx="200" cy="186" r="100" fill="#CCE89B" stroke="#0068A9" stroke-width="2"/>
+
+  <!-- 6. Inner Curved Slogan: मराठा तितुका मेळवावा -->
+  <text fill="#0B3B2B" font-family="'Noto Serif Devanagari', 'Noto Sans Devanagari', serif" font-weight="900" font-size="23.5" letter-spacing="0.5">
+    <textPath href="#sloganArc" startOffset="50%" text-anchor="middle">मराठा तितुका मेळवावा</textPath>
+  </text>
+
+  <!-- 7. Official Clasped Handshake with White Cuffs & Gold Cufflinks -->
+  <g stroke="#1D1A16" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Left White Shirt Cuff -->
+    <polygon points="135,193 169,202 158,243 125,233" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+    <circle cx="147" cy="227" r="4" fill="#F8D200" stroke="#1D1A16" stroke-width="1.8"/>
+
+    <!-- Right White Shirt Cuff -->
+    <polygon points="265,193 231,202 242,243 275,233" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/>
+    <circle cx="253" cy="227" r="4" fill="#F8D200" stroke="#1D1A16" stroke-width="1.8"/>
+
+    <!-- Left Hand Palm & Wrist -->
+    <path d="M 167,204 C 178,200 192,199 205,204 L 234,218 C 239,221 238,228 232,230 L 226,232 C 230,235 227,242 220,242 L 214,242 C 216,246 211,250 205,248 L 198,246 C 197,250 191,252 186,249 L 159,238 Z" fill="#F4C59C"/>
+
+    <!-- Right Hand Overlapping Palm & Thumb -->
+    <path d="M 233,204 C 220,198 202,196 190,203 C 183,207 183,214 190,216 C 197,218 205,213 212,216 L 235,234 L 241,238 Z" fill="#F7D1AE"/>
+
+    <!-- Interlocking Fingers Detail (Bottom Left Curled Fingers) -->
+    <ellipse cx="177" cy="237" rx="5.5" ry="4" transform="rotate(-24 177 237)" fill="#F7D1AE"/>
+    <ellipse cx="185" cy="242" rx="5.5" ry="4" transform="rotate(-22 185 242)" fill="#F7D1AE"/>
+    <ellipse cx="193" cy="246" rx="5.5" ry="4" transform="rotate(-18 193 246)" fill="#F7D1AE"/>
+    <ellipse cx="201" cy="248" rx="5" ry="3.8" transform="rotate(-12 201 248)" fill="#F7D1AE"/>
+
+    <!-- Finger crease lines on right side -->
+    <path d="M 216,227 L 230,234" fill="none" stroke-width="1.8"/>
+    <path d="M 209,233 L 223,240" fill="none" stroke-width="1.8"/>
+    <path d="M 202,239 L 215,245" fill="none" stroke-width="1.8"/>
+  </g>
+
+  <!-- 8. Official Magenta-Pink Bottom Ribbon Banner -->
+  <!-- Left & Right Folded Ribbon Tails -->
+  <path d="M 20,312 L 56,302 L 62,354 L 30,368 L 42,338 Z" fill="#B50970"/>
+  <path d="M 380,312 L 344,302 L 338,354 L 370,368 L 358,338 Z" fill="#B50970"/>
+  <!-- Main Arched Magenta Ribbon -->
+  <path d="M 22,312 Q 200,256 378,312 L 368,366 Q 200,310 32,366 Z" fill="#DA0B87" stroke="#A60767" stroke-width="2"/>
+
+  <!-- 9. Bold White Marathi Title on Ribbon: मराठा सेवा संघ -->
+  <text fill="#FFFFFF" font-family="'Noto Serif Devanagari', 'Noto Sans Devanagari', sans-serif" font-weight="900" font-size="37" letter-spacing="0.5">
+    <textPath href="#ribbonTextArc" startOffset="50%" text-anchor="middle">मराठा सेवा संघ</textPath>
+  </text>
+</svg>
