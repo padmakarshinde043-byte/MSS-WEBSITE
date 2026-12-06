@@ -17,8 +17,9 @@ if (typeof window !== 'undefined') {
   // Register Service Worker for Web Push Notifications and offline caching
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
+      const baseUrl = import.meta.env.BASE_URL || '/';
       navigator.serviceWorker
-        .register('/sw.js', { scope: '/' })
+        .register(`${baseUrl}sw.js`, { scope: baseUrl })
         .catch((err) => {
           console.warn('Mahasangh Service Worker registration failed:', err);
         });

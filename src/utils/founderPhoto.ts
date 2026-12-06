@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
+import { resolvePublicUrl } from './publicUrl';
 
 const FOUNDER_PHOTO_STORAGE_KEY = 'mss_founder_photo_custom_v1';
 const FOUNDER_PHOTO_EVENT = 'mss_founder_photo_updated';
-export const DEFAULT_FOUNDER_PHOTO = '/assets/aistudio/images__5__c6222ddd.jpeg';
+export const DEFAULT_FOUNDER_PHOTO = resolvePublicUrl('/assets/aistudio/images__5__c6222ddd.jpeg');
 
 export function getSavedFounderPhoto(): string {
   try {

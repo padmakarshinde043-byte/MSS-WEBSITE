@@ -1,3 +1,5 @@
+import { resolvePublicUrl } from '../utils/publicUrl';
+
 export interface Leader {
   id?: string;
   name: string;
@@ -75,11 +77,13 @@ export interface MembershipApplication {
   welcomeEmailSent?: boolean;
 }
 
-export const MARATHA_SEVA_SANGH_ATTACHED_BANNER =
-  '/assets/aistudio/614188938_1186133247055222_572344168419358640_n_6f5cc054.jpg';
+export const MARATHA_SEVA_SANGH_ATTACHED_BANNER = resolvePublicUrl(
+  '/assets/aistudio/614188938_1186133247055222_572344168419358640_n_6f5cc054.jpg'
+);
 
-export const MARATHA_SEVA_SANGH_PDF_URL =
-  '/assets/aistudio/about-maratha-seva-sangh-marathi_ea120633.pdf';
+export const MARATHA_SEVA_SANGH_PDF_URL = resolvePublicUrl(
+  '/assets/aistudio/about-maratha-seva-sangh-marathi_ea120633.pdf'
+);
 
 // अधिकृत कक्ष / सदस्य प्रवर्ग
 export const OFFICIAL_CADRES = [
@@ -397,7 +401,7 @@ export const MEMBER_BENEFITS = [
 ];
 
 export const STATE_EXECUTIVE: Leader[] = [
-  { name: 'शिवश्री पुरुषोत्तमजी खेडेकर', role: 'संस्थापक अध्यक्ष', region: 'महाराष्ट्र राज्य (मुख्यालय अकोला)', education: 'स्थापना 1990', phone: '9800000001', photo: '/assets/aistudio/images__5__c6222ddd.jpeg', isKey: true, category: 'राज्य कार्यकारिणी' },
+  { name: 'शिवश्री पुरुषोत्तमजी खेडेकर', role: 'संस्थापक अध्यक्ष', region: 'महाराष्ट्र राज्य (मुख्यालय अकोला)', education: 'स्थापना 1990', phone: '9800000001', photo: resolvePublicUrl('/assets/aistudio/images__5__c6222ddd.jpeg'), isKey: true, category: 'राज्य कार्यकारिणी' },
   { name: 'श्री. प्रदेशाध्यक्ष', role: 'राज्याध्यक्ष', region: 'महाराष्ट्र राज्य', education: 'महाराष्ट्र राज्य', phone: '9800000002', isKey: true, category: 'राज्य कार्यकारिणी' },
   { name: 'श्री. राज्य कार्याध्यक्ष', role: 'कार्याध्यक्ष', region: 'महाराष्ट्र राज्य', education: 'महाराष्ट्र राज्य', phone: '9800000003', isKey: true, category: 'राज्य कार्यकारिणी' },
   { name: 'श्री. राज्य सरचिटणीस', role: 'राज्य सरचिटणीस', region: 'महाराष्ट्र राज्य', education: 'महाराष्ट्र राज्य', phone: '9800000004', isKey: true, category: 'राज्य कार्यकारिणी' },
@@ -461,7 +465,7 @@ export const DISTRICT_PRESIDENTS: Leader[] = [
 ];
 
 export const DEFAULT_MARGDARSHAK_SEED: Leader[] = [
-  { id: 'mg-1', name: 'शिवश्री पुरुषोत्तमजी खेडेकर', role: 'संस्थापक व मुख्य मार्गदर्शक', region: 'मुख्यालय अकोला, महाराष्ट्र', education: '', phone: '-', photo: '/assets/aistudio/images__5__c6222ddd.jpeg', category: 'मार्गदर्शक' },
+  { id: 'mg-1', name: 'शिवश्री पुरुषोत्तमजी खेडेकर', role: 'संस्थापक व मुख्य मार्गदर्शक', region: 'मुख्यालय अकोला, महाराष्ट्र', education: '', phone: '-', photo: resolvePublicUrl('/assets/aistudio/images__5__c6222ddd.jpeg'), category: 'मार्गदर्शक' },
   { id: 'mg-2', name: 'प्रा. विचारवंत कक्ष प्रमुख', role: 'मराठा विचारवंत कक्ष मार्गदर्शक', region: 'महाराष्ट्र राज्य', education: '', phone: '-', category: 'मार्गदर्शक' },
   { id: 'mg-3', name: 'श्री. इतिहास व प्रबोधन मार्गदर्शक', role: 'मराठा इतिहास व प्रबोधन कक्ष', region: 'पुणे विभाग', education: '', phone: '-', category: 'मार्गदर्शक' },
   { id: 'mg-4', name: 'डॉ. शिक्षण व साहित्य मार्गदर्शक', role: 'शिक्षण व साहित्य परिषद मार्गदर्शक', region: 'अमरावती विभाग', education: '', phone: '-', category: 'मार्गदर्शक' },

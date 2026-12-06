@@ -177,10 +177,24 @@ export function normalizeTabId(tabId: string): string {
   return ROUTE_BY_TAB.has(tabId) ? tabId : 'home';
 }
 
+function getAppBasePrefix(): string {
+  try {
+    const raw = (import.meta as unknown as { env?: { BASE_URL?: string } })?.env?.BASE_URL || '/';
+    const trimmed = raw.replace(/\/+$/, '');
+    return trimmed && trimmed !== '/' ? trimmed : '';
+  } catch {
+    return '';
+  }
+}
+
 function normalizePath(rawPath: string): string {
   const cleaned = (rawPath || '/').split('?')[0].split('#')[0].trim().toLowerCase();
   if (!cleaned || cleaned === '/') return '/';
-  const withLeadingSlash = cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+  let withLeadingSlash = cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+  const basePrefix = getAppBasePrefix().toLowerCase();
+  if (basePrefix && (withLeadingSlash === basePrefix || withLeadingSlash.startsWith(`${basePrefix}/`))) {
+    withLeadingSlash = withLeadingSlash.slice(basePrefix.length) || '/';
+  }
   return withLeadingSlash.replace(/\/+$/, '') || '/';
 }
 
@@ -266,7 +280,16 @@ export function syncBrowserUrlForTab(
       return;
     }
 
-    const nextUrl = mode === 'replace' ? `${targetPath}${window.location.search || ''}` : targetPath;
+    const basePrefix = getAppBasePrefix();
+    const fullTargetPath =
+      basePrefix
+        ? targetPath === '/'
+          ? `${basePrefix}/`
+          : `${basePrefix}${targetPath}`
+        : targetPath;
+
+    const nextUrl =
+      mode === 'replace' ? `${fullTargetPath}${window.location.search || ''}` : fullTargetPath;
     if (mode === 'replace') {
       window.history.replaceState({ tab: normalizedTab }, '', nextUrl);
     } else {

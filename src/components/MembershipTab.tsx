@@ -3,6 +3,7 @@ import {
   UserCheck, ShieldCheck, CheckCircle2, AlertCircle, Phone, Download, Search,
   Upload, Image as ImageIcon, Check, ExternalLink, Mail, CreditCard, Crop, Award
 } from 'lucide-react';
+import { resolvePublicUrl } from '../utils/publicUrl';
 import {
   ORG_DETAILS,
   MAHARASHTRA_DISTRICTS,
@@ -1529,7 +1530,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                     {/* Top Navy Header */}
                     <div className="bg-gradient-to-r from-[#09244f] via-[#133875] to-[#0b2559] px-2.5 py-2 border-b-[2.5px] border-[#d4af37] flex items-center gap-2">
                       <img
-                        src="/mss-logo.svg"
+                        src={resolvePublicUrl('/mss-logo.svg')}
                         alt="मराठा सेवा संघ मानचिन्ह"
                         className="w-9 h-9 rounded-lg border-2 border-[#eab308] bg-[#F8D200] object-contain shrink-0"
                       />

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { X, Star, CheckCircle2, Send } from 'lucide-react';
+import { resolvePublicUrl } from '../utils/publicUrl';
 import {
   FEEDBACK_CRITERIA,
   FeedbackCriterionKey,
@@ -155,7 +156,7 @@ export const WebsiteFeedbackModal: React.FC<WebsiteFeedbackModalProps> = ({
 
           <div className="pr-9 flex items-center gap-2.5">
             <img
-              src="/mss-logo.svg"
+              src={resolvePublicUrl('/mss-logo.svg')}
               alt="मराठा सेवा संघ महाराष्ट्र राज्य"
               className="w-9 h-9 rounded-lg ring-2 ring-[#FBB03B] bg-[#F8D200] object-contain shrink-0"
             />

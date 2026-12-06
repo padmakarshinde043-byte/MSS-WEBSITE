@@ -26,6 +26,7 @@ import type { jsPDF as JsPdfType } from 'jspdf';
 import QRCode from 'qrcode';
 import { OfficialMember, formatAppointedPostWithTaluka } from '../data/rkMaharashtraData';
 import { ensureMontserratFontLoaded } from '../utils/imageOptimize';
+import { resolvePublicUrl } from '../utils/publicUrl';
 
 async function loadPdfEngines() {
   const [{ jsPDF }, { default: html2canvas }] = await Promise.all([
@@ -84,21 +85,21 @@ let cachedLogoBase64: string | null = null;
 
 export async function getHedingDataUrl(): Promise<string> {
   if (cachedHedingBase64) return cachedHedingBase64;
-  const resolved = await resolveImageUrlForPdf('/mss-letterhead.svg');
+  const resolved = await resolveImageUrlForPdf(resolvePublicUrl('/mss-letterhead.svg'));
   if (resolved) cachedHedingBase64 = resolved;
   return resolved;
 }
 
 export async function getSignDataUrl(): Promise<string> {
   if (cachedSignBase64) return cachedSignBase64;
-  const resolved = await resolveImageUrlForPdf('/mss-sign.svg');
+  const resolved = await resolveImageUrlForPdf(resolvePublicUrl('/mss-sign.svg'));
   if (resolved) cachedSignBase64 = resolved;
   return resolved;
 }
 
 export async function getLogoDataUrl(): Promise<string> {
   if (cachedLogoBase64) return cachedLogoBase64;
-  const resolved = await resolveImageUrlForPdf('/mss-logo.svg');
+  const resolved = await resolveImageUrlForPdf(resolvePublicUrl('/mss-logo.svg'));
   if (resolved) cachedLogoBase64 = resolved;
   return resolved;
 }

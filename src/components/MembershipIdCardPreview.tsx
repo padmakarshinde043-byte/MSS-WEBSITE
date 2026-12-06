@@ -7,6 +7,7 @@ import {
 import { toEnglishDigits } from '../utils/formatters';
 import { getSharpLogoDataUrl } from '../services/rkPdfGenerator';
 import { ensureMontserratFontLoaded } from '../utils/imageOptimize';
+import { resolvePublicUrl } from '../utils/publicUrl';
 
 interface MembershipIdCardPreviewProps {
   app: Partial<MembershipApplication> & {
@@ -19,9 +20,9 @@ interface MembershipIdCardPreviewProps {
 
 export const MembershipIdCardPreview: React.FC<MembershipIdCardPreviewProps> = ({
   app,
-  photoFallbackUrl = '/mss-founder-avatar.svg',
+  photoFallbackUrl = resolvePublicUrl('/mss-founder-avatar.svg'),
 }) => {
-  const [sharpLogoUrl, setSharpLogoUrl] = useState<string>('/mss-logo.svg');
+  const [sharpLogoUrl, setSharpLogoUrl] = useState<string>(() => resolvePublicUrl('/mss-logo.svg'));
 
   useEffect(() => {
     ensureMontserratFontLoaded();
@@ -284,7 +285,7 @@ export const MembershipIdCardPreview: React.FC<MembershipIdCardPreviewProps> = (
         style={{ right: '3.2%', bottom: '10.1%', minWidth: '23%' }}
       >
         <img
-          src="/mss-sign.svg"
+          src={resolvePublicUrl('/mss-sign.svg')}
           alt="स्वाक्षरी"
           style={{
             height: '4.95cqw',

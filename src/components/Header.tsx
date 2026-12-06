@@ -3,6 +3,7 @@ import { ORG_DETAILS } from '../data/mahasanghData';
 import { HeaderPushBellButton } from './PushNotificationPrompt';
 import { resolveTabFromLocation } from '../utils/routes';
 import { MAIN_NAV_PAGES } from '../utils/pageNavigation';
+import { resolvePublicUrl } from '../utils/publicUrl';
 
 interface HeaderProps {
   currentTab: string;
@@ -87,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
         >
           <div className="relative">
             <img
-              src="/mss-logo.svg"
+              src={resolvePublicUrl('/mss-logo.svg')}
               alt="मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत मानचिन्ह"
               width="80"
               height="80"
