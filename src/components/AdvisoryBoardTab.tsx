@@ -10,6 +10,7 @@ import {
 } from '../data/mahasanghData';
 import { fetchDynamicLeaders } from '../services/rkFirebaseService';
 import { useFounderPhoto, DEFAULT_FOUNDER_PHOTO } from '../utils/founderPhoto';
+import { resolvePublicUrl } from '../utils/publicUrl';
 
 const DYNAMIC_LEADERSHIP_STORAGE_KEY = 'mss_dynamic_leadership_v2';
 
@@ -70,7 +71,9 @@ export const AdvisoryBoardTab: React.FC = () => {
       leader.photo === '/mss-founder-avatar.svg' ||
       leader.name.includes('पुरुषोत्तम')
         ? founderPhotoSrc
-        : leader.photo;
+        : leader.photo
+          ? resolvePublicUrl(leader.photo)
+          : leader.photo;
     return (
     <div
       key={(leader.id || leader.name) + (leader.region || '')}

@@ -633,7 +633,7 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
             </div>
           ) : (
             <div
-              onClick={() => imgUrl && setFullScreenPhoto(imgUrl)}
+              onClick={() => imgUrl && setFullScreenPhoto(optimizeCloudinaryImageUrl(imgUrl, 1600))}
               className="w-full flex items-center justify-center cursor-pointer p-2"
             >
               <img

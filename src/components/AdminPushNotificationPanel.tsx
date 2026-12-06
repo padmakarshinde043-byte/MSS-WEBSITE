@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Bell, BellRing, Send, RefreshCw, CheckCircle2, AlertCircle, Smartphone, Clock, ExternalLink } from 'lucide-react';
 import { getAuthHeaders } from '../api/sqlBridge';
 import { toEnglishDigits, formatDateWithEnglishDigits } from '../utils/formatters';
+import { resolvePublicUrl } from '../utils/publicUrl';
 import {
   isPushSupported,
   getActivePushSubscription,
@@ -329,7 +330,7 @@ export const AdminPushNotificationPanel: React.FC = () => {
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span className="flex items-center gap-1.5 font-bold text-[#0b1e36]">
                   <img
-                    src="/mss-logo.svg"
+                    src={resolvePublicUrl('/mss-logo.svg')}
                     alt="मराठा सेवा संघ"
                     className="w-4 h-4 rounded-full object-contain border border-amber-400"
                   />

@@ -6,11 +6,13 @@
  *   keeping initial homepage font downloads minimal while preserving homepage typography.
  */
 
+import { resolvePublicUrl } from './publicUrl';
+
 export function optimizeCloudinaryImageUrl(url?: string, maxWidth = 960): string {
   if (!url || typeof url !== 'string') return url || '';
   const trimmed = url.trim();
   if (!trimmed.includes('res.cloudinary.com') || !trimmed.includes('/image/upload/')) {
-    return trimmed;
+    return trimmed.startsWith('/') ? resolvePublicUrl(trimmed) : trimmed;
   }
   // Avoid double-injecting if optimization parameters are already present
   if (/\/image\/upload\/[^/]*(f_auto|q_auto|w_\d+)/i.test(trimmed)) {

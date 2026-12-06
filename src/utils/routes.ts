@@ -179,7 +179,7 @@ export function normalizeTabId(tabId: string): string {
 
 function getAppBasePrefix(): string {
   try {
-    const raw = (import.meta as unknown as { env?: { BASE_URL?: string } })?.env?.BASE_URL || '/';
+    const raw = import.meta.env.BASE_URL || '/';
     const trimmed = raw.replace(/\/+$/, '');
     return trimmed && trimmed !== '/' ? trimmed : '';
   } catch {

@@ -1,12 +1,12 @@
-const CACHE_NAME = 'mss-pwa-cache-v3';
+const CACHE_NAME = 'mss-pwa-cache-v4';
 const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/mss-logo.svg',
-  '/mss-letterhead.svg',
-  '/assets/aistudio/images__5__c6222ddd.jpeg',
-  '/mss-sign.svg',
-  '/favicon.ico'
+  './',
+  './index.html',
+  './mss-logo.svg',
+  './mss-letterhead.svg',
+  './assets/aistudio/images__5__c6222ddd.jpeg',
+  './mss-sign.svg',
+  './favicon.ico'
 ];
 
 self.addEventListener('install', (event) => {

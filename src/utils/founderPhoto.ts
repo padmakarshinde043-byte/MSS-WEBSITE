@@ -13,7 +13,7 @@ export function getSavedFounderPhoto(): string {
       saved !== '/mss-founder-avatar.svg' &&
       (saved.startsWith('data:image/') || saved.startsWith('/') || saved.startsWith('http'))
     ) {
-      return saved;
+      return saved.startsWith('/') ? resolvePublicUrl(saved) : saved;
     }
   } catch {
     // ignore storage errors

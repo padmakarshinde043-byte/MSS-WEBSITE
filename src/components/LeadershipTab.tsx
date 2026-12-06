@@ -6,6 +6,7 @@ import {
 } from '../data/mahasanghData';
 import { fetchDynamicLeaders } from '../services/rkFirebaseService';
 import { useFounderPhoto, DEFAULT_FOUNDER_PHOTO } from '../utils/founderPhoto';
+import { resolvePublicUrl } from '../utils/publicUrl';
 
 export type LeadershipSectionMode = 'state' | 'women' | 'division';
 
@@ -124,7 +125,9 @@ export const LeadershipTab: React.FC<LeadershipTabProps> = ({ mode = 'state', se
       leader.photo === '/mss-founder-avatar.svg' ||
       leader.name.includes('पुरुषोत्तम')
         ? founderPhotoSrc
-        : leader.photo;
+        : leader.photo
+          ? resolvePublicUrl(leader.photo)
+          : leader.photo;
     return (
     <div
       key={(leader.id || leader.name) + (leader.region || '')}

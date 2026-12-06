@@ -9,6 +9,7 @@ import {
   Send, Inbox, Reply, Smartphone, Globe, Paperclip, Database, Wrench, Link2, Copy, Star, Printer, BellRing
 } from 'lucide-react';
 import JSZip from 'jszip';
+import { resolvePublicUrl } from '../utils/publicUrl';
 import { AdminRatingPanel } from './AdminRatingPanel';
 import { AdminAppointmentLetterStudioPanel } from './AdminAppointmentLetterStudioPanel';
 import { AdminCloudinaryMigrationPanel } from './AdminCloudinaryMigrationPanel';
@@ -3075,7 +3076,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
         <div className="max-w-[1280px] mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <img
-              src="/mss-logo.svg"
+              src={resolvePublicUrl('/mss-logo.svg')}
               alt="मराठा सेवा संघ अधिकृत लोगो"
               className="w-9 h-9 sm:w-11 sm:h-11 rounded-full ring-2 ring-[#efb24b] bg-white object-contain shrink-0"
             />
@@ -3204,7 +3205,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
                 <div>
                   <div className="w-16 h-16 rounded-full ring-2 ring-[#efb24b] bg-[#fbf8f2] p-1 mx-auto mb-4 shadow-sm flex items-center justify-center">
                     <img
-                      src="/mss-logo.svg"
+                      src={resolvePublicUrl('/mss-logo.svg')}
                       alt="मराठा सेवा संघ लोगो"
                       className="w-full h-full object-contain rounded-full"
                     />
@@ -8092,7 +8093,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
             <div className="bg-[#0b1e36] text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
                 <img
-                  src="/mss-logo.svg"
+                  src={resolvePublicUrl('/mss-logo.svg')}
                   alt="मराठा सेवा संघ लोगो"
                   className="w-10 h-10 rounded-full ring-2 ring-[#efb24b] bg-white object-contain shrink-0"
                 />

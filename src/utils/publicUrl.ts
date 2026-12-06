@@ -1,7 +1,8 @@
 /**
  * Resolves a public/ asset path against Vite's configured BASE_URL so assets load
  * reliably both at root ('/') and under subpath hosts like GitHub Pages ('/MSS-WEBSITE/').
- * Safe to import from Node.js server scripts where import.meta.env may be undefined.
+ * Uses the exact literal `import.meta.env.BASE_URL` so Vite statically replaces it at build time,
+ * wrapped in try/catch so Node.js imports (server.ts) cleanly fall back to '/'.
  */
 export function resolvePublicUrl(rawPath: string): string {
   if (!rawPath) return rawPath;
@@ -11,7 +12,7 @@ export function resolvePublicUrl(rawPath: string): string {
 
   let base = '/';
   try {
-    const envBase = (import.meta as unknown as { env?: { BASE_URL?: string } })?.env?.BASE_URL;
+    const envBase = import.meta.env.BASE_URL;
     if (typeof envBase === 'string' && envBase.length > 0) {
       base = envBase;
     }

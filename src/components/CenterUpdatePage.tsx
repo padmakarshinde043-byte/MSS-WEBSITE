@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { DISTRICT_TALUKAS_MAP } from '../data/rkMaharashtraData';
 import { MembershipApplication } from '../data/mahasanghData';
+import { resolvePublicUrl } from '../utils/publicUrl';
 import {
   MISSING_TALUKA_SENTINEL,
   MissingCenterMember,
@@ -315,7 +316,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <img
-              src="/mss-logo.svg"
+              src={resolvePublicUrl('/mss-logo.svg')}
               alt="मराठा सेवा संघ महाराष्ट्र राज्य"
               referrerPolicy="no-referrer"
               className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white p-0.5 object-contain shrink-0"
