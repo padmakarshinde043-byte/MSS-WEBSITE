@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">मराठा सेवा संघ</string>
+    <string name="offline_title">इंटरनेट कनेक्शन उपलब्ध नाही</string>
+    <string name="offline_message">मराठा सेवा संघ महाराष्ट्र राज्य पोर्टल उघडण्यासाठी कृपया आपले मोबाईल डेटा किंवा Wi-Fi कनेक्शन तपासा.</string>
+    <string name="retry_button">पुन्हा प्रयत्न करा</string>
+    <string name="press_back_again">अ‍ॅप बंद करण्यासाठी पुन्हा मागे बटण दाबा</string>
+    <string name="download_started">फाईल डाऊनलोड सुरू झाली आहे...</string>
+    <string name="download_saved">फाईल Downloads मध्ये जतन झाली आहे</string>
+    <string name="download_failed">फाईल डाऊनलोड करता आली नाही. कृपया पुन्हा प्रयत्न करा.</string>
+</resources>

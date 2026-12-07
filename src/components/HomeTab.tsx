@@ -15,6 +15,7 @@ import {
   RajmudraCornerAccents,
   MarathaSectionDivider,
 } from './MarathaHeritageMotifs';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HomeTabProps {
   setCurrentTab: (tab: string) => void;
@@ -324,6 +325,8 @@ export const HomeTab: React.FC<HomeTabProps> = ({ setCurrentTab, latestBanners, 
               <span>बातम्या पहा</span>
               <ArrowRight className="w-4 h-4 text-[#8C2D19]" />
             </button>
+
+            <PWAInstallButton />
           </div>
         </div>
       </section>

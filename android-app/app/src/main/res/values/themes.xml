@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MarathaSevaSangh" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/royal_maroon</item>
+        <item name="colorPrimaryDark">@color/royal_maroon_deep</item>
+        <item name="colorAccent">@color/antique_gold</item>
+        <item name="android:windowBackground">@color/royal_ivory</item>
+        <item name="android:statusBarColor">@color/royal_maroon</item>
+        <item name="android:navigationBarColor">@color/royal_maroon_deep</item>
+    </style>
+
+    <style name="Theme.MarathaSevaSangh.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/royal_ivory</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.MarathaSevaSangh</item>
+    </style>
+</resources>

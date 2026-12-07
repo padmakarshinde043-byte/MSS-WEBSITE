@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="royal_maroon">#4A0E0E</color>
+    <color name="royal_maroon_deep">#350808</color>
+    <color name="royal_terracotta">#8C2D19</color>
+    <color name="antique_gold">#C59B27</color>
+    <color name="royal_ivory">#FDFBF7</color>
+    <color name="royal_parchment">#F3E9D8</color>
+    <color name="heritage_ink">#351410</color>
+    <color name="heritage_muted">#6B4332</color>
+    <color name="ic_launcher_background">#F8D200</color>
+</resources>
