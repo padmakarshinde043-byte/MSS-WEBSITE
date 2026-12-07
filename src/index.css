@@ -3,67 +3,261 @@
 @tailwind utilities;
 
 :root {
-  --ink: #0b2545;
-  --navy: #0b2545;
-  --navy-mid: #163a5f;
-  --teal: #1b7a74;
-  --teal-soft: #bce4da;
-  --orange: #e87a14;
-  --gold: #f7c948;
-  --paper: #fdfbf5;
-  --muted: #3b556e;
-  --line: #d4e4df;
+  --ink: #351410;
+  --royal-maroon: #4a0e0e;
+  --royal-crimson: #6b1612;
+  --royal-terracotta: #8c2d19;
+  --royal-saffron: #c85a17;
+  --antique-gold: #c59b27;
+  --gold-bright: #f2d06b;
+  --gold-deep: #8e6a12;
+  --ivory-top: #fdfbf7;
+  --parchment-bot: #f3e9d8;
+  --surface: #f5ecdc;
+  --muted: #6b4332;
+  --line: #dfc8a2;
+  /* Legacy aliases kept synchronized */
+  --bronze: #4a0e0e;
+  --bronze-deep: #360909;
+  --rust: #8c2d19;
+  --copper: #a84214;
+  --ochre: #c59b27;
+  --paper: #fdfbf7;
 }
 
 body {
   margin: 0;
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(ellipse 65% 45% at 4% 8%, rgba(82, 178, 164, 0.14), transparent 60%),
-    radial-gradient(ellipse 65% 45% at 96% 14%, rgba(247, 178, 52, 0.16), transparent 60%);
-  background-attachment: fixed;
+  background-color: var(--ivory-top);
+  background-image: linear-gradient(180deg, #fdfbf7 0%, #f8f1e4 52%, #f3e9d8 100%);
   color: var(--ink);
   font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.7;
   user-select: none;
 }
 
-/* Signature Watercolor Theme Surfaces (Teal -> Sunlit Cream -> Golden Saffron) */
-.mss-theme-hero {
-  background-color: #fff8df;
+/* Royal Parchment & Ivory Page Canvas with faint 4% Historic Stone-Carving & Paithani Geometric Texture */
+.mss-theme-canvas {
+  background-color: #faf4e9;
   background-image:
-    radial-gradient(ellipse 52% 85% at 6% 52%, rgba(27, 122, 116, 0.42), transparent 68%),
-    radial-gradient(ellipse 46% 80% at 24% 25%, rgba(123, 200, 184, 0.38), transparent 65%),
-    radial-gradient(ellipse 50% 88% at 94% 62%, rgba(232, 108, 20, 0.44), transparent 68%),
-    radial-gradient(ellipse 48% 82% at 76% 24%, rgba(250, 198, 58, 0.46), transparent 66%),
-    linear-gradient(108deg, #9dd8cb 0%, #dcf2ea 24%, #fff9e3 50%, #ffe38e 78%, #f49b2c 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%238c2d19' stroke-opacity='0.042' stroke-width='0.9'%3E%3Cpath d='M48 4L60 16L48 28L36 16Z'/%3E%3Cpath d='M48 68L60 80L48 92L36 80Z'/%3E%3Cpath d='M4 48L16 36L28 48L16 60Z'/%3E%3Cpath d='M68 48L80 36L92 48L80 60Z'/%3E%3Cpath d='M48 28L68 48L48 68L28 48Z'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3Cpath d='M0 0L12 12M96 0L84 12M0 96L12 84M96 96L84 84'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fdfbf7 0%, #f9f2e5 46%, #f3e9d8 100%);
+  background-size: 96px 96px, 100% 100%;
 }
 
-.mss-theme-ribbon {
-  background-image: linear-gradient(
-    96deg,
-    #b6e3d8 0%,
-    #def3ec 22%,
-    #fff7d6 50%,
-    #ffdf85 78%,
-    #f6ad3c 100%
+/* Rich Multi-Tone Royal Crimson-Maroon -> Terracotta/Saffron-Bronze -> Metallic Antique Gold Hero Surface */
+.mss-theme-hero {
+  background-color: #4a0e0e;
+  background-image:
+    radial-gradient(ellipse 58% 64% at 28% 36%, rgba(242, 208, 107, 0.22), transparent 64%),
+    radial-gradient(ellipse 52% 60% at 82% 24%, rgba(197, 155, 39, 0.20), transparent 66%),
+    radial-gradient(ellipse 66% 58% at 62% 96%, rgba(140, 45, 25, 0.42), transparent 70%),
+    linear-gradient(128deg, #3c0909 0%, #4a0e0e 24%, #6f1c14 54%, #8c2d19 80%, #5a180d 100%);
+}
+
+/* Luminous Ivory Header Band */
+.mss-royal-header-strip {
+  background-color: #fdfbf7;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c59b27' stroke-opacity='0.06' stroke-width='0.8'%3E%3Cpath d='M40 6L50 16L40 26L30 16Z'/%3E%3Cpath d='M40 54L50 64L40 74L30 64Z'/%3E%3Cpath d='M6 40L16 30L26 40L16 50Z'/%3E%3Cpath d='M54 40L64 30L74 40L64 50Z'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fffdf9 0%, #fbf5ea 62%, #f4ead7 100%);
+}
+
+/* Glossy Dark Mahogany-Maroon Glassmorphism Navigation Bar */
+.mss-royal-nav {
+  background:
+    linear-gradient(180deg, rgba(255, 232, 175, 0.08) 0%, rgba(255, 232, 175, 0) 42%),
+    linear-gradient(95deg, rgba(64, 12, 12, 0.96) 0%, rgba(86, 18, 15, 0.95) 50%, rgba(62, 11, 11, 0.97) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 208, 107, 0.28),
+    0 6px 20px -6px rgba(45, 8, 8, 0.45);
+}
+
+/* Glowing Metallic Gold Pill Highlight for Active Nav Tab */
+.mss-nav-pill-active {
+  background: linear-gradient(180deg, #fae297 0%, #dfb03e 46%, #c59b27 54%, #a87614 100%);
+  color: #360909;
+  box-shadow:
+    0 0 14px rgba(242, 208, 107, 0.45),
+    0 2px 6px rgba(38, 6, 6, 0.4),
+    inset 0 1px 1px rgba(255, 250, 228, 0.85);
+  border: 1px solid rgba(255, 238, 182, 0.85);
+}
+
+/* Ornate Metallic Antique Gold Medallion Frame for Portraits */
+.mss-medallion-ring {
+  background: conic-gradient(
+    from 25deg,
+    #f9e5a0 0deg,
+    #c59b27 52deg,
+    #825b0e 115deg,
+    #efd074 175deg,
+    #b8881b 235deg,
+    #78520b 295deg,
+    #f9e5a0 360deg
   );
+  box-shadow:
+    0 8px 20px -4px rgba(74, 14, 14, 0.34),
+    0 2px 6px rgba(140, 45, 25, 0.22),
+    inset 0 1px 2px rgba(255, 252, 235, 0.9);
+}
+
+.mss-medallion-inner {
+  box-shadow:
+    inset 0 0 12px rgba(242, 208, 107, 0.45),
+    inset 0 2px 4px rgba(74, 14, 14, 0.32);
+}
+
+/* Hero Octagonal Rajmudra-Inspired Double-Line Gold Frame */
+.mss-rajmudra-frame {
+  position: relative;
+  border: 1px solid rgba(232, 193, 92, 0.52);
+  box-shadow:
+    inset 0 0 0 4px rgba(74, 14, 14, 0.38),
+    inset 0 0 0 5px rgba(212, 168, 67, 0.28),
+    0 18px 42px -18px rgba(28, 4, 4, 0.65);
+}
+
+/* Glossy Metallic Gold-to-Saffron 3D Action Button */
+.mss-btn-royal-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e7a935 0%, #c86419 48%, #9c2e14 100%);
+  color: #ffffff;
+  border: 1px solid rgba(246, 212, 118, 0.85);
+  box-shadow:
+    0 7px 18px -4px rgba(58, 10, 8, 0.48),
+    0 2px 5px rgba(140, 45, 25, 0.28),
+    inset 0 1px 1px rgba(255, 245, 208, 0.72);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+
+.mss-btn-royal-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 52% 0;
+  background: linear-gradient(180deg, rgba(255, 250, 232, 0.34) 0%, rgba(255, 250, 232, 0.04) 100%);
+  pointer-events: none;
+}
+
+.mss-btn-royal-gold:hover {
+  filter: brightness(1.06);
+  transform: translate3d(0, -1px, 0);
+  box-shadow:
+    0 10px 22px -4px rgba(58, 10, 8, 0.56),
+    0 0 14px rgba(242, 208, 107, 0.35),
+    inset 0 1px 1px rgba(255, 248, 220, 0.85);
+}
+
+.mss-btn-royal-gold:active {
+  transform: scale(0.98);
+}
+
+/* Glossy Deep Royal Crimson-Maroon Metallic Button */
+.mss-btn-royal-crimson {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #7e2217 0%, #591210 52%, #3e0a0a 100%);
+  color: #fffdf8;
+  border: 1px solid rgba(197, 155, 39, 0.65);
+  box-shadow:
+    0 6px 14px -4px rgba(58, 10, 8, 0.42),
+    inset 0 1px 1px rgba(248, 224, 155, 0.34);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+
+.mss-btn-royal-crimson::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 54% 0;
+  background: linear-gradient(180deg, rgba(255, 240, 202, 0.16) 0%, rgba(255, 240, 202, 0) 100%);
+  pointer-events: none;
+}
+
+.mss-btn-royal-crimson:hover {
+  filter: brightness(1.09);
+  transform: translate3d(0, -1px, 0);
+  box-shadow:
+    0 9px 18px -4px rgba(58, 10, 8, 0.5),
+    0 0 12px rgba(197, 155, 39, 0.25),
+    inset 0 1px 1px rgba(248, 224, 155, 0.48);
+}
+
+.mss-btn-royal-crimson:active {
+  transform: scale(0.98);
+}
+
+/* 3D Glossy Metallic Stat Counter Plaque */
+.mss-stat-plaque {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fffdf9 0%, #faf0de 64%, #f2e1c3 100%);
+  border: 1px solid rgba(197, 155, 39, 0.58);
+  box-shadow:
+    0 8px 18px -6px rgba(42, 8, 8, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -2px 4px rgba(140, 45, 25, 0.08);
+}
+
+.mss-stat-plaque::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 56% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* Embossed Ivory-Gold Founder Card */
+.mss-founder-card {
+  background: linear-gradient(180deg, #fffefb 0%, #fcf6ea 65%, #f6ead4 100%);
+  border: 1.5px solid rgba(197, 155, 39, 0.65);
+  box-shadow:
+    0 18px 36px -14px rgba(34, 6, 6, 0.52),
+    0 0 0 3px rgba(242, 208, 107, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Subtle Royal Linen Action Ribbon & Section Panel */
+.mss-theme-ribbon {
+  background-color: #f5ecdc;
+  background-image: linear-gradient(180deg, #faf3e5 0%, #f1e3cb 100%);
 }
 
 .mss-theme-panel {
-  background-image: linear-gradient(
-    125deg,
-    #e2f4ef 0%,
-    #fffdf2 48%,
-    #ffeab8 100%
-  );
+  background-color: #f4ead8;
+  background-image: linear-gradient(180deg, #f8f0e1 0%, #f1e4cd 100%);
 }
 
-.mss-theme-canvas {
-  background-color: #fdfbf5;
+/* Royal Heritage Card Surface */
+.mss-heritage-card {
+  background: linear-gradient(180deg, #fffefb 0%, #fcf7ee 100%);
+  border: 1px solid #dfc8a2;
+  box-shadow:
+    0 4px 14px -6px rgba(74, 14, 14, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.mss-heritage-card:hover {
+  border-color: #c59b27;
+  box-shadow:
+    0 12px 24px -10px rgba(74, 14, 14, 0.2),
+    0 0 0 1px rgba(197, 155, 39, 0.25);
+}
+
+/* Royal Footer Gradient */
+.mss-royal-footer {
+  background-color: #3a0a0a;
   background-image:
-    radial-gradient(ellipse 60% 35% at 0% 0%, rgba(82, 178, 164, 0.11), transparent 65%),
-    radial-gradient(ellipse 60% 35% at 100% 6%, rgba(246, 173, 60, 0.13), transparent 65%);
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(197, 155, 39, 0.12), transparent 65%),
+    linear-gradient(180deg, #4a0e0e 0%, #340808 100%);
+}
+
+/* Hero Headline Gold-Tinted Drop Shadow for Crisp Contrast */
+.mss-hero-title-shadow {
+  text-shadow:
+    0 2px 14px rgba(28, 4, 4, 0.65),
+    0 0 28px rgba(242, 208, 107, 0.28);
 }
 
 input,
@@ -119,7 +313,7 @@ h1, h2, h3, .serif-marathi {
   }
 }
 
-/* Professional lightweight GPU-composited animations (transform & opacity only) */
+/* Lightweight GPU-composited animations (transform & opacity only) */
 @keyframes mhsFadeSlideUp {
   from {
     opacity: 0;
@@ -191,7 +385,7 @@ h1, h2, h3, .serif-marathi {
     transform: scale(1);
   }
   50% {
-    opacity: 0.85;
+    opacity: 0.88;
     transform: scale(1.02);
   }
 }
@@ -211,7 +405,9 @@ h1, h2, h3, .serif-marathi {
     animation: none !important;
   }
   .mhs-card-interactive,
-  .mhs-btn-press {
+  .mhs-btn-press,
+  .mss-btn-royal-gold,
+  .mss-btn-royal-crimson {
     transition: none !important;
     transform: none !important;
   }
@@ -223,7 +419,7 @@ h1, h2, h3, .serif-marathi {
 
 .admin-sidebar-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(239, 178, 75, 0.45) transparent;
+  scrollbar-color: rgba(197, 155, 39, 0.5) transparent;
 }
 
 .admin-sidebar-scroll::-webkit-scrollbar {
@@ -235,10 +431,10 @@ h1, h2, h3, .serif-marathi {
 }
 
 .admin-sidebar-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(239, 178, 75, 0.35);
+  background-color: rgba(197, 155, 39, 0.38);
   border-radius: 9999px;
 }
 
 .admin-sidebar-scroll:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(239, 178, 75, 0.65);
+  background-color: rgba(197, 155, 39, 0.72);
 }

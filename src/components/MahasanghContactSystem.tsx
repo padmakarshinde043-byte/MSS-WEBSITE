@@ -71,7 +71,7 @@ const MobileContactRow: React.FC<{ entry: MahasanghContactEntry }> = ({ entry })
                 entry.isTopStateRank
                   ? 'text-[#9a6700]'
                   : entry.isOfficial
-                    ? 'text-[#0B2545]'
+                    ? 'text-[#4A0E0E]'
                     : 'text-slate-500'
               }`}
             >
@@ -91,10 +91,10 @@ const MobileContactRow: React.FC<{ entry: MahasanghContactEntry }> = ({ entry })
           <div className="shrink-0 flex items-center gap-1.5">
             <a
               href={telHref}
-              className="min-h-[44px] px-2.5 rounded-lg bg-[#0B2545] hover:bg-[#143966] active:scale-[0.98] text-white text-xs font-semibold tabular-nums inline-flex items-center gap-1.5 whitespace-nowrap transition-transform"
+              className="min-h-[44px] px-2.5 rounded-lg bg-[#4A0E0E] hover:bg-[#6B1612] active:scale-[0.98] text-white text-xs font-semibold tabular-nums inline-flex items-center gap-1.5 whitespace-nowrap transition-transform"
               title={`${entry.fullName} यांना थेट कॉल करा`}
             >
-              <Phone className="w-3.5 h-3.5 text-[#efb24b] shrink-0" />
+              <Phone className="w-3.5 h-3.5 text-[#C59B27] shrink-0" />
               <span>{entry.displayMobile}</span>
             </a>
             {waHref && (
@@ -147,7 +147,7 @@ const DesktopContactTable: React.FC<{ entries: MahasanghContactEntry[] }> = ({ e
                       entry.isTopStateRank
                         ? 'text-[#9a6700]'
                         : entry.isOfficial
-                          ? 'text-[#0B2545]'
+                          ? 'text-[#4A0E0E]'
                           : 'text-slate-600'
                     }`}
                   >
@@ -163,10 +163,10 @@ const DesktopContactTable: React.FC<{ entries: MahasanghContactEntry[] }> = ({ e
                       <>
                         <a
                           href={telHref}
-                          className="min-h-[38px] px-3 rounded-lg bg-[#0B2545] hover:bg-[#143966] text-white text-xs font-semibold tabular-nums inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                          className="min-h-[38px] px-3 rounded-lg bg-[#4A0E0E] hover:bg-[#6B1612] text-white text-xs font-semibold tabular-nums inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                           title={`${entry.fullName} यांना थेट कॉल करा`}
                         >
-                          <Phone className="w-3.5 h-3.5 text-[#efb24b] shrink-0" />
+                          <Phone className="w-3.5 h-3.5 text-[#C59B27] shrink-0" />
                           <span>{entry.displayMobile}</span>
                         </a>
                         {waHref && (
@@ -261,10 +261,10 @@ export const MahasanghContactSystem: React.FC<MahasanghContactSystemProps> = ({
       className="bg-white rounded-xl border border-slate-300 shadow-sm overflow-hidden"
     >
       {/* Institutional Navy + Gold Top Header */}
-      <div className="bg-[#0B2545] text-white px-4 sm:px-5 py-3.5 border-b-2 border-[#efb24b] flex items-center justify-between gap-3">
+      <div className="bg-[#4A0E0E] text-white px-4 sm:px-5 py-3.5 border-b-2 border-[#C59B27] flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <PhoneCall className="w-5 h-5 text-[#efb24b] shrink-0" />
+            <PhoneCall className="w-5 h-5 text-[#C59B27] shrink-0" />
             <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-white truncate">
               मराठा सेवा संघ संपर्क प्रणाली
             </h2>
@@ -280,7 +280,7 @@ export const MahasanghContactSystem: React.FC<MahasanghContactSystemProps> = ({
           className="min-h-[40px] px-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors disabled:opacity-60"
           title="या जिल्ह्याची संपर्क यादी ताजी करा"
         >
-          <RefreshCw className={`w-3.5 h-3.5 text-[#efb24b] ${isLoadingMembers ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 text-[#C59B27] ${isLoadingMembers ? 'animate-spin' : ''}`} />
           <span className="hidden sm:inline">ताजे करा</span>
         </button>
       </div>
@@ -300,7 +300,7 @@ export const MahasanghContactSystem: React.FC<MahasanghContactSystemProps> = ({
               id="president-contact-district"
               value={selectedDistrict}
               onChange={(e) => onDistrictChange(e.target.value)}
-              className="w-full min-h-[44px] px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold text-[#0B2545] focus:outline-none focus:border-[#156B65] cursor-pointer"
+              className="w-full min-h-[44px] px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm font-bold text-[#4A0E0E] focus:outline-none focus:border-[#8C2D19] cursor-pointer"
             >
               {MAHARASHTRA_36_DISTRICTS.map((dist) => (
                 <option key={dist} value={dist}>
@@ -326,7 +326,7 @@ export const MahasanghContactSystem: React.FC<MahasanghContactSystemProps> = ({
                 value={contactSearch}
                 onChange={(e) => setContactSearch(e.target.value)}
                 placeholder="उदा. राज्य प्रतिनिधी, बीड, नाव किंवा नंबर..."
-                className="w-full min-h-[44px] pl-9 pr-10 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#156B65]"
+                className="w-full min-h-[44px] pl-9 pr-10 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#8C2D19]"
               />
               {contactSearch && (
                 <button
@@ -345,18 +345,18 @@ export const MahasanghContactSystem: React.FC<MahasanghContactSystemProps> = ({
         {/* Clean Unboxed Summary Strip with Middle-Dot Separators */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs sm:text-sm text-slate-700 tabular-nums">
           <div>
-            जिल्हा: <strong className="text-[#0B2545]">{selectedDistrict}</strong> · पदाधिकारी:{' '}
-            <strong className="text-[#0B2545]">{filteredDirectory.totalOfficials}</strong> · सदस्य:{' '}
-            <strong className="text-[#0B2545]">
+            जिल्हा: <strong className="text-[#4A0E0E]">{selectedDistrict}</strong> · पदाधिकारी:{' '}
+            <strong className="text-[#4A0E0E]">{filteredDirectory.totalOfficials}</strong> · सदस्य:{' '}
+            <strong className="text-[#4A0E0E]">
               {isLoadingMembers ? '...' : filteredDirectory.totalMembers}
             </strong>{' '}
-            · तालुके: <strong className="text-[#0B2545]">{filteredDirectory.totalTalukas}</strong>
+            · तालुके: <strong className="text-[#4A0E0E]">{filteredDirectory.totalTalukas}</strong>
           </div>
           {isSearching && (
             <button
               type="button"
               onClick={() => setContactSearch('')}
-              className="text-xs font-semibold text-[#0B2545] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#4A0E0E] hover:underline cursor-pointer"
             >
               शोध पुसा
             </button>
@@ -367,7 +367,7 @@ export const MahasanghContactSystem: React.FC<MahasanghContactSystemProps> = ({
       {/* SECTION 1: Ranked Office Bearers (Starting from राज्य प्रतिनिधी) */}
       <div>
         <div className="px-3.5 sm:px-4 py-2.5 bg-[#f5f7fa] border-b border-slate-200 flex items-center justify-between gap-2">
-          <h3 className="text-xs sm:text-sm font-bold text-[#0B2545] flex items-center gap-1.5">
+          <h3 className="text-xs sm:text-sm font-bold text-[#4A0E0E] flex items-center gap-1.5">
             <Users className="w-4 h-4 text-[#c88a1e] shrink-0" />
             <span>पदाधिकारी यादी (रँकनुसार · राज्य प्रतिनिधी पासून)</span>
           </h3>
@@ -399,7 +399,7 @@ export const MahasanghContactSystem: React.FC<MahasanghContactSystemProps> = ({
       {/* SECTION 2: Remaining Approved Members Grouped Taluka-Wise (Collapsible Accordions) */}
       <div className="border-t-2 border-slate-200">
         <div className="px-3.5 sm:px-4 py-2.5 bg-[#f5f7fa] border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-xs sm:text-sm font-bold text-[#0B2545] flex items-center gap-1.5">
+          <h3 className="text-xs sm:text-sm font-bold text-[#4A0E0E] flex items-center gap-1.5">
             <MapPin className="w-4 h-4 text-[#c88a1e] shrink-0" />
             <span>तालुकावार सदस्य यादी (सदस्य)</span>
             <span className="font-normal text-slate-500 tabular-nums">
@@ -411,7 +411,7 @@ export const MahasanghContactSystem: React.FC<MahasanghContactSystemProps> = ({
             <button
               type="button"
               onClick={handleToggleAllTalukas}
-              className="text-xs font-semibold text-[#0B2545] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#4A0E0E] hover:underline cursor-pointer"
             >
               {allTalukasExpanded ? 'सर्व तालुके बंद करा' : 'सर्व तालुके उघडा'}
             </button>
@@ -452,7 +452,7 @@ export const MahasanghContactSystem: React.FC<MahasanghContactSystemProps> = ({
                     className="w-full min-h-[50px] px-3.5 sm:px-4 py-2.5 bg-white hover:bg-slate-50 flex items-center justify-between gap-2 text-left cursor-pointer transition-colors"
                   >
                     <div className="min-w-0 flex items-baseline gap-2">
-                      <span className="font-bold text-[#0B2545] text-sm sm:text-[15px] truncate">
+                      <span className="font-bold text-[#4A0E0E] text-sm sm:text-[15px] truncate">
                         ता. {group.taluka}
                       </span>
                       <span className="text-xs font-semibold text-slate-500 tabular-nums shrink-0">
@@ -461,7 +461,7 @@ export const MahasanghContactSystem: React.FC<MahasanghContactSystemProps> = ({
                     </div>
                     <span className="text-slate-500 shrink-0">
                       {isOpen ? (
-                        <ChevronUp className="w-5 h-5 text-[#0B2545]" />
+                        <ChevronUp className="w-5 h-5 text-[#4A0E0E]" />
                       ) : (
                         <ChevronDown className="w-5 h-5" />
                       )}

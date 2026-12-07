@@ -1,9 +1,11 @@
-const CACHE_NAME = 'mss-pwa-cache-v4';
+const CACHE_NAME = 'mss-pwa-cache-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './mss-logo.svg',
   './mss-letterhead.svg',
+  './images/rajmata-jijau.jpg',
+  './images/chhatrapati-shivaji.jpg',
   './assets/aistudio/images__5__c6222ddd.jpeg',
   './mss-sign.svg',
   './favicon.ico'

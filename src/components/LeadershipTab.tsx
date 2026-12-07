@@ -24,8 +24,6 @@ const SECTION_META: Record<
     pageTitle: string;
     subtitle: string;
     sectionTitle: string;
-    borderClass: string;
-    badgeClass: string;
     emptyText: string;
   }
 > = {
@@ -34,27 +32,21 @@ const SECTION_META: Record<
     pageTitle: 'राज्य नेतृत्व',
     subtitle: 'मराठा सेवा संघ महाराष्ट्र राज्य - राज्य कार्यकारिणी',
     sectionTitle: 'राज्य कार्यकारिणी',
-    borderClass: 'border-amber-600',
-    badgeClass: 'bg-slate-100',
-    emptyText: 'राज्य कार्यकारिणीचे पदाधिकारी लवकरच जोडले जातील. (आपण ॲडमिन पॅनलमधून नवीन पदाधिकारी जोडू शकता)',
+    emptyText: 'राज्य कार्यकारिणीचे पदाधिकारी लवकरच जोडले जातील.',
   },
   women: {
     eyebrow: 'जिजाऊ ब्रिगेड / महिला आघाडी राज्य नेतृत्व',
     pageTitle: 'महिला आघाडी',
     subtitle: 'मराठा सेवा संघ महाराष्ट्र राज्य - जिजाऊ ब्रिगेड / महिला आघाडी राज्य कार्यकारिणी',
     sectionTitle: 'जिजाऊ ब्रिगेड / महिला आघाडी राज्य कार्यकारिणी',
-    borderClass: 'border-rose-500',
-    badgeClass: 'bg-rose-50',
-    emptyText: 'महिला आघाडी राज्य कार्यकारिणीचे पदाधिकारी लवकरच जोडले जातील. (आपण ॲडमिन पॅनलमधून नवीन पदाधिकारी जोडू शकता)',
+    emptyText: 'महिला आघाडी राज्य कार्यकारिणीचे पदाधिकारी लवकरच जोडले जातील.',
   },
   division: {
     eyebrow: 'विभागीय नेतृत्व व समन्वय',
     pageTitle: 'विभाग नेतृत्व',
     subtitle: 'मराठा सेवा संघ महाराष्ट्र राज्य - विभागीय कार्यकारिणी व समन्वयक',
     sectionTitle: 'विभागीय कार्यकारिणी',
-    borderClass: 'border-blue-600',
-    badgeClass: 'bg-blue-50',
-    emptyText: 'विभागीय कार्यकारिणीचे पदाधिकारी लवकरच जोडले जातील. (आपण ॲडमिन पॅनलमधून नवीन पदाधिकारी जोडू शकता)',
+    emptyText: 'विभागीय कार्यकारिणीचे पदाधिकारी लवकरच जोडले जातील.',
   },
 };
 
@@ -129,49 +121,52 @@ export const LeadershipTab: React.FC<LeadershipTabProps> = ({ mode = 'state', se
           ? resolvePublicUrl(leader.photo)
           : leader.photo;
     return (
-    <div
-      key={(leader.id || leader.name) + (leader.region || '')}
-      className="bg-white rounded-xl border border-teal-200/80 shadow-sm hover:shadow-md hover:border-[#1B7A74] transition-all flex flex-col items-center p-3.5 text-center group overflow-hidden"
-    >
-      <div className="w-full aspect-[4/4.2] mss-theme-panel flex items-center justify-center mb-3 rounded-lg overflow-hidden border border-teal-200/70 group-hover:border-[#0B2545] transition-all relative shrink-0">
-        {resolvedPhoto ? (
-          <img
-            src={resolvedPhoto}
-            alt={leader.name}
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-top"
-          />
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center text-teal-600/50 mss-theme-panel">
-            <ImageIcon className="w-8 h-8 opacity-50" />
-            <span className="text-[10px] font-bold mt-1 text-[#36536E]">फोटो नाही</span>
-          </div>
-        )}
-      </div>
+      <div
+        key={(leader.id || leader.name) + (leader.region || '')}
+        className="bg-white rounded-xl border border-[#DFC8A2] shadow-2xs hover:shadow-md hover:border-[#9E3C16] transition-all flex flex-col items-center p-3.5 text-center group overflow-hidden"
+      >
+        <div className="w-full aspect-[4/4.2] bg-[#FAF2E3] flex items-center justify-center mb-3 rounded-lg overflow-hidden border border-[#DFC8A2] group-hover:border-[#9E3C16] transition-all relative shrink-0">
+          {resolvedPhoto ? (
+            <img
+              src={resolvedPhoto}
+              alt={leader.name}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-top"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center text-[#8B6A50] bg-[#FAF2E3]">
+              <ImageIcon className="w-8 h-8 opacity-50" />
+              <span className="text-[10px] font-bold mt-1 text-[#6B4332]">फोटो नाही</span>
+            </div>
+          )}
+        </div>
 
-      <div className="flex-1 w-full space-y-1 flex flex-col justify-center">
-        <h5 className="font-serifDevanagari text-base sm:text-lg font-bold text-[#0B2545] leading-snug group-hover:text-[#156B65] transition-colors">
-          {leader.name}
-        </h5>
-        <p className="text-sm sm:text-base font-bold text-[#156B65] tracking-wide">
-          {leader.role}
-        </p>
-        <p className="text-sm sm:text-base font-semibold text-[#36536E]">
-          {leader.region}
-        </p>
+        <div className="flex-1 w-full space-y-1 flex flex-col justify-center">
+          <h5 className="font-serifDevanagari text-base sm:text-lg font-bold text-[#4A0E0E] leading-snug group-hover:text-[#8C2D19] transition-colors">
+            {leader.name}
+          </h5>
+          <p className="text-sm sm:text-base font-bold text-[#9E3C16] tracking-wide">
+            {leader.role}
+          </p>
+          <p className="text-sm sm:text-base font-semibold text-[#6B4332]">
+            {leader.region}
+          </p>
+        </div>
       </div>
-    </div>
     );
   };
 
   return (
-    <div className="mss-theme-canvas pt-2 pb-8 text-[#0B2545] mhs-tab-enter">
+    <div className="mss-theme-canvas pt-4 pb-10 text-[#351410] mhs-tab-enter">
       {/* Page Header */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-3">
-        <div className="border-b border-teal-200/90 pb-2.5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-4">
+        <div className="border-b border-[#DFC8A2] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h1 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#0B2545]">
+            <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#9E3C16]">
+              {meta.eyebrow}
+            </span>
+            <h1 className="font-serifDevanagari text-xl sm:text-2xl md:text-3xl font-extrabold text-[#4A0E0E] mt-0.5">
               {meta.pageTitle}
             </h1>
           </div>
@@ -181,7 +176,7 @@ export const LeadershipTab: React.FC<LeadershipTabProps> = ({ mode = 'state', se
               setCurrentTab('district_leadership');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#0B2545] hover:bg-[#143966] text-white font-black text-xs sm:text-sm border border-[#0B2545] shadow-xs transition-colors cursor-pointer"
+            className="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#8C2D19] hover:bg-[#6B1612] text-white font-bold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer"
           >
             जिल्हा पदाधिकारी पहा →
           </button>
@@ -189,20 +184,20 @@ export const LeadershipTab: React.FC<LeadershipTabProps> = ({ mode = 'state', se
       </div>
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-        <section className="bg-white/95 p-5 sm:p-6 rounded-2xl border border-teal-200/90 shadow-sm">
-          <div className="mb-6 flex items-center justify-between pb-3 border-b border-teal-100">
-            <h3 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0B2545]">
+        <section className="bg-white p-5 sm:p-6 rounded-2xl border border-[#DFC8A2] shadow-xs">
+          <div className="mb-6 flex items-center justify-between pb-3 border-b border-[#DFC8A2]">
+            <h3 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#4A0E0E]">
               {meta.sectionTitle}
             </h3>
-            <span className="text-xs sm:text-sm text-[#36536E] font-bold">
-              एकूण: <strong className="font-mono tabular-nums text-[#156B65]">{sectionLeaders.length}</strong>
+            <span className="text-xs sm:text-sm text-[#6B4332] font-bold">
+              एकूण: <strong className="font-mono tabular-nums text-[#8C2D19]">{sectionLeaders.length}</strong>
             </span>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {sectionLeaders.length > 0 ? (
               sectionLeaders.map((leader) => renderLeaderCard(leader))
             ) : (
-              <div className="col-span-full py-8 text-center text-sm sm:text-base text-[#36536E]">
+              <div className="col-span-full py-8 text-center text-sm sm:text-base text-[#6B4332]">
                 {meta.emptyText}
               </div>
             )}

@@ -58,7 +58,6 @@ const prefetchTabChunk = (tabId: string) => {
       loadAppointmentsTab();
       break;
     case 'news':
-    case 'circulars':
       loadNewsTab();
       break;
     case 'membership':
@@ -83,9 +82,9 @@ const prefetchTabChunk = (tabId: string) => {
 };
 
 const TabLoadingFallback: React.FC = () => (
-  <div className="min-h-[52vh] flex flex-col items-center justify-center py-16 px-4 mss-theme-canvas text-[#0B2545]">
-    <div className="w-9 h-9 rounded-full border-[3px] border-teal-200 border-t-[#0B2545] animate-spin mb-3" />
-    <p className="text-sm font-bold text-[#2E4A62]">विभाग उघडत आहे...</p>
+  <div className="min-h-[52vh] flex flex-col items-center justify-center py-16 px-4 mss-theme-canvas text-[#4A0E0E]">
+    <div className="w-9 h-9 rounded-full border-[3px] border-[#DFC8A2] border-t-[#8C2D19] animate-spin mb-3" />
+    <p className="text-sm font-bold text-[#6B4332]">विभाग उघडत आहे...</p>
   </div>
 );
 import {
@@ -193,7 +192,7 @@ export function App() {
   // News state (Starts from local storage or cached data, always newest first)
   const [newsList, setNewsList] = useState<NewsItem[]>(() => {
     try {
-      const saved = localStorage.getItem('mss_news_cache_v2');
+      const saved = localStorage.getItem('mss_news_cache_v3');
       if (saved) return sortNewsDescending(JSON.parse(saved));
     } catch (e) {
       console.error(e);
@@ -326,7 +325,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (currentTab === 'news' || currentTab === 'circulars') {
+    if (currentTab === 'news') {
       loadSecondaryPublicData();
     }
   }, [currentTab, loadSecondaryPublicData]);
@@ -778,7 +777,7 @@ export function App() {
   // Public Website View (Header without Admin link, Footer without Admin link)
   // =========================================================================
   return (
-    <div className="min-h-screen flex flex-col mss-theme-canvas text-[#0B2545]">
+    <div className="min-h-screen flex flex-col mss-theme-canvas text-[#351410]">
       <Header
         currentTab={currentTab}
         setCurrentTab={navigateToTab}
@@ -837,20 +836,6 @@ export function App() {
           {(visitedTabs.news || currentTab === 'news') && (
             <div className={currentTab === 'news' ? 'block mhs-tab-enter' : 'hidden'}>
               <NewsTab
-                mode="news"
-                newsList={newsList}
-                govOrders={govOrders}
-                selectedNews={selectedNews}
-                setSelectedNews={setSelectedNews}
-                onRefreshNews={handleRefreshNews}
-                isRefreshing={isRefreshingNews}
-              />
-            </div>
-          )}
-          {(visitedTabs.circulars || currentTab === 'circulars') && (
-            <div className={currentTab === 'circulars' ? 'block mhs-tab-enter' : 'hidden'}>
-              <NewsTab
-                mode="circulars"
                 newsList={newsList}
                 govOrders={govOrders}
                 selectedNews={selectedNews}

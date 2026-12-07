@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MAIN_NAV_PAGES, getAdjacentPages } from './pageNavigation';
 
-test('MAIN_NAV_PAGES contains all 12 main public pages in exact order', () => {
-  assert.equal(MAIN_NAV_PAGES.length, 12);
+test('MAIN_NAV_PAGES contains all 11 main public pages in exact order', () => {
+  assert.equal(MAIN_NAV_PAGES.length, 11);
   assert.equal(MAIN_NAV_PAGES[0].id, 'home');
   assert.equal(MAIN_NAV_PAGES[0].label, 'मुख्यपृष्ठ');
-  assert.equal(MAIN_NAV_PAGES[11].id, 'contact');
-  assert.equal(MAIN_NAV_PAGES[11].label, 'संपर्क');
+  assert.equal(MAIN_NAV_PAGES[10].id, 'contact');
+  assert.equal(MAIN_NAV_PAGES[10].label, 'संपर्क');
 });
 
 test('getAdjacentPages wraps cleanly at first and last pages', () => {
@@ -27,8 +27,8 @@ test('getAdjacentPages wraps cleanly at first and last pages', () => {
 test('getAdjacentPages returns exact sequential neighbors for middle pages and objectives alias', () => {
   const fromNews = getAdjacentPages('news');
   assert.equal(fromNews.prev.id, 'advisory');
-  assert.equal(fromNews.next.id, 'circulars');
-  assert.equal(fromNews.next.label, 'शासन निर्णय व परिपत्रके');
+  assert.equal(fromNews.next.id, 'membership');
+  assert.equal(fromNews.next.label, 'सदस्यत्व नोंदणी');
 
   const fromObjectives = getAdjacentPages('objectives');
   assert.equal(fromObjectives.prev.id, 'home');

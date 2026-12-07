@@ -91,7 +91,7 @@ export async function testConnectionOncePerSession(): Promise<boolean> {
 // -------------------------------------------------------------
 // Storage Keys
 // -------------------------------------------------------------
-const NEWS_CACHE_KEY = 'mss_news_cache_v2';
+const NEWS_CACHE_KEY = 'mss_news_cache_v3';
 const BANNER_CACHE_KEY = 'mss_latest_banners_cache_v1';
 const GOV_ORDERS_CACHE_KEY = 'mss_gov_orders_cache_v2';
 const APPLICATIONS_STORAGE_KEY = 'mahasangh_applications';

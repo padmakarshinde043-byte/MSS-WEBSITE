@@ -15,7 +15,6 @@ export const MAIN_NAV_PAGES: readonly NavPageItem[] = [
   { id: 'appointments', label: 'जिल्हा पदाधिकारी' },
   { id: 'advisory', label: 'राज्य सल्लागार मंडळ' },
   { id: 'news', label: 'बातम्या' },
-  { id: 'circulars', label: 'शासन निर्णय व परिपत्रके' },
   { id: 'membership', label: 'सदस्यत्व नोंदणी' },
   { id: 'contact', label: 'संपर्क' },
 ] as const;

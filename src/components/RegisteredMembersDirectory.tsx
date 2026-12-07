@@ -267,11 +267,11 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
   const displayedFilteredCount = hasActiveFilter ? filteredMembers.length : displayedTotalCount;
 
   return (
-    <div className="bg-white rounded-md border border-slate-300 overflow-hidden mb-8">
+    <div className="bg-white rounded-lg border border-[#DFC8A2] overflow-hidden mb-8 shadow-sm">
       {/* Institutional Header Bar */}
-      <div className="bg-[#0B2545] text-white px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-[#efb24b]">
+      <div className="bg-[#4A0E0E] text-white px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-[#C59B27]">
         <div className="flex items-center gap-2.5">
-          <Users className="w-5 h-5 text-[#efb24b] shrink-0" />
+          <Users className="w-5 h-5 text-[#C59B27] shrink-0" />
           <div>
             <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-white leading-snug">
               नोंदणीकृत अधिकृत सदस्य यादी
@@ -281,10 +281,10 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
 
         {/* Total Count Metadata & Instant Manual Refresh */}
         <div className="flex flex-wrap items-center gap-3 self-start md:self-auto text-xs sm:text-sm">
-          <div className="text-slate-100 font-medium tabular-nums flex items-center gap-2">
+          <div className="text-[#FDFBF7] font-medium tabular-nums flex items-center gap-2">
             <span>
               एकूण मंजूर सदस्य:{' '}
-              <strong className="text-[#efb24b] font-mono text-base font-bold">
+              <strong className="text-[#C59B27] font-mono text-base font-bold">
                 {displayedTotalCount}
               </strong>
             </span>
@@ -310,22 +310,22 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
       </div>
 
       {/* Filter, Sort and Search Bar (In-Memory) */}
-      <div className="p-3.5 sm:p-4 bg-slate-50 border-b border-slate-200 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div className="p-3.5 sm:p-4 bg-[#FDFBF7] border-b border-[#DFC8A2] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         {/* Search Input */}
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#8B6A4E] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="सदस्य नाव, सदस्य क्र. किंवा तालुक्याने शोधा..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full text-sm pl-9 pr-8 py-2 bg-white border border-slate-300 rounded focus:outline-none focus:border-[#156B65] transition-colors"
+            className="w-full text-sm pl-9 pr-8 py-2 bg-white border border-[#D4BA92] rounded focus:outline-none focus:border-[#8C2D19] text-[#351410] placeholder:text-[#8B6A4E] transition-colors"
           />
           {searchTerm && (
             <button
               type="button"
               onClick={() => setSearchTerm('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-sm font-bold cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#8B6A4E] hover:text-[#4A0E0E] text-sm font-bold cursor-pointer"
               aria-label="शोध रिकामा करा"
             >
               ✕
@@ -336,7 +336,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
         {/* District, Dependent Taluka & Sort Selector */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
           <div className="relative w-full sm:w-44">
-            <Filter className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Filter className="w-3.5 h-3.5 text-[#8B6A4E] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select
               aria-label="जिल्हा निवडा"
               value={selectedDistrict}
@@ -344,7 +344,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
                 setSelectedDistrict(e.target.value);
                 setSelectedTaluka('');
               }}
-              className="w-full text-sm pl-8 pr-3 py-2 bg-white border border-slate-300 rounded focus:outline-none focus:border-[#156B65] appearance-none cursor-pointer"
+              className="w-full text-sm pl-8 pr-3 py-2 bg-white border border-[#D4BA92] rounded focus:outline-none focus:border-[#8C2D19] text-[#351410] appearance-none cursor-pointer"
             >
               <option value="">सर्व जिल्हे ({displayedTotalCount})</option>
               {MAHARASHTRA_DISTRICTS.map((d) => (
@@ -356,16 +356,16 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
           </div>
 
           <div className="relative w-full sm:w-48">
-            <MapPin className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <MapPin className="w-3.5 h-3.5 text-[#8B6A4E] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select
               aria-label="तालुका निवडा"
               value={selectedTaluka}
               disabled={!selectedDistrict}
               onChange={(e) => setSelectedTaluka(e.target.value)}
-              className={`w-full text-sm pl-8 pr-3 py-2 border rounded focus:outline-none focus:border-[#156B65] appearance-none transition-colors ${
+              className={`w-full text-sm pl-8 pr-3 py-2 border rounded focus:outline-none focus:border-[#8C2D19] appearance-none transition-colors ${
                 selectedDistrict
-                  ? 'bg-white border-slate-300 text-slate-800 cursor-pointer'
-                  : 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed'
+                  ? 'bg-white border-[#D4BA92] text-[#351410] cursor-pointer'
+                  : 'bg-[#F5ECDC] border-[#DFC8A2] text-[#8B6A4E] cursor-not-allowed'
               }`}
             >
               <option value="">
@@ -380,12 +380,12 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
           </div>
 
           <div className="relative w-full sm:w-44">
-            <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#8B6A4E] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select
               aria-label="यादीचा क्रम निवडा"
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value as DirectorySortOrder)}
-              className="w-full text-sm pl-8 pr-3 py-2 bg-white border border-slate-300 rounded focus:outline-none focus:border-[#156B65] appearance-none cursor-pointer font-medium text-slate-700"
+              className="w-full text-sm pl-8 pr-3 py-2 bg-white border border-[#D4BA92] rounded focus:outline-none focus:border-[#8C2D19] appearance-none cursor-pointer font-medium text-[#4A0E0E]"
             >
               <option value="asc">क्र. 1 पासून यादी</option>
               <option value="desc">नवीन सदस्य प्रथम</option>
@@ -395,24 +395,24 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
       </div>
 
       {/* Bold Count Summary Strip Right Below Filter Bar */}
-      <div className="px-4 py-3 bg-gradient-to-r from-amber-50/90 via-white to-sky-50/90 border-b-2 border-[#156B65]/15 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 py-3 bg-[#FAF2E3] border-b border-[#DFC8A2] flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-          <div className="flex items-center gap-2 bg-[#0B2545] text-white px-3.5 py-1.5 rounded-lg shadow-sm">
-            <span className="text-xs sm:text-sm font-bold text-amber-200">
+          <div className="flex items-center gap-2 bg-[#4A0E0E] text-white px-3.5 py-1.5 rounded-lg shadow-sm">
+            <span className="text-xs sm:text-sm font-bold text-[#F3DFC1]">
               {hasActiveFilter
                 ? `${[selectedDistrict, selectedTaluka].filter(Boolean).join(' • ') || 'शोध निकाल'} (दाखवले):`
                 : 'दाखवले:'}
             </span>
-            <span className="font-mono tabular-nums text-base sm:text-lg font-extrabold text-[#efb24b]">
+            <span className="font-mono tabular-nums text-base sm:text-lg font-extrabold text-[#C59B27]">
               {displayedFilteredCount}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 bg-white border-2 border-[#156B65]/25 text-[#0B2545] px-3.5 py-1.5 rounded-lg shadow-sm">
-            <span className="text-xs sm:text-sm font-bold text-slate-700">
+          <div className="flex items-center gap-2 bg-white border border-[#D4BA92] text-[#4A0E0E] px-3.5 py-1.5 rounded-lg shadow-xs">
+            <span className="text-xs sm:text-sm font-bold text-[#6B4332]">
               एकूण मंजूर सदस्य:
             </span>
-            <span className="font-mono tabular-nums text-base sm:text-lg font-extrabold text-[#0B2545]">
+            <span className="font-mono tabular-nums text-base sm:text-lg font-extrabold text-[#4A0E0E]">
               {displayedTotalCount}
             </span>
           </div>
@@ -426,7 +426,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
               setSelectedTaluka('');
               setSearchTerm('');
             }}
-            className="text-xs sm:text-sm font-bold text-rose-700 hover:text-rose-900 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+            className="text-xs sm:text-sm font-bold text-[#8C2D19] hover:text-[#6B1612] bg-white hover:bg-[#FDFBF7] border border-[#8C2D19]/30 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           >
             ✕ फिल्टर काढा
           </button>
@@ -439,7 +439,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
           tabIndex={0}
           onScroll={handleTableScroll}
           aria-label="नोंदणीकृत सदस्य यादी उभी व आडवी स्क्रोल करा"
-          className="max-h-[440px] overflow-x-scroll overflow-y-scroll relative bg-white focus:outline-none focus:ring-1 focus:ring-[#156B65]/30 touch-auto"
+          className="max-h-[440px] overflow-x-scroll overflow-y-scroll relative bg-white focus:outline-none focus:ring-1 focus:ring-[#9E3C16]/30 touch-auto"
           style={{
             scrollbarGutter: 'stable',
             touchAction: 'pan-x pan-y',
@@ -448,82 +448,82 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
         >
           <table className="w-full text-left border-collapse min-w-[680px]">
             {/* Sticky Header */}
-            <thead className="sticky top-0 z-10 bg-slate-100 text-[#0B2545] border-b border-slate-300">
+            <thead className="sticky top-0 z-10 bg-[#F5ECDC] text-[#4A0E0E] border-b border-[#D4BA92]">
               <tr className="text-sm font-bold">
-                <th scope="col" className="py-2.5 px-3 text-center w-20 bg-slate-100 border-r border-slate-200">
+                <th scope="col" className="py-2.5 px-3 text-center w-20 bg-[#F5ECDC] border-r border-[#DFC8A2]">
                   अनु. क्र.
                 </th>
-                <th scope="col" className="py-2.5 px-4 w-48 bg-slate-100 border-r border-slate-200">
+                <th scope="col" className="py-2.5 px-4 w-48 bg-[#F5ECDC] border-r border-[#DFC8A2]">
                   सदस्य क्रमांक
                 </th>
-                <th scope="col" className="py-2.5 px-4 bg-slate-100 border-r border-slate-200">
+                <th scope="col" className="py-2.5 px-4 bg-[#F5ECDC] border-r border-[#DFC8A2]">
                   सदस्य नाव व पद
                 </th>
-                <th scope="col" className="py-2.5 px-3 w-40 bg-slate-100 border-r border-slate-200">
+                <th scope="col" className="py-2.5 px-3 w-40 bg-[#F5ECDC] border-r border-[#DFC8A2]">
                   तालुका / केंद्र
                 </th>
-                <th scope="col" className="py-2.5 px-4 w-36 bg-slate-100">
+                <th scope="col" className="py-2.5 px-4 w-36 bg-[#F5ECDC]">
                   जिल्हा
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-sm text-slate-800">
+            <tbody className="divide-y divide-[#EFE3D4] text-sm text-[#351410]">
               {visibleMembers.map((member, idx) => (
                 <tr
                   key={member.id || member.memberNumber}
-                  className={`transition-colors hover:bg-slate-50 ${
-                    idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/40'
+                  className={`transition-colors hover:bg-[#FDFBF7] ${
+                    idx % 2 === 0 ? 'bg-white' : 'bg-[#FFFDF9]'
                   }`}
                 >
                   {/* Column 1: अनु. क्रमांक */}
-                  <td className="py-2.5 px-3 text-center font-mono tabular-nums font-semibold text-slate-600 border-r border-slate-100">
+                  <td className="py-2.5 px-3 text-center font-mono tabular-nums font-semibold text-[#6B4332] border-r border-[#EFE3D4]">
                     {member.srNo}
                   </td>
 
                   {/* Column 2: सदस्य क्रमांक */}
-                  <td className="py-2.5 px-4 font-mono tabular-nums font-bold text-[#0B2545] border-r border-slate-100">
+                  <td className="py-2.5 px-4 font-mono tabular-nums font-bold text-[#8C2D19] border-r border-[#EFE3D4]">
                     {member.memberNumber}
                   </td>
 
                   {/* Column 3: सदस्य नाव व पद */}
-                  <td className="py-2.5 px-4 font-medium text-slate-900 border-r border-slate-100">
-                    <div className="font-serifDevanagari font-bold text-sm sm:text-base text-slate-900 leading-tight">
+                  <td className="py-2.5 px-4 font-medium text-[#351410] border-r border-[#EFE3D4]">
+                    <div className="font-serifDevanagari font-bold text-sm sm:text-base text-[#4A0E0E] leading-tight">
                       {member.fullName}
                     </div>
                     {member.designation && (
-                      <span className="text-xs sm:text-sm text-slate-500 font-medium block mt-0.5">
+                      <span className="text-xs sm:text-sm text-[#6B4332] font-medium block mt-0.5">
                         {member.designation}
                       </span>
                     )}
                   </td>
 
                   {/* Column 4: तालुका व केंद्र */}
-                  <td className="py-2.5 px-3 text-slate-700 border-r border-slate-100">
-                    <span className="font-semibold text-slate-800">
+                  <td className="py-2.5 px-3 text-[#5E3A2B] border-r border-[#EFE3D4]">
+                    <span className="font-semibold text-[#351410]">
                       {member.taluka || '-'}
                     </span>
                     {member.centerName && (
-                      <span className="text-xs sm:text-sm text-slate-600 block mt-0.5">
+                      <span className="text-xs sm:text-sm text-[#6B4332] block mt-0.5">
                         केंद्र: {member.centerName}
                       </span>
                     )}
                   </td>
 
                   {/* Column 5: जिल्हा */}
-                  <td className="py-2.5 px-4 font-medium text-slate-800">
+                  <td className="py-2.5 px-4 font-medium text-[#351410]">
                     {member.district || '-'}
                   </td>
                 </tr>
               ))}
               {visibleLimit < filteredMembers.length && (
                 <tr>
-                  <td colSpan={5} className="py-3 px-4 text-center bg-slate-50">
+                  <td colSpan={5} className="py-3 px-4 text-center bg-[#FDFBF7]">
                     <button
                       type="button"
                       onClick={() =>
                         setVisibleLimit((prev) => Math.min(filteredMembers.length, prev + LOAD_MORE_STEP))
                       }
-                      className="text-xs sm:text-sm font-semibold text-[#0B2545] hover:underline cursor-pointer"
+                      className="text-xs sm:text-sm font-semibold text-[#8C2D19] hover:underline cursor-pointer"
                     >
                       आणखी सदस्य पहा ({filteredMembers.length - visibleLimit} उर्वरित) ↓
                     </button>
@@ -534,14 +534,14 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
           </table>
         </div>
       ) : (
-        <div className="py-12 px-4 text-center text-slate-500 text-sm bg-white">
-          <Users className="w-7 h-7 text-slate-300 mx-auto mb-2" />
-          <p className="font-bold text-slate-700 text-base">
+        <div className="py-12 px-4 text-center text-[#6B4332] text-sm bg-white">
+          <Users className="w-7 h-7 text-[#C4A88B] mx-auto mb-2" />
+          <p className="font-bold text-[#4A0E0E] text-base">
             {searchTerm || selectedDistrict || selectedTaluka
               ? 'शोध निकषांनुसार कोणताही सदस्य आढळला नाही'
               : 'नोंदणीकृत सदस्य यादी तपासली जात आहे...'}
           </p>
-          <p className="text-slate-500 mt-1 max-w-sm mx-auto">
+          <p className="text-[#6B4332] mt-1 max-w-sm mx-auto">
             {searchTerm || selectedDistrict || selectedTaluka
               ? 'कृपया शोध शब्द, जिल्हा किंवा तालुका फिल्टर बदलून पुन्हा प्रयत्न करा.'
               : 'कृपया अर्जाची स्थिती तपासा किंवा काही वेळाने पुन्हा पहा.'}
@@ -550,8 +550,8 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
       )}
 
       {/* Frame Footer with Clean Guidance */}
-      <div className="bg-slate-50 px-4 py-2.5 border-t border-slate-200 text-xs sm:text-sm text-slate-600">
-        <div className="font-medium text-slate-600">
+      <div className="bg-[#FDFBF7] px-4 py-2.5 border-t border-[#DFC8A2] text-xs sm:text-sm text-[#6B4332]">
+        <div className="font-medium text-[#6B4332]">
           टीप: उभी व आडवी स्क्रोल बार वापरून (किंवा मोबाईलवर स्क्रीन डावी-उजवी सरकवून) संपूर्ण तपशील पाहता येईल.
         </div>
       </div>

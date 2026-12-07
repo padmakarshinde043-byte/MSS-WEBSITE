@@ -91,16 +91,16 @@ export const PublicAppointmentLetterPage: React.FC<PublicAppointmentLetterPagePr
   const previewScale = Math.min(1, Math.max(0.36, (viewportWidth - 36) / A4_PX_WIDTH));
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 flex flex-col">
-      <header className="bg-[#0B2545] text-white border-b-2 border-[#b8860b] sticky top-0 z-20 print:hidden">
+    <div className="min-h-screen bg-[#FDFBF7] text-[#351410] flex flex-col">
+      <header className="bg-[#4A0E0E] text-white border-b-2 border-[#C59B27] sticky top-0 z-20 print:hidden">
         <div className="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Award className="w-5 h-5 text-[#efb24b] shrink-0" />
+            <Award className="w-5 h-5 text-[#C59B27] shrink-0" />
             <div>
               <h1 className="text-sm sm:text-base font-bold leading-tight">
                 मराठा सेवा संघ महाराष्ट्र राज्य
               </h1>
-              <p className="text-[11px] text-slate-200 flex items-center gap-1">
+              <p className="text-[11px] text-[#F3DFC1] flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
                 <span>प्रमाणित डिजिटल नियुक्तीपत्र पोर्टल</span>
               </p>
@@ -114,7 +114,7 @@ export const PublicAppointmentLetterPage: React.FC<PublicAppointmentLetterPagePr
                   type="button"
                   onClick={handleDownloadPdf}
                   disabled={isDownloading}
-                  className="min-h-[40px] bg-[#156B65] hover:bg-[#0F524D] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-60"
+                  className="min-h-[40px] bg-[#8C2D19] hover:bg-[#6B1612] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg inline-flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-60"
                 >
                   {isDownloading ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -147,31 +147,31 @@ export const PublicAppointmentLetterPage: React.FC<PublicAppointmentLetterPagePr
 
       <main className="flex-1 py-6 px-3 sm:px-6 flex flex-col items-center">
         {loading ? (
-          <div className="my-20 flex flex-col items-center gap-3 text-slate-600">
-            <RefreshCw className="w-8 h-8 animate-spin text-[#0B2545]" />
+          <div className="my-20 flex flex-col items-center gap-3 text-[#6B4332]">
+            <RefreshCw className="w-8 h-8 animate-spin text-[#8C2D19]" />
             <p className="text-sm font-semibold">अधिकृत नियुक्तीपत्र पडताळणी सुरू आहे...</p>
           </div>
         ) : error || !official ? (
-          <div className="my-12 max-w-md w-full bg-white rounded-xl border border-rose-200 p-6 text-center space-y-4 shadow-sm">
-            <AlertCircle className="w-10 h-10 text-rose-600 mx-auto" />
-            <h2 className="text-base font-bold text-slate-900">नियुक्तीपत्र उपलब्ध नाही</h2>
-            <p className="text-sm text-slate-600 leading-relaxed">{error}</p>
+          <div className="my-12 max-w-md w-full bg-white rounded-xl border border-[#DFC8A2] p-6 text-center space-y-4 shadow-sm">
+            <AlertCircle className="w-10 h-10 text-[#8C2D19] mx-auto" />
+            <h2 className="text-base font-bold text-[#4A0E0E]">नियुक्तीपत्र उपलब्ध नाही</h2>
+            <p className="text-sm text-[#6B4332] leading-relaxed">{error}</p>
             <button
               type="button"
               onClick={onGoHome}
-              className="min-h-[40px] bg-[#0B2545] hover:bg-[#143966] text-white text-sm font-semibold px-5 py-2 rounded-lg cursor-pointer"
+              className="min-h-[40px] bg-[#8C2D19] hover:bg-[#6B1612] text-white text-sm font-semibold px-5 py-2 rounded-lg cursor-pointer"
             >
               मराठा सेवा संघ मुख्यपृष्ठावर जा
             </button>
           </div>
         ) : (
           <div className="w-full max-w-5xl flex flex-col items-center gap-4">
-            <div className="w-full max-w-[794px] bg-white border border-slate-200 rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-700 print:hidden">
+            <div className="w-full max-w-[794px] bg-white border border-[#DFC8A2] rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E3A2B] print:hidden">
               <div>
-                पदाधिकारी: <strong className="text-[#0B2545]">{formatOfficialFullName(official)}</strong>
+                पदाधिकारी: <strong className="text-[#4A0E0E]">{formatOfficialFullName(official)}</strong>
               </div>
               <div className="font-mono tabular-nums">
-                संदर्भ क्र.: <strong className="text-[#851216]">MSS/2026/{String(serialNo).padStart(2, '0')}</strong>
+                संदर्भ क्र.: <strong className="text-[#8C2D19]">MSS/2026/{String(serialNo).padStart(2, '0')}</strong>
               </div>
             </div>
 

@@ -261,16 +261,16 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
       role="dialog"
       aria-modal="true"
       aria-label="सदस्याची माहिती दुरुस्त करा"
-      className="fixed inset-0 z-[100] bg-[#0B2545]/65 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-[100] bg-[#2A1304]/65 backdrop-blur-[2px] flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto"
     >
-      <div className="w-full max-w-2xl bg-white rounded-xl border border-slate-200 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div className="w-full max-w-2xl bg-white rounded-xl border border-[#D4BA92] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Header */}
-        <div className="bg-[#0B2545] border-b-2 border-amber-400 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
+        <div className="bg-[#4A0E0E] border-b-2 border-[#C59B27] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
           <div>
             <h3 className="font-serifDevanagari text-base sm:text-lg font-extrabold leading-tight">
               सदस्याची माहिती दुरुस्त करा
             </h3>
-            <p className="text-xs text-slate-200 mt-0.5 tabular-nums">
+            <p className="text-xs text-[#F3DFC1] mt-0.5 tabular-nums">
               सदस्य क्र.: {member.memberNumber || '—'} · {member.salutation || ''} {member.fullName || ''}
             </p>
           </div>
@@ -278,7 +278,7 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
             type="button"
             onClick={onClose}
             aria-label="बंद करा"
-            className="p-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#F3DFC1] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -292,15 +292,15 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
                 <CheckCircle2 className="w-7 h-7" />
               </div>
               <div className="space-y-2 max-w-md mx-auto">
-                <h4 className="font-serifDevanagari font-extrabold text-lg sm:text-xl text-[#0B2545]">
+                <h4 className="font-serifDevanagari font-extrabold text-lg sm:text-xl text-[#4A0E0E]">
                   {doneResult.title}
                 </h4>
-                <p className="text-sm text-slate-700 leading-relaxed">{doneResult.message}</p>
+                <p className="text-sm text-[#5E3A2B] leading-relaxed">{doneResult.message}</p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="bg-[#0B2545] hover:bg-[#143966] text-white text-sm font-bold px-6 py-2.5 rounded-lg transition-colors cursor-pointer"
+                className="bg-[#8C2D19] hover:bg-[#6B1612] text-white text-sm font-bold px-6 py-2.5 rounded-lg transition-colors cursor-pointer"
               >
                 ठीक आहे, बंद करा
               </button>
@@ -324,8 +324,8 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
               )}
 
               {/* Passport Photo Section */}
-              <div className="border border-slate-200 rounded-lg p-3.5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                <div className="w-20 h-24 rounded-lg border border-slate-300 bg-slate-100 overflow-hidden flex items-center justify-center shrink-0">
+              <div className="border border-[#DFC8A2] bg-[#FFFDF9] rounded-lg p-3.5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div className="w-20 h-24 rounded-lg border border-[#D4BA92] bg-[#FDFBF7] overflow-hidden flex items-center justify-center shrink-0">
                   {photo ? (
                     <img
                       src={photo}
@@ -334,12 +334,12 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <ImageIcon className="w-6 h-6 text-slate-400" />
+                    <ImageIcon className="w-6 h-6 text-[#8B6A4E]" />
                   )}
                 </div>
 
                 <div className="flex-1 space-y-2">
-                  <div className="text-sm font-bold text-[#0B2545]">पासपोर्ट फोटो</div>
+                  <div className="text-sm font-bold text-[#4A0E0E]">पासपोर्ट फोटो</div>
 
                   <div className="flex flex-wrap items-center gap-2">
                     <input
@@ -353,9 +353,9 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isProcessingPhoto}
-                      className="bg-white hover:bg-slate-50 text-[#0B2545] border border-slate-300 text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                      className="bg-white hover:bg-[#FDFBF7] text-[#4A0E0E] border border-[#D4BA92] text-xs font-bold px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                     >
-                      <Upload className="w-3.5 h-3.5" />
+                      <Upload className="w-3.5 h-3.5 text-[#9E3C16]" />
                       <span>{isProcessingPhoto ? 'फोटो तयार होत आहे...' : 'नवीन फोटो निवडा'}</span>
                     </button>
 
@@ -363,7 +363,7 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
                       <button
                         type="button"
                         onClick={handleResetPhoto}
-                        className="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-2 rounded-lg flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-semibold text-[#6B4332] hover:text-[#4A0E0E] px-2.5 py-2 rounded-lg flex items-center gap-1 cursor-pointer"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         <span>जुना फोटो ठेवा</span>
@@ -379,11 +379,11 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
               {/* Fields Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                 <div className="sm:col-span-3">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">अभिवादन</label>
+                  <label className="block text-xs font-bold text-[#5E3A2B] mb-1">अभिवादन</label>
                   <select
                     value={salutation}
                     onChange={(e) => setSalutation(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#156B65]/30 focus:border-[#156B65]"
+                    className="w-full px-3 py-2 text-sm border border-[#D4BA92] rounded-lg bg-white text-[#351410] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 focus:border-[#8C2D19]"
                   >
                     {SALUTATION_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -394,48 +394,48 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
                 </div>
 
                 <div className="sm:col-span-9">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">पूर्ण नाव</label>
+                  <label className="block text-xs font-bold text-[#5E3A2B] mb-1">पूर्ण नाव</label>
                   <input
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     maxLength={180}
                     required
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#156B65]/30 focus:border-[#156B65]"
+                    className="w-full px-3 py-2 text-sm border border-[#D4BA92] rounded-lg text-[#351410] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 focus:border-[#8C2D19]"
                   />
                 </div>
 
                 <div className="sm:col-span-6">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">मोबाईल क्रमांक (१० अंकी)</label>
+                  <label className="block text-xs font-bold text-[#5E3A2B] mb-1">मोबाईल क्रमांक (१० अंकी)</label>
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(toEnglishDigits(e.target.value).replace(/[^\d]/g, '').slice(0, 10))}
                     maxLength={10}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg font-mono tabular-nums focus:outline-none focus:ring-2 focus:ring-[#156B65]/30 focus:border-[#156B65]"
+                    className="w-full px-3 py-2 text-sm border border-[#D4BA92] rounded-lg font-mono tabular-nums text-[#351410] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 focus:border-[#8C2D19]"
                   />
                 </div>
 
                 <div className="sm:col-span-6">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">ई-मेल पत्ता</label>
+                  <label className="block text-xs font-bold text-[#5E3A2B] mb-1">ई-मेल पत्ता</label>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     maxLength={180}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#156B65]/30 focus:border-[#156B65]"
+                    className="w-full px-3 py-2 text-sm border border-[#D4BA92] rounded-lg text-[#351410] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 focus:border-[#8C2D19]"
                   />
                 </div>
 
                 <div className="sm:col-span-6">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">जिल्हा</label>
+                  <label className="block text-xs font-bold text-[#5E3A2B] mb-1">जिल्हा</label>
                   <select
                     value={district}
                     onChange={(e) => {
                       setDistrict(e.target.value);
                       setTaluka('');
                     }}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#156B65]/30 focus:border-[#156B65]"
+                    className="w-full px-3 py-2 text-sm border border-[#D4BA92] rounded-lg bg-white text-[#351410] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 focus:border-[#8C2D19]"
                   >
                     <option value="">जिल्हा निवडा</option>
                     {MAHARASHTRA_DISTRICTS.map((d) => (
@@ -447,12 +447,12 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
                 </div>
 
                 <div className="sm:col-span-6">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">तालुका</label>
+                  <label className="block text-xs font-bold text-[#5E3A2B] mb-1">तालुका</label>
                   {availableTalukas.length > 0 ? (
                     <select
                       value={taluka}
                       onChange={(e) => setTaluka(e.target.value)}
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#156B65]/30 focus:border-[#156B65]"
+                      className="w-full px-3 py-2 text-sm border border-[#D4BA92] rounded-lg bg-white text-[#351410] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 focus:border-[#8C2D19]"
                     >
                       <option value="">तालुका निवडा</option>
                       {availableTalukas.map((t) => (
@@ -471,37 +471,37 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
                       onChange={(e) => setTaluka(e.target.value)}
                       maxLength={120}
                       placeholder="तालुका प्रविष्ट करा"
-                      className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#156B65]/30 focus:border-[#156B65]"
+                      className="w-full px-3 py-2 text-sm border border-[#D4BA92] rounded-lg text-[#351410] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 focus:border-[#8C2D19]"
                     />
                   )}
                 </div>
 
                 <div className="sm:col-span-12">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">केंद्राचे नाव</label>
+                  <label className="block text-xs font-bold text-[#5E3A2B] mb-1">केंद्राचे नाव</label>
                   <input
                     type="text"
                     value={centerName}
                     onChange={(e) => setCenterName(e.target.value)}
                     maxLength={180}
                     placeholder="उदा. केंद्र - पिंपळगाव"
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#156B65]/30 focus:border-[#156B65]"
+                    className="w-full px-3 py-2 text-sm border border-[#D4BA92] rounded-lg text-[#351410] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 focus:border-[#8C2D19]"
                   />
                 </div>
 
                 <div className="sm:col-span-12">
-                  <label className="block text-xs font-bold text-slate-700 mb-1">संपूर्ण पत्ता</label>
+                  <label className="block text-xs font-bold text-[#5E3A2B] mb-1">संपूर्ण पत्ता</label>
                   <textarea
                     rows={2}
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     maxLength={500}
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#156B65]/30 focus:border-[#156B65]"
+                    className="w-full px-3 py-2 text-sm border border-[#D4BA92] rounded-lg text-[#351410] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 focus:border-[#8C2D19]"
                   />
                 </div>
 
                 <div className="sm:col-span-12">
-                  <label className="block text-xs font-bold text-[#0B2545] mb-1">
-                    दुरुस्तीचे कारण <span className="text-rose-600">*</span>
+                  <label className="block text-xs font-bold text-[#4A0E0E] mb-1">
+                    दुरुस्तीचे कारण <span className="text-[#8C2D19]">*</span>
                   </label>
                   <textarea
                     rows={2}
@@ -510,9 +510,9 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
                     maxLength={500}
                     required
                     placeholder="उदा. बदलीमुळे नवीन तालुका व केंद्र अद्ययावत करायचे आहे / फोटो बदलायचा आहे..."
-                    className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#156B65]/30 focus:border-[#156B65]"
+                    className="w-full px-3 py-2 text-sm border border-[#D4BA92] rounded-lg text-[#351410] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 focus:border-[#8C2D19]"
                   />
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1">
+                  <div className="flex items-center justify-between text-[11px] text-[#8B6A4E] mt-1">
                     <span>किमान १० अक्षरे आवश्यक</span>
                     <span className="tabular-nums">{reason.trim().length}/500</span>
                   </div>
@@ -520,21 +520,21 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
               </div>
 
               {/* Actions */}
-              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 pt-2 border-t border-slate-200">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 pt-2 border-t border-[#EFE3D4]">
                 <button
                   type="button"
                   onClick={onClose}
                   disabled={isSubmitting}
-                  className="px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-lg text-sm font-semibold text-[#4A0E0E] bg-[#FDFBF7] hover:bg-[#F5ECDC] border border-[#D4BA92] transition-colors cursor-pointer"
                 >
                   रद्द करा
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting || isProcessingPhoto || changedFieldLabels.length === 0}
-                  className="bg-[#0B2545] hover:bg-[#143966] disabled:opacity-50 text-white text-sm font-bold px-5 py-2.5 rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="bg-[#8C2D19] hover:bg-[#6B1612] disabled:opacity-50 text-white text-sm font-bold px-5 py-2.5 rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <Send className="w-4 h-4 text-amber-300" />
+                  <Send className="w-4 h-4 text-[#F3DFC1]" />
                   <span>{isSubmitting ? 'सबमिट होत आहे...' : 'दुरुस्ती सबमिट करा'}</span>
                 </button>
               </div>

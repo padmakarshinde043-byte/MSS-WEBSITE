@@ -25,7 +25,7 @@ interface PushLogItem {
 const TARGET_PAGE_OPTIONS = [
   { label: 'मुख्यपृष्ठ (Home)', value: '/' },
   { label: 'बातम्या (News)', value: '/news' },
-  { label: 'शासन निर्णय व परिपत्रके (GR & Circulars)', value: '/circulars' },
+  { label: 'आमच्याबद्दल व 34 कक्ष (About)', value: '/about' },
   { label: 'सदस्यत्व नोंदणी व सभासद यादी (Membership)', value: '/membership' },
   { label: 'जिल्हा नेतृत्व (District Leadership)', value: '/district-leadership' },
   { label: 'जिल्हा पदाधिकारी व नियुक्ती पत्रे (Appointments)', value: '/appointments' },
@@ -35,10 +35,10 @@ const TARGET_PAGE_OPTIONS = [
 
 const QUICK_TEMPLATES = [
   {
-    label: 'नवीन परिपत्रक / सूचना',
-    title: 'नवीन परिपत्रक व अधिकृत सूचना प्रसिद्ध!',
-    body: 'मराठा सेवा संघ महाराष्ट्र राज्य यांचे नवीन अधिकृत परिपत्रक / सूचना पोर्टलवर अपलोड करण्यात आले आहे. पाहण्यासाठी येथे क्लिक करा.',
-    url: '/circulars',
+    label: 'नवीन अधिकृत सूचना',
+    title: 'मराठा सेवा संघाची महत्त्वाची अधिकृत सूचना!',
+    body: 'मराठा सेवा संघ महाराष्ट्र राज्य यांची नवीन अधिकृत सूचना पोर्टलवर प्रसिद्ध झाली आहे. पाहण्यासाठी येथे क्लिक करा.',
+    url: '/news',
   },
   {
     label: 'ताजी बातमी',
@@ -264,7 +264,7 @@ export const AdminPushNotificationPanel: React.FC = () => {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="उदा. नवीन शासन निर्णय (GR) प्रसिद्ध!"
+              placeholder="उदा. मराठा सेवा संघाची महत्त्वाची अधिकृत सूचना!"
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-[#0b1e36] focus:outline-none focus:border-amber-500"
             />
           </div>

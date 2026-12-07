@@ -138,7 +138,7 @@ export const PresidentQuickPinPad: React.FC<PresidentQuickPinPadProps> = ({
   return (
     <div className="space-y-4">
       <div className="text-center space-y-1">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B2545]">
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4A0E0E]">
           <Smartphone className="w-4 h-4 text-[#c88a1e]" />
           <span>नोंदणीकृत मोबाईल · {deviceLabel || 'राज्याध्यक्ष मोबाईल'}</span>
         </div>
@@ -156,13 +156,13 @@ export const PresidentQuickPinPad: React.FC<PresidentQuickPinPadProps> = ({
               key={slot}
               className={`w-11 h-12 rounded-xl border-2 flex items-center justify-center transition-all ${
                 filled
-                  ? 'border-[#156B65] bg-[#0B2545]/8'
+                  ? 'border-[#8C2D19] bg-[#4A0E0E]/8'
                   : 'border-slate-300 bg-slate-50'
               }`}
             >
               <span
                 className={`w-3.5 h-3.5 rounded-full transition-transform ${
-                  filled ? 'bg-[#0B2545] scale-100' : 'bg-slate-300 scale-50 opacity-50'
+                  filled ? 'bg-[#4A0E0E] scale-100' : 'bg-slate-300 scale-50 opacity-50'
                 }`}
               />
             </div>
@@ -171,7 +171,7 @@ export const PresidentQuickPinPad: React.FC<PresidentQuickPinPadProps> = ({
       </div>
 
       {isVerifying && (
-        <div className="text-center text-xs font-semibold text-[#0B2545] flex items-center justify-center gap-1.5">
+        <div className="text-center text-xs font-semibold text-[#4A0E0E] flex items-center justify-center gap-1.5">
           <RefreshCw className="w-3.5 h-3.5 animate-spin" />
           <span>पिन पडताळणी सुरू आहे...</span>
         </div>
@@ -196,7 +196,7 @@ export const PresidentQuickPinPad: React.FC<PresidentQuickPinPadProps> = ({
               type="button"
               disabled={isVerifying}
               onClick={() => handleAppendDigit(digit)}
-              className="h-[52px] rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#0B2545] hover:text-white hover:border-[#156B65] active:scale-95 text-xl font-bold text-[#0B2545] tabular-nums transition-all cursor-pointer disabled:opacity-50"
+              className="h-[52px] rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#4A0E0E] hover:text-white hover:border-[#8C2D19] active:scale-95 text-xl font-bold text-[#4A0E0E] tabular-nums transition-all cursor-pointer disabled:opacity-50"
             >
               {digit}
             </button>
@@ -213,7 +213,7 @@ export const PresidentQuickPinPad: React.FC<PresidentQuickPinPadProps> = ({
             type="button"
             disabled={isVerifying}
             onClick={() => handleAppendDigit('0')}
-            className="h-[52px] rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#0B2545] hover:text-white hover:border-[#156B65] active:scale-95 text-xl font-bold text-[#0B2545] tabular-nums transition-all cursor-pointer disabled:opacity-50"
+            className="h-[52px] rounded-xl border border-slate-200 bg-slate-50 hover:bg-[#4A0E0E] hover:text-white hover:border-[#8C2D19] active:scale-95 text-xl font-bold text-[#4A0E0E] tabular-nums transition-all cursor-pointer disabled:opacity-50"
           >
             0
           </button>
@@ -233,7 +233,7 @@ export const PresidentQuickPinPad: React.FC<PresidentQuickPinPadProps> = ({
         <button
           type="button"
           onClick={() => onSwitchToPassword()}
-          className="w-full min-h-[44px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-[#0B2545] hover:bg-slate-100 inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+          className="w-full min-h-[44px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-[#4A0E0E] hover:bg-slate-100 inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
         >
           <KeyRound className="w-4 h-4 text-[#c88a1e]" />
           <span>संपूर्ण पासवर्डने लॉगिन करा</span>
@@ -384,9 +384,9 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
     >
       <div className="bg-white rounded-xl border border-slate-300 shadow-2xl max-w-md w-full overflow-hidden max-h-[92dvh] flex flex-col">
         {/* Institutional Header */}
-        <div className="bg-[#0B2545] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between border-b-2 border-[#efb24b] shrink-0">
+        <div className="bg-[#4A0E0E] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between border-b-2 border-[#C59B27] shrink-0">
           <div className="flex items-center gap-2">
-            <Smartphone className="w-4 h-4 text-[#efb24b] shrink-0" />
+            <Smartphone className="w-4 h-4 text-[#C59B27] shrink-0" />
             <h3 className="font-serifDevanagari text-base sm:text-lg font-bold">
               मोबाईल ४ अंकी जलद पिन सेटिंग्ज
             </h3>
@@ -413,7 +413,7 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
             {isThisDeviceActive ? (
               <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
             ) : (
-              <ShieldCheck className="w-4 h-4 text-[#0B2545] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-[#4A0E0E] shrink-0 mt-0.5" />
             )}
             <div className="leading-relaxed">
               {isThisDeviceActive ? (
@@ -442,7 +442,7 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
                 value={deviceLabel}
                 onChange={(e) => setDeviceLabel(e.target.value)}
                 placeholder="उदा. राज्याध्यक्ष मोबाईल"
-                className="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#156B65]"
+                className="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#8C2D19]"
               />
             </div>
 
@@ -460,7 +460,7 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
                   placeholder="••••"
                   value={pin1}
                   onChange={(e) => setPin1(sanitizePinInput(e.target.value))}
-                  className="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded-lg text-center text-lg font-bold tracking-[0.4em] tabular-nums focus:outline-none focus:border-[#156B65]"
+                  className="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded-lg text-center text-lg font-bold tracking-[0.4em] tabular-nums focus:outline-none focus:border-[#8C2D19]"
                 />
               </div>
               <div>
@@ -476,7 +476,7 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
                   placeholder="••••"
                   value={pin2}
                   onChange={(e) => setPin2(sanitizePinInput(e.target.value))}
-                  className="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded-lg text-center text-lg font-bold tracking-[0.4em] tabular-nums focus:outline-none focus:border-[#156B65]"
+                  className="w-full min-h-[44px] px-3 py-2 border border-slate-300 rounded-lg text-center text-lg font-bold tracking-[0.4em] tabular-nums focus:outline-none focus:border-[#8C2D19]"
                 />
               </div>
             </div>
@@ -494,9 +494,9 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
             <button
               type="submit"
               disabled={isSaving}
-              className="w-full min-h-[46px] bg-[#0B2545] hover:bg-[#143966] text-white font-semibold rounded-lg text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
+              className="w-full min-h-[46px] bg-[#4A0E0E] hover:bg-[#6B1612] text-white font-semibold rounded-lg text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
             >
-              <Lock className="w-4 h-4 text-[#efb24b]" />
+              <Lock className="w-4 h-4 text-[#C59B27]" />
               <span>
                 {isSaving
                   ? 'जतन करत आहे...'
@@ -510,7 +510,7 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
           {/* Enrolled Devices List & Revocation */}
           <div className="pt-4 border-t border-slate-200 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <h4 className="text-xs sm:text-sm font-bold text-[#0B2545]">
+              <h4 className="text-xs sm:text-sm font-bold text-[#4A0E0E]">
                 नोंदणीकृत डिव्हाइसेस ({devices.length})
               </h4>
               {devices.length > 0 && (
