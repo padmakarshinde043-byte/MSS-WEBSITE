@@ -17,25 +17,25 @@ const DYNAMIC_LEADERSHIP_STORAGE_KEY = 'mss_dynamic_leadership_v2';
 
 const ROW_GLOSSY_THEMES = [
   {
-    card: 'bg-white border-[#DFC8A2] shadow-sm hover:border-[#9E3C16]/50',
+    card: 'bg-white border-[#E7E5E4] shadow-sm hover:border-[#D97706]/50',
     glossTop: 'from-[#FAF2E3]/60 via-transparent to-transparent',
-    headerBg: 'bg-[#FAF2E3] border-[#DFC8A2] text-[#4A0E0E]',
-    pinColor: 'text-[#9E3C16]',
-    slotBg: 'bg-[#FDFBF7]/70 border-[#DFC8A2]',
+    headerBg: 'bg-[#FDFBF7] border-[#E7E5E4] text-[#0F172A]',
+    pinColor: 'text-[#B45309]',
+    slotBg: 'bg-[#FDFBF7]/70 border-[#E7E5E4]',
     photoRing: 'ring-1 ring-[#D4BA92]',
-    roleBadgeLeft: 'bg-[#4A0E0E] text-[#FFFDF9] border-[#4A0E0E]',
-    roleBadgeRight: 'bg-[#FAF2E3] text-[#4A0E0E] border-[#D4BA92]',
+    roleBadgeLeft: 'bg-[#0F172A] text-[#FFFDF9] border-[#0F172A]',
+    roleBadgeRight: 'bg-[#FDFBF7] text-[#0F172A] border-[#E7E5E4]',
     glowOrb: 'bg-[#C59B27]/10',
   },
   {
-    card: 'bg-[#FFFDF9] border-[#DFC8A2] shadow-sm hover:border-[#9E3C16]/50',
+    card: 'bg-white border-[#E7E5E4] shadow-sm hover:border-[#D97706]/50',
     glossTop: 'from-[#F5ECDC]/60 via-transparent to-transparent',
-    headerBg: 'bg-[#F5ECDC] border-[#DFC8A2] text-[#4A0E0E]',
-    pinColor: 'text-[#8C2D19]',
-    slotBg: 'bg-white border-[#DFC8A2]',
+    headerBg: 'bg-[#FDFBF7] border-[#E7E5E4] text-[#0F172A]',
+    pinColor: 'text-[#B45309]',
+    slotBg: 'bg-white border-[#E7E5E4]',
     photoRing: 'ring-1 ring-[#D4BA92]',
-    roleBadgeLeft: 'bg-[#4A0E0E] text-[#FFFDF9] border-[#4A0E0E]',
-    roleBadgeRight: 'bg-[#FAF2E3] text-[#4A0E0E] border-[#D4BA92]',
+    roleBadgeLeft: 'bg-[#0F172A] text-[#FFFDF9] border-[#0F172A]',
+    roleBadgeRight: 'bg-[#FDFBF7] text-[#0F172A] border-[#E7E5E4]',
     glowOrb: 'bg-[#9E3C16]/8',
   },
 ] as const;
@@ -154,7 +154,7 @@ const DistrictCard: React.FC<DistrictCardProps> = React.memo(({ row, theme }) =>
           className={`rounded-2xl border p-2.5 flex flex-col items-center text-center ${theme.slotBg}`}
         >
           <div
-            className={`w-full aspect-[4/4.5] rounded-xl overflow-hidden bg-[#F5ECDC] mb-2.5 flex items-center justify-center shrink-0 ${theme.photoRing}`}
+            className={`w-full aspect-[4/4.5] rounded-xl overflow-hidden bg-[#FDFBF7] mb-2.5 flex items-center justify-center shrink-0 ${theme.photoRing}`}
           >
             {pres?.photo ? (
               <img
@@ -166,7 +166,7 @@ const DistrictCard: React.FC<DistrictCardProps> = React.memo(({ row, theme }) =>
                 referrerPolicy="no-referrer"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center text-[#8B6A4E] bg-[#F5ECDC] px-1">
+              <div className="w-full h-full flex flex-col items-center justify-center text-[#8B6A4E] bg-[#FDFBF7] px-1">
                 <ImageIcon className="w-7 h-7 opacity-45" />
                 <span className="text-[10px] font-bold mt-1 text-[#8B6A4E]">फोटो नाही</span>
               </div>
@@ -174,7 +174,7 @@ const DistrictCard: React.FC<DistrictCardProps> = React.memo(({ row, theme }) =>
           </div>
 
           <div className="flex-1 w-full flex flex-col justify-between items-center gap-2 pt-0.5">
-            <h3 className="w-full font-serifDevanagari text-[15px] sm:text-[17px] font-black text-[#351410] leading-snug tracking-normal break-words bg-white rounded-lg px-2 py-1.5 border border-[#DFC8A2]">
+            <h3 className="w-full font-serifDevanagari text-[15px] sm:text-[17px] font-black text-[#0F172A] leading-snug tracking-normal break-words bg-white rounded-lg px-2 py-1.5 border border-[#E7E5E4]">
               {hasPresName ? pres!.name : '-'}
             </h3>
             <span
@@ -190,7 +190,7 @@ const DistrictCard: React.FC<DistrictCardProps> = React.memo(({ row, theme }) =>
           className={`rounded-2xl border p-2.5 flex flex-col items-center text-center ${theme.slotBg}`}
         >
           <div
-            className={`w-full aspect-[4/4.5] rounded-xl overflow-hidden bg-[#F5ECDC] mb-2.5 flex items-center justify-center shrink-0 ${theme.photoRing}`}
+            className={`w-full aspect-[4/4.5] rounded-xl overflow-hidden bg-[#FDFBF7] mb-2.5 flex items-center justify-center shrink-0 ${theme.photoRing}`}
           >
             {sec?.photo ? (
               <img
@@ -202,7 +202,7 @@ const DistrictCard: React.FC<DistrictCardProps> = React.memo(({ row, theme }) =>
                 referrerPolicy="no-referrer"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center text-[#8B6A4E] bg-[#F5ECDC] px-1">
+              <div className="w-full h-full flex flex-col items-center justify-center text-[#8B6A4E] bg-[#FDFBF7] px-1">
                 <ImageIcon className="w-7 h-7 opacity-45" />
                 <span className="text-[10px] font-bold mt-1 text-[#8B6A4E]">फोटो नाही</span>
               </div>
@@ -210,7 +210,7 @@ const DistrictCard: React.FC<DistrictCardProps> = React.memo(({ row, theme }) =>
           </div>
 
           <div className="flex-1 w-full flex flex-col justify-between items-center gap-2 pt-0.5">
-            <h3 className="w-full font-serifDevanagari text-[15px] sm:text-[17px] font-black text-[#351410] leading-snug tracking-normal break-words bg-white rounded-lg px-2 py-1.5 border border-[#DFC8A2]">
+            <h3 className="w-full font-serifDevanagari text-[15px] sm:text-[17px] font-black text-[#0F172A] leading-snug tracking-normal break-words bg-white rounded-lg px-2 py-1.5 border border-[#E7E5E4]">
               {hasSecName ? sec!.name : '-'}
             </h3>
             <span
@@ -422,12 +422,12 @@ export const DistrictLeadershipTab: React.FC<DistrictLeadershipTabProps> = ({ se
   }, [districtRows, districtSearch]);
 
   return (
-    <div className="bg-[#FDFBF7] pt-4 pb-10 text-[#351410] mhs-tab-enter">
+    <div className="bg-[#FDFBF7] pt-4 pb-10 text-[#0F172A] mhs-tab-enter">
       {/* Page Header */}
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-4">
-        <div className="border-b border-[#DFC8A2] pb-3.5 flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+        <div className="border-b border-[#E7E5E4] pb-3.5 flex flex-col lg:flex-row lg:items-end justify-between gap-3">
           <div>
-            <h1 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#4A0E0E]">
+            <h1 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#0F172A]">
               जिल्हा पदाधिकारी
             </h1>
           </div>
@@ -440,7 +440,7 @@ export const DistrictLeadershipTab: React.FC<DistrictLeadershipTabProps> = ({ se
                 placeholder="जिल्हा किंवा नाव शोधा..."
                 value={districtSearch}
                 onChange={(e) => setDistrictSearch(e.target.value)}
-                className="w-full text-sm pl-9 pr-3 py-2.5 border border-[#D4BA92] rounded-xl focus:outline-none focus:border-[#8C2D19] bg-white text-[#351410] placeholder:text-[#8B6A4E]"
+                className="w-full text-sm pl-9 pr-3 py-2.5 border border-[#E7E5E4] rounded-xl focus:outline-none focus:border-[#D97706] bg-white text-[#0F172A] placeholder:text-[#8B6A4E]"
               />
             </div>
 
@@ -451,7 +451,7 @@ export const DistrictLeadershipTab: React.FC<DistrictLeadershipTabProps> = ({ se
                   setCurrentTab('leadership');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="px-4 py-2.5 rounded-xl bg-[#4A0E0E] hover:bg-[#8C2D19] text-[#FFFDF9] font-bold text-xs sm:text-sm border border-[#C59B27]/35 shadow-sm transition-colors whitespace-nowrap cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#F97316] text-[#FFFDF9] font-bold text-xs sm:text-sm border border-[#D97706]/35 shadow-sm transition-colors whitespace-nowrap cursor-pointer"
               >
                 ← राज्य पदाधिकारी पहा
               </button>
@@ -462,18 +462,18 @@ export const DistrictLeadershipTab: React.FC<DistrictLeadershipTabProps> = ({ se
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
         {/* Count Strip */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white border border-[#DFC8A2] rounded-2xl px-4 py-3 shadow-sm">
-          <div className="flex items-center gap-2 text-sm sm:text-base font-bold text-[#4A0E0E]">
-            <Users className="w-4 h-4 text-[#9E3C16] shrink-0" />
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white border border-[#E7E5E4] rounded-2xl px-4 py-3 shadow-sm">
+          <div className="flex items-center gap-2 text-sm sm:text-base font-bold text-[#0F172A]">
+            <Users className="w-4 h-4 text-[#B45309] shrink-0" />
             <span>जिल्हाध्यक्ष व जिल्हा सरचिटणीस कार्यकारिणी</span>
           </div>
-          <span className="text-xs sm:text-sm font-semibold text-[#6B4332] bg-[#FAF2E3] border border-[#DFC8A2] px-3 py-1 rounded-md">
-            एकूण जिल्हे: <strong className="font-mono text-[#4A0E0E]">{filteredRows.length}</strong>
+          <span className="text-xs sm:text-sm font-semibold text-[#475569] bg-[#FDFBF7] border border-[#E7E5E4] px-3 py-1 rounded-md">
+            एकूण जिल्हे: <strong className="font-mono text-[#0F172A]">{filteredRows.length}</strong>
           </span>
         </div>
 
         {filteredRows.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#DFC8A2] p-12 text-center text-[#6B4332] shadow-sm">
+          <div className="bg-white rounded-2xl border border-[#E7E5E4] p-12 text-center text-[#475569] shadow-sm">
             कोणताही जिल्हा किंवा पदाधिकारी आढळला नाही.
           </div>
         ) : (

@@ -931,18 +931,18 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
   };
 
   return (
-    <div className="bg-[#FDFBF7] pt-3 pb-10 text-[#351410]">
+    <div className="bg-[#FDFBF7] pt-3 pb-10 text-[#0F172A]">
       <div className="max-w-[1000px] mx-auto px-4">
         {/* Institutional Page Masthead & Standard Portal Navigation Tabs */}
-        <div className="bg-white border border-[#DFC8A2] border-t-4 border-t-[#4A0E0E] rounded-lg mb-4 overflow-hidden shadow-sm">
+        <div className="bg-white border border-[#E7E5E4] border-t-4 border-t-[#4A0E0E] rounded-lg mb-4 overflow-hidden shadow-sm">
           <div className="px-4 py-3 sm:px-6 sm:py-3.5">
-            <h1 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#4A0E0E] leading-snug">
+            <h1 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0F172A] leading-snug">
               सदस्यत्व नोंदणी व अधिकृत सभासद यादी
             </h1>
           </div>
 
           {/* Standard Horizontal Portal Section Tabs */}
-          <div className="border-t border-[#DFC8A2] bg-[#FDFBF7] px-2 sm:px-6 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div className="border-t border-[#E7E5E4] bg-[#FDFBF7] px-2 sm:px-6 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <button
               type="button"
               onClick={() => {
@@ -951,8 +951,8 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               }}
               className={`px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeJumpTab === 'directory'
-                  ? 'border-[#8C2D19] text-[#4A0E0E] bg-white'
-                  : 'border-transparent text-[#6B4332] hover:text-[#4A0E0E]'
+                  ? 'border-[#D97706] text-[#0F172A] bg-white'
+                  : 'border-transparent text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               १. सदस्य यादी
@@ -965,8 +965,8 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               }}
               className={`my-1.5 px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-bold rounded-md border whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-all cursor-pointer ${
                 activeJumpTab === 'track'
-                  ? 'bg-[#4A0E0E] text-white border-[#4A0E0E] ring-1 ring-[#C59B27]/70'
-                  : 'bg-white text-[#4A0E0E] border-[#D4BA92] hover:bg-[#4A0E0E] hover:text-white'
+                  ? 'bg-[#0F172A] text-white border-[#0F172A] ring-1 ring-[#D97706]/70'
+                  : 'bg-white text-[#0F172A] border-[#E7E5E4] hover:bg-[#0F172A] hover:text-white'
               }`}
             >
               <Search className="w-3.5 h-3.5 shrink-0" />
@@ -980,8 +980,8 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               }}
               className={`my-1.5 px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-bold rounded-md border whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-all cursor-pointer ${
                 activeJumpTab === 'correction'
-                  ? 'bg-[#4A0E0E] text-white border-[#4A0E0E] ring-1 ring-[#C59B27]/70'
-                  : 'bg-white text-[#4A0E0E] border-[#D4BA92] hover:bg-[#4A0E0E] hover:text-white'
+                  ? 'bg-[#0F172A] text-white border-[#0F172A] ring-1 ring-[#D97706]/70'
+                  : 'bg-white text-[#0F172A] border-[#E7E5E4] hover:bg-[#0F172A] hover:text-white'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
@@ -995,8 +995,8 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               }}
               className={`my-1.5 px-3.5 sm:px-4 py-1.5 text-xs sm:text-sm font-extrabold rounded-md border whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-all cursor-pointer shadow-xs ${
                 activeJumpTab === 'register'
-                  ? 'bg-[#8C2D19] text-white border-[#C59B27] ring-1 ring-[#C59B27]/70'
-                  : 'bg-[#8C2D19] text-white border-[#8C2D19] hover:bg-[#6B1612]'
+                  ? 'bg-[#F97316] text-white border-[#D97706] ring-1 ring-[#D97706]/70'
+                  : 'bg-[#F97316] text-white border-[#D97706] hover:bg-[#EA580C]'
               }`}
             >
               <UserCheck className="w-3.5 h-3.5 shrink-0 text-[#F3DFC1]" />
@@ -1016,12 +1016,12 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
         {/* 2. अर्जाची स्थिती तपासा */}
         <div
           ref={trackSectionRef}
-          className="scroll-mt-24 bg-white rounded-lg border border-[#D4BA92] shadow-sm mb-8 overflow-hidden"
+          className="scroll-mt-24 bg-white rounded-lg border border-[#E7E5E4] shadow-sm mb-8 overflow-hidden"
         >
-          <div className="bg-[#4A0E0E] border-b-2 border-[#C59B27] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="bg-[#0F172A] border-b-2 border-[#D97706] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[#C59B27]/15 border border-[#C59B27]/45 flex items-center justify-center shrink-0">
-                <Search className="w-5 h-5 text-[#C59B27]" />
+              <div className="w-9 h-9 rounded-lg bg-[#C59B27]/15 border border-[#D97706]/45 flex items-center justify-center shrink-0">
+                <Search className="w-5 h-5 text-[#B45309]" />
               </div>
               <h3 className="font-serifDevanagari font-extrabold text-lg sm:text-xl text-white leading-tight tracking-tight">
                 अर्जाची स्थिती तपासा व आय-कार्ड मिळवा
@@ -1034,7 +1034,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
           <div className="p-5 sm:p-6 bg-[#FDFBF7]/75">
             <div className="flex flex-col gap-3">
-              <p className="text-sm sm:text-base text-[#4A0E0E] font-bold leading-relaxed">
+              <p className="text-sm sm:text-base text-[#0F172A] font-bold leading-relaxed">
                 आपला १० अंकी मोबाईल नंबर, सदस्य क्रमांक किंवा अर्ज संदर्भ क्रमांक खालील रकान्यात प्रविष्ट करा:
               </p>
 
@@ -1046,13 +1046,13 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                     placeholder="उदा. 9876543210 किंवा MS/2026/..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full text-sm sm:text-base text-[#351410] bg-white border border-[#D4BA92] focus:border-[#8C2D19] rounded-md pl-10 pr-4 py-2.5 focus:outline-none"
+                    className="w-full text-sm sm:text-base text-[#0F172A] bg-white border border-[#E7E5E4] focus:border-[#D97706] rounded-md pl-10 pr-4 py-2.5 focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isTrackingStatus}
-                  className="bg-[#8C2D19] hover:bg-[#6B1612] disabled:opacity-70 text-white text-sm sm:text-base font-bold px-6 py-2.5 rounded-md shrink-0 flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+                  className="bg-[#F97316] hover:bg-[#EA580C] disabled:opacity-70 text-white text-sm sm:text-base font-bold px-6 py-2.5 rounded-md shrink-0 flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
                 >
                   <Search className="w-4 h-4 text-[#F3DFC1]" />
                   <span>{isTrackingStatus ? 'तपासत आहे...' : 'स्थिती तपासा'}</span>
@@ -1061,7 +1061,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
             </div>
 
           {cardDownloadError && (
-            <div className="mt-3 p-3 bg-[#FDF2EE] border border-[#8C2D19]/30 text-[#8C2D19] text-sm font-medium rounded-md flex items-center gap-2">
+            <div className="mt-3 p-3 bg-[#FDF2EE] border border-[#D97706]/30 text-[#B45309] text-sm font-medium rounded-md flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{cardDownloadError}</span>
             </div>
@@ -1072,26 +1072,26 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
             <div className={`mt-4 p-4 sm:p-5 rounded-md border ${
               searchResult.status === 'approved'
                 ? 'bg-emerald-50/40 border-emerald-300'
-                : 'bg-[#FAF2E3] border-[#C59B27]/50'
+                : 'bg-[#FDFBF7] border-[#D97706]/50'
             }`}>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#DFC8A2]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E7E5E4]">
                 <div className="flex items-center gap-3">
                   {searchResult.photo || trackedOfficial?.photo ? (
                     <img
                       src={searchResult.photo || trackedOfficial?.photo}
                       alt={searchResult.fullName}
-                      className="w-12 h-14 object-cover rounded border border-[#D4BA92] shrink-0"
+                      className="w-12 h-14 object-cover rounded border border-[#E7E5E4] shrink-0"
                     />
                   ) : (
-                    <div className="w-12 h-14 bg-[#F5ECDC] rounded border border-[#D4BA92] flex items-center justify-center text-[#8B6A4E] shrink-0">
+                    <div className="w-12 h-14 bg-[#FDFBF7] rounded border border-[#E7E5E4] flex items-center justify-center text-[#8B6A4E] shrink-0">
                       <ImageIcon className="w-5 h-5" />
                     </div>
                   )}
                   <div>
-                    <span className="font-serifDevanagari font-bold text-[#4A0E0E] text-lg sm:text-xl block">
+                    <span className="font-serifDevanagari font-bold text-[#0F172A] text-lg sm:text-xl block">
                       {searchResult.salutation} {searchResult.fullName}
                     </span>
-                    <span className="text-sm text-[#6B4332]">
+                    <span className="text-sm text-[#475569]">
                       जिल्हा: <strong>{searchResult.district}</strong>
                       {searchResult.taluka && ` · तालुका: ${searchResult.taluka}`}
                       {searchResult.centerName && ` · केंद्र: ${searchResult.centerName}`}
@@ -1104,7 +1104,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                   className={`px-2.5 py-1 rounded text-xs sm:text-sm font-semibold self-start sm:self-auto border ${
                     searchResult.status === 'approved'
                       ? 'bg-emerald-700 text-white border-emerald-800'
-                      : 'bg-[#FAF2E3] text-[#4A0E0E] border-[#D4BA92]'
+                      : 'bg-[#FDFBF7] text-[#0F172A] border-[#E7E5E4]'
                   }`}
                 >
                   {searchResult.status === 'approved' ? 'मंजूर (Approved)' : 'प्रलंबित (Pending)'}
@@ -1119,27 +1119,27 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                     <span>अभिनंदन, आपले आजीवन सदस्यत्व मंजूर करण्यात आले आहे.</span>
                   </div>
 
-                  <div className="bg-white p-3.5 sm:p-4 rounded-md border border-[#DFC8A2] text-sm text-[#5E3A2B] space-y-3">
+                  <div className="bg-white p-3.5 sm:p-4 rounded-md border border-[#E7E5E4] text-sm text-[#334155] space-y-3">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <span className="text-[#6B4332] block text-xs sm:text-sm">अधिकृत आजीवन सदस्य क्रमांक:</span>
-                        <strong className="text-base sm:text-lg text-[#8C2D19] font-mono tabular-nums">
+                        <span className="text-[#475569] block text-xs sm:text-sm">अधिकृत आजीवन सदस्य क्रमांक:</span>
+                        <strong className="text-base sm:text-lg text-[#B45309] font-mono tabular-nums">
                           {searchResult.memberNumber || 'MS/2026/MAHA/0001'}
                         </strong>
                       </div>
 
                       {trackedOfficial && (
-                        <div className="bg-[#FDFBF7] border border-[#D4BA92] rounded-md px-3 py-1.5">
-                          <span className="text-[#9E3C16] block text-xs font-semibold">
+                        <div className="bg-[#FDFBF7] border border-[#E7E5E4] rounded-md px-3 py-1.5">
+                          <span className="text-[#B45309] block text-xs font-semibold">
                             संघटनेतील अधिकृत पद ({trackedOfficial.jurisdictionSubtitle}):
                           </span>
                           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 mt-0.5">
-                            <strong className="text-sm sm:text-base text-[#4A0E0E] font-bold">
+                            <strong className="text-sm sm:text-base text-[#0F172A] font-bold">
                               {trackedOfficial.designationTitle}
                             </strong>
-                            <span className="text-xs sm:text-sm text-[#5E3A2B]">
+                            <span className="text-xs sm:text-sm text-[#334155]">
                               नियुक्ती क्र.:{' '}
-                              <strong className="font-mono tabular-nums text-[#8C2D19]">
+                              <strong className="font-mono tabular-nums text-[#B45309]">
                                 {trackedOfficial.appointmentNumber}
                               </strong>
                             </span>
@@ -1153,7 +1153,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                         type="button"
                         onClick={() => handleDownloadApprovedCertificate(searchResult)}
                         disabled={isDownloadingCert}
-                        className="bg-[#8C2D19] hover:bg-[#6B1612] text-white font-semibold text-sm px-4 py-2.5 rounded-md flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-2xs"
+                        className="bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold text-sm px-4 py-2.5 rounded-md flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-2xs"
                       >
                         <Download className={`w-4 h-4 shrink-0 ${isDownloadingCert ? 'animate-spin' : ''}`} />
                         <span>
@@ -1170,9 +1170,9 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                           type="button"
                           onClick={() => handleDownloadOfficialIdCard(trackedOfficial)}
                           disabled={isDownloadingOfficialCard}
-                          className="bg-[#4A0E0E] hover:bg-[#3A0A0A] text-white font-semibold text-sm px-4 py-2.5 rounded-md flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-2xs border border-[#C59B27]/50"
+                          className="bg-[#0F172A] hover:bg-[#1E293B] text-white font-semibold text-sm px-4 py-2.5 rounded-md flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-2xs border border-[#D97706]/50"
                         >
-                          <Award className={`w-4 h-4 text-[#C59B27] shrink-0 ${isDownloadingOfficialCard ? 'animate-spin' : ''}`} />
+                          <Award className={`w-4 h-4 text-[#B45309] shrink-0 ${isDownloadingOfficialCard ? 'animate-spin' : ''}`} />
                           <span>
                             {isDownloadingOfficialCard
                               ? 'पदाधिकारी आय-कार्ड तयार होत आहे...'
@@ -1185,7 +1185,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 </div>
               ) : (
                 <div className="mt-3 space-y-3">
-                  <div className="text-sm sm:text-base text-[#4A0E0E] font-medium bg-white p-3 rounded-md border border-[#D4BA92] leading-relaxed">
+                  <div className="text-sm sm:text-base text-[#0F172A] font-medium bg-white p-3 rounded-md border border-[#E7E5E4] leading-relaxed">
                     आपला अर्ज जतन आहे, परंतु <strong>₹226.00</strong> सदस्यत्व शुल्क अद्याप प्रलंबित आहे. पेमेंट पूर्ण करताच आपले सदस्यत्व आय-कार्ड उपलब्ध होईल.
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -1197,7 +1197,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                         handleStartRazorpayCheckout(searchResult as MembershipApplication);
                       }}
                       disabled={isRazorpayLoading}
-                      className="bg-[#8C2D19] hover:bg-[#6B1612] disabled:opacity-60 text-white text-sm font-semibold px-4 py-2.5 rounded-md flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="bg-[#F97316] hover:bg-[#EA580C] disabled:opacity-60 text-white text-sm font-semibold px-4 py-2.5 rounded-md flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <CreditCard className="w-4 h-4" />
                       <span>{isRazorpayLoading ? 'पेमेंट खिडकी उघडत आहे...' : 'Razorpay ने ₹226.00 भरा'}</span>
@@ -1208,7 +1208,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                         setPendingApp(searchResult as MembershipApplication);
                         setShowPaymentModal(true);
                       }}
-                      className="bg-white hover:bg-[#FDFBF7] text-[#4A0E0E] border border-[#D4BA92] text-sm font-semibold px-4 py-2.5 rounded-md flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="bg-white hover:bg-[#FDFBF7] text-[#0F172A] border border-[#E7E5E4] text-sm font-semibold px-4 py-2.5 rounded-md flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                       <span>पेमेंट पर्याय व स्थिती तपासा</span>
@@ -1217,12 +1217,12 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
                   {/* If pending member is also an official, allow downloading their Official ID Card immediately */}
                   {trackedOfficial && (
-                    <div className="bg-white border border-[#D4BA92] rounded-md p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="text-sm text-[#351410]">
-                        <span className="text-xs font-bold text-[#9E3C16] block">
+                    <div className="bg-white border border-[#E7E5E4] rounded-md p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="text-sm text-[#0F172A]">
+                        <span className="text-xs font-bold text-[#B45309] block">
                           अधिकृत पदाधिकारी नोंद आढळली ({trackedOfficial.jurisdictionSubtitle})
                         </span>
-                        <strong className="text-base text-[#4A0E0E]">{trackedOfficial.designationTitle}</strong>
+                        <strong className="text-base text-[#0F172A]">{trackedOfficial.designationTitle}</strong>
                         <span className="mx-2 text-[#C4A88B]">·</span>
                         <span>
                           नियुक्ती क्र.: <strong className="font-mono tabular-nums">{trackedOfficial.appointmentNumber}</strong>
@@ -1232,9 +1232,9 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                         type="button"
                         onClick={() => handleDownloadOfficialIdCard(trackedOfficial)}
                         disabled={isDownloadingOfficialCard}
-                        className="bg-[#4A0E0E] hover:bg-[#8C2D19] text-white font-semibold text-sm px-4 py-2.5 rounded-md flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shrink-0"
+                        className="bg-[#0F172A] hover:bg-[#F97316] text-white font-semibold text-sm px-4 py-2.5 rounded-md flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shrink-0"
                       >
-                        <Award className={`w-4 h-4 text-[#C59B27] shrink-0 ${isDownloadingOfficialCard ? 'animate-spin' : ''}`} />
+                        <Award className={`w-4 h-4 text-[#B45309] shrink-0 ${isDownloadingOfficialCard ? 'animate-spin' : ''}`} />
                         <span>
                           {isDownloadingOfficialCard
                             ? 'पदाधिकारी आय-कार्ड तयार होत आहे...'
@@ -1250,44 +1250,44 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
           {/* Direct Official Result Card */}
           {!searchResult && trackedOfficial && (
-            <div className="mt-4 p-4 sm:p-5 rounded-md border border-[#D4BA92] bg-white">
+            <div className="mt-4 p-4 sm:p-5 rounded-md border border-[#E7E5E4] bg-white">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#EFE3D4]">
                 <div className="flex items-center gap-3">
                   {trackedOfficial.photo ? (
                     <img
                       src={trackedOfficial.photo}
                       alt={trackedOfficial.displayName}
-                      className="w-12 h-14 object-cover rounded border border-[#D4BA92] shrink-0"
+                      className="w-12 h-14 object-cover rounded border border-[#E7E5E4] shrink-0"
                     />
                   ) : (
-                    <div className="w-12 h-14 bg-[#F5ECDC] rounded border border-[#D4BA92] flex items-center justify-center text-[#8B6A4E] shrink-0">
+                    <div className="w-12 h-14 bg-[#FDFBF7] rounded border border-[#E7E5E4] flex items-center justify-center text-[#8B6A4E] shrink-0">
                       <ImageIcon className="w-5 h-5" />
                     </div>
                   )}
                   <div>
-                    <span className="font-serifDevanagari font-bold text-[#4A0E0E] text-lg sm:text-xl block">
+                    <span className="font-serifDevanagari font-bold text-[#0F172A] text-lg sm:text-xl block">
                       {trackedOfficial.displayName}
                     </span>
-                    <span className="text-sm text-[#5E3A2B]">
-                      पद: <strong className="text-[#8C2D19]">{trackedOfficial.designationTitle}</strong>
+                    <span className="text-sm text-[#334155]">
+                      पद: <strong className="text-[#B45309]">{trackedOfficial.designationTitle}</strong>
                       {' · '}
                       <strong>{trackedOfficial.jurisdictionSubtitle}</strong>
                     </span>
                   </div>
                 </div>
 
-                <span className="px-2.5 py-1 rounded text-xs sm:text-sm font-semibold self-start sm:self-auto bg-[#4A0E0E] text-white border border-[#4A0E0E]">
+                <span className="px-2.5 py-1 rounded text-xs sm:text-sm font-semibold self-start sm:self-auto bg-[#0F172A] text-white border border-[#0F172A]">
                   अधिकृत पदाधिकारी
                 </span>
               </div>
 
-              <div className="mt-4 bg-[#FDFBF7] p-3.5 sm:p-4 rounded-md border border-[#DFC8A2] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="mt-4 bg-[#FDFBF7] p-3.5 sm:p-4 rounded-md border border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-0.5">
-                  <span className="text-[#6B4332] block text-xs sm:text-sm">नियुक्ती क्रमांक:</span>
-                  <strong className="text-base sm:text-lg text-[#8C2D19] font-mono tabular-nums">
+                  <span className="text-[#475569] block text-xs sm:text-sm">नियुक्ती क्रमांक:</span>
+                  <strong className="text-base sm:text-lg text-[#B45309] font-mono tabular-nums">
                     {trackedOfficial.appointmentNumber}
                   </strong>
-                  <p className="text-xs text-[#6B4332] pt-1">
+                  <p className="text-xs text-[#475569] pt-1">
                     टीप: आपली आजीवन सदस्यत्व नोंद अद्याप पूर्ण नसेल, तर खालील फॉर्ममधून नोंदणी करता येईल.
                   </p>
                 </div>
@@ -1296,9 +1296,9 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                   type="button"
                   onClick={() => handleDownloadOfficialIdCard(trackedOfficial)}
                   disabled={isDownloadingOfficialCard}
-                  className="bg-[#4A0E0E] hover:bg-[#8C2D19] text-white font-semibold text-sm px-4 py-2.5 rounded-md flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shrink-0 shadow-2xs border border-[#C59B27]/50"
+                  className="bg-[#0F172A] hover:bg-[#F97316] text-white font-semibold text-sm px-4 py-2.5 rounded-md flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shrink-0 shadow-2xs border border-[#D97706]/50"
                 >
-                  <Award className={`w-4 h-4 text-[#C59B27] shrink-0 ${isDownloadingOfficialCard ? 'animate-spin' : ''}`} />
+                  <Award className={`w-4 h-4 text-[#B45309] shrink-0 ${isDownloadingOfficialCard ? 'animate-spin' : ''}`} />
                   <span>
                     {isDownloadingOfficialCard
                       ? 'पदाधिकारी आय-कार्ड तयार होत आहे...'
@@ -1310,7 +1310,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           )}
 
           {searchResult === 'not_found' && !trackedOfficial && (
-            <div className="mt-4 p-3.5 bg-[#FDF2EE] border border-[#8C2D19]/30 text-[#8C2D19] text-sm font-medium rounded-md flex items-center gap-2">
+            <div className="mt-4 p-3.5 bg-[#FDF2EE] border border-[#D97706]/30 text-[#B45309] text-sm font-medium rounded-md flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>कोणताही अर्ज आढळला नाही. कृपया अचूक १० अंकी मोबाईल नंबर, सदस्य क्रमांक किंवा अर्ज क्रमांक तपासून पुन्हा प्रयत्न करा.</span>
             </div>
@@ -1322,11 +1322,11 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
         <section
           ref={correctionSectionRef}
           aria-labelledby="member-correction-heading"
-          className="scroll-mt-24 bg-white rounded-lg border border-[#D4BA92] shadow-sm mb-8 overflow-hidden"
+          className="scroll-mt-24 bg-white rounded-lg border border-[#E7E5E4] shadow-sm mb-8 overflow-hidden"
         >
-          <div className="bg-[#4A0E0E] border-b-2 border-[#C59B27] px-5 py-4 flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#C59B27]/15 border border-[#C59B27]/45 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5 text-[#C59B27]" />
+          <div className="bg-[#0F172A] border-b-2 border-[#D97706] px-5 py-4 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#C59B27]/15 border border-[#D97706]/45 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5 text-[#B45309]" />
             </div>
             <h3
               id="member-correction-heading"
@@ -1338,7 +1338,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
           <div className="p-5 sm:p-6 bg-[#FDFBF7]/75">
             <div className="flex flex-col gap-3">
-              <p className="text-sm sm:text-base text-[#4A0E0E] font-bold leading-relaxed">
+              <p className="text-sm sm:text-base text-[#0F172A] font-bold leading-relaxed">
                 आपला नोंदणीकृत १० अंकी मोबाईल नंबर आणि अचूक ई-मेल आयडी खालील रकान्यात प्रविष्ट करा:
               </p>
 
@@ -1363,7 +1363,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                       if (correctionError) setCorrectionError('');
                       if (correctionNotice) setCorrectionNotice('');
                     }}
-                    className="w-full text-sm sm:text-base font-mono tabular-nums text-[#351410] bg-white border border-[#D4BA92] focus:border-[#8C2D19] rounded-md pl-10 pr-3.5 py-2.5 focus:outline-none"
+                    className="w-full text-sm sm:text-base font-mono tabular-nums text-[#0F172A] bg-white border border-[#E7E5E4] focus:border-[#D97706] rounded-md pl-10 pr-3.5 py-2.5 focus:outline-none"
                   />
                 </div>
 
@@ -1381,16 +1381,16 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                       if (correctionError) setCorrectionError('');
                       if (correctionNotice) setCorrectionNotice('');
                     }}
-                    className="w-full text-sm sm:text-base text-[#351410] bg-white border border-[#D4BA92] focus:border-[#8C2D19] rounded-md pl-10 pr-3.5 py-2.5 focus:outline-none"
+                    className="w-full text-sm sm:text-base text-[#0F172A] bg-white border border-[#E7E5E4] focus:border-[#D97706] rounded-md pl-10 pr-3.5 py-2.5 focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isVerifyingCorrection}
-                  className="sm:col-span-3 bg-[#4A0E0E] hover:bg-[#8C2D19] disabled:opacity-70 text-white text-sm sm:text-base font-bold px-5 py-2.5 rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+                  className="sm:col-span-3 bg-[#0F172A] hover:bg-[#F97316] disabled:opacity-70 text-white text-sm sm:text-base font-bold px-5 py-2.5 rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#C59B27] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#B45309] shrink-0" />
                   <span>{isVerifyingCorrection ? 'तपासत आहे...' : 'माहिती दुरुस्त करा'}</span>
                 </button>
               </form>
@@ -1399,9 +1399,9 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
             {correctionError && (
               <div
                 role="alert"
-                className="mt-3.5 p-3.5 bg-[#FDF2EE] border border-[#8C2D19]/30 text-[#8C2D19] text-sm font-semibold rounded-md flex items-start gap-2"
+                className="mt-3.5 p-3.5 bg-[#FDF2EE] border border-[#D97706]/30 text-[#B45309] text-sm font-semibold rounded-md flex items-start gap-2"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#8C2D19]" />
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B45309]" />
                 <span>{correctionError}</span>
               </div>
             )}
@@ -1409,9 +1409,9 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
             {correctionNotice && (
               <div
                 role="status"
-                className="mt-3.5 p-3.5 bg-[#FAF2E3] border border-[#C59B27]/50 text-[#4A0E0E] text-sm font-semibold rounded-md flex items-start gap-2"
+                className="mt-3.5 p-3.5 bg-[#FDFBF7] border border-[#D97706]/50 text-[#0F172A] text-sm font-semibold rounded-md flex items-start gap-2"
               >
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#9E3C16]" />
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#B45309]" />
                 <span>{correctionNotice}</span>
               </div>
             )}
@@ -1419,11 +1419,11 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
         </section>
 
         {/* 3. नवीन सदस्यत्व नोंदणी अर्ज Header */}
-        <div ref={formSectionRef} className="bg-white border border-[#DFC8A2] border-t-4 border-t-[#8C2D19] rounded-lg p-4 sm:p-5 mb-5 shadow-sm">
-          <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#4A0E0E]">
+        <div ref={formSectionRef} className="bg-white border border-[#E7E5E4] border-t-4 border-t-[#8C2D19] rounded-lg p-4 sm:p-5 mb-5 shadow-sm">
+          <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0F172A]">
             नवीन आजीवन सदस्यत्व नोंदणी अर्ज
           </h2>
-          <p className="text-base text-[#5E3A2B] mt-1.5 leading-relaxed">
+          <p className="text-base text-[#334155] mt-1.5 leading-relaxed">
             मराठा सेवा संघ महाराष्ट्र राज्यचे अधिकृत आजीवन सभासदत्व मिळवण्यासाठी खालील सर्व आवश्यक माहिती अचूक भरा.
           </p>
         </div>
@@ -1431,30 +1431,30 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
         {/* Main Application Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
           {formAlert && (
-            <div className="p-3.5 bg-[#FDF2EE] border border-[#8C2D19]/35 text-[#8C2D19] text-sm rounded-md flex items-center gap-2 font-medium">
+            <div className="p-3.5 bg-[#FDF2EE] border border-[#D97706]/35 text-[#B45309] text-sm rounded-md flex items-center gap-2 font-medium">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{formAlert}</span>
             </div>
           )}
 
           {/* Section 1: Personal Details & Passport Photo Upload with Live Preview */}
-          <div className="bg-white rounded-lg border border-[#DFC8A2] p-5 sm:p-6 space-y-4 shadow-sm">
-            <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#4A0E0E] pb-2.5 border-b border-[#EFE3D4]">
+          <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 space-y-4 shadow-sm">
+            <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A] pb-2.5 border-b border-[#EFE3D4]">
               १. वैयक्तिक माहिती व पासपोर्ट फोटो
             </h2>
 
             {/* Marathi Language Notice */}
-            <div className="bg-[#FDFBF7] border border-[#DFC8A2] border-l-4 border-l-[#9E3C16] px-3.5 py-2.5 rounded-md text-sm sm:text-base text-[#351410] leading-relaxed">
+            <div className="bg-[#FDFBF7] border border-[#E7E5E4] border-l-4 border-l-[#9E3C16] px-3.5 py-2.5 rounded-md text-sm sm:text-base text-[#0F172A] leading-relaxed">
               <strong>सूचना:</strong> अर्जातील वैयक्तिक माहिती (नाव, पत्ता, कार्यक्षेत्र / गाव व छंद) <strong>फक्त मराठी भाषेतच</strong> भरावी.
             </div>
 
             {/* Passport Photo Upload, Interactive Crop & Live Sample ID Card Preview Section */}
-            <div className="bg-[#FDFBF7] border border-[#DFC8A2] rounded-xl p-4 sm:p-5 space-y-4">
+            <div className="bg-[#FDFBF7] border border-[#E7E5E4] rounded-xl p-4 sm:p-5 space-y-4">
               <div>
-                <label className="font-bold text-[#4A0E0E] block mb-1 text-sm sm:text-base">
-                  पासपोर्ट फोटो अपलोड व सेट करा <span className="text-[#8C2D19]">*</span>
+                <label className="font-bold text-[#0F172A] block mb-1 text-sm sm:text-base">
+                  पासपोर्ट फोटो अपलोड व सेट करा <span className="text-[#B45309]">*</span>
                 </label>
-                <p className="text-xs sm:text-sm text-[#6B4332] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                   फोटो निवडताच स्क्रीनवर क्रॉप चौकट उघडेल. चेहरा मध्यभागी सेट करून पक्का करा; खालील नमुना आय-कार्डवर आपला फोटो जसाच्या तसा कसा दिसेल हे लगेच पाहता येईल.
                 </p>
               </div>
@@ -1464,13 +1464,13 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 <div className="lg:col-span-5 space-y-2.5">
                   <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="border-2 border-dashed border-[#D4BA92] hover:border-[#8C2D19] bg-white rounded-xl p-4 text-center cursor-pointer transition-colors hover:bg-[#FFFDF9]"
+                    className="border-2 border-dashed border-[#E7E5E4] hover:border-[#D97706] bg-white rounded-xl p-4 text-center cursor-pointer transition-colors hover:bg-white"
                   >
-                    <Upload className="w-7 h-7 text-[#9E3C16] mx-auto mb-1.5" />
-                    <p className="text-sm font-bold text-[#4A0E0E]">
+                    <Upload className="w-7 h-7 text-[#B45309] mx-auto mb-1.5" />
+                    <p className="text-sm font-bold text-[#0F172A]">
                       {photoDataUrl ? 'दुसरा फोटो निवडण्यासाठी क्लिक करा' : 'फोटो निवडण्यासाठी येथे क्लिक करा'}
                     </p>
-                    <p className="text-xs text-[#6B4332] mt-0.5">
+                    <p className="text-xs text-[#475569] mt-0.5">
                       JPG / PNG · निवडल्यावर चेहरा क्रॉप करता येईल
                     </p>
                     <input
@@ -1490,29 +1490,29 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                           if (!rawCropPhotoSrc) setRawCropPhotoSrc(photoDataUrl);
                           setShowPhotoCropModal(true);
                         }}
-                        className="flex-1 min-h-[38px] px-3 py-1.5 rounded-lg bg-[#4A0E0E] hover:bg-[#8C2D19] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+                        className="flex-1 min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0F172A] hover:bg-[#F97316] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors"
                       >
-                        <Crop className="w-3.5 h-3.5 text-[#C59B27]" />
+                        <Crop className="w-3.5 h-3.5 text-[#B45309]" />
                         <span>फोटो पुन्हा अ‍ॅडजस्ट करा</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-[#FAF2E3] border border-[#D4BA92] text-[#4A0E0E] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                        className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white hover:bg-[#FDFBF7] border border-[#E7E5E4] text-[#0F172A] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                       >
-                        <Upload className="w-3.5 h-3.5 text-[#9E3C16]" />
+                        <Upload className="w-3.5 h-3.5 text-[#B45309]" />
                         <span>बदला</span>
                       </button>
                     </div>
                   )}
 
                   {isUploadingPhoto && (
-                    <p className="text-xs sm:text-sm text-[#4A0E0E] font-semibold">
+                    <p className="text-xs sm:text-sm text-[#0F172A] font-semibold">
                       फोटो प्रक्रिया सुरू आहे...
                     </p>
                   )}
                   {photoError && (
-                    <p className="text-xs sm:text-sm text-[#8C2D19] font-semibold">
+                    <p className="text-xs sm:text-sm text-[#B45309] font-semibold">
                       {photoError}
                     </p>
                   )}
@@ -1656,14 +1656,14 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
             {/* Personal Details Inputs with Strict Marathi Guidance */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base pt-2">
               <div>
-                <label className="font-bold text-[#4A0E0E] block mb-1">
-                  पद / आदरार्थी (Salutation) <span className="text-[#8C2D19]">*</span>
+                <label className="font-bold text-[#0F172A] block mb-1">
+                  पद / आदरार्थी (Salutation) <span className="text-[#B45309]">*</span>
                 </label>
                 <select
                   value={salutation}
                   onChange={(e) => setSalutation(e.target.value)}
                   required
-                  className="w-full p-2.5 bg-white border border-[#D4BA92] rounded-md focus:outline-none focus:border-[#8C2D19]"
+                  className="w-full p-2.5 bg-white border border-[#E7E5E4] rounded-md focus:outline-none focus:border-[#D97706]"
                 >
                   <option value="श्री">श्री</option>
                   <option value="सौ">सौ</option>
@@ -1674,21 +1674,21 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               </div>
 
               <div>
-                <label className="font-bold text-[#4A0E0E] block mb-1">
-                  संपूर्ण नाव (प्रथम, मधले, आडनाव) <span className="text-[#8C2D19]">*</span>
+                <label className="font-bold text-[#0F172A] block mb-1">
+                  संपूर्ण नाव (प्रथम, मधले, आडनाव) <span className="text-[#B45309]">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-[#D4BA92] focus:border-[#8C2D19] rounded-md focus:outline-none transition-colors"
+                  className="w-full p-2.5 bg-white border border-[#E7E5E4] focus:border-[#D97706] rounded-md focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#4A0E0E] block mb-1">
-                  WhatsApp मोबाईल नंबर <span className="text-[#8C2D19]">*</span>
+                <label className="font-bold text-[#0F172A] block mb-1">
+                  WhatsApp मोबाईल नंबर <span className="text-[#B45309]">*</span>
                 </label>
                 <input
                   type="tel"
@@ -1698,29 +1698,29 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                     const clean = toEnglishDigits(e.target.value).replace(/\D/g, '').slice(0, 10);
                     setPhone(clean);
                   }}
-                  className="w-full p-2.5 bg-white border border-[#D4BA92] rounded-md focus:outline-none focus:border-[#8C2D19]"
+                  className="w-full p-2.5 bg-white border border-[#E7E5E4] rounded-md focus:outline-none focus:border-[#D97706]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#4A0E0E] block mb-1">
-                  ई-मेल पत्ता (Email) <span className="text-[#8C2D19]">*</span>
+                <label className="font-bold text-[#0F172A] block mb-1">
+                  ई-मेल पत्ता (Email) <span className="text-[#B45309]">*</span>
                 </label>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-[#D4BA92] rounded-md focus:outline-none focus:border-[#8C2D19]"
+                  className="w-full p-2.5 bg-white border border-[#E7E5E4] rounded-md focus:outline-none focus:border-[#D97706]"
                 />
-                <p className="text-xs sm:text-sm text-[#6B4332] mt-1">
+                <p className="text-xs sm:text-sm text-[#475569] mt-1">
                   सदस्यत्व मंजूर झाल्यावर आपले अधिकृत सदस्य क्रमांक व अभिनंदन संदेश थेट या ई-मेलवर पाठवला जाईल.
                 </p>
               </div>
 
               <div>
-                <label className="font-bold text-[#4A0E0E] block mb-1">
-                  सध्या आपण कार्यरत असणारा जिल्हा निवडा <span className="text-[#8C2D19]">*</span>
+                <label className="font-bold text-[#0F172A] block mb-1">
+                  सध्या आपण कार्यरत असणारा जिल्हा निवडा <span className="text-[#B45309]">*</span>
                 </label>
                 <select
                   value={district}
@@ -1730,7 +1730,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                     setCenterName('');
                   }}
                   required
-                  className="w-full p-2.5 bg-white border border-[#D4BA92] rounded-md focus:outline-none focus:border-[#8C2D19]"
+                  className="w-full p-2.5 bg-white border border-[#E7E5E4] rounded-md focus:outline-none focus:border-[#D97706]"
                 >
                   <option value="">-- सध्या आपण कार्यरत असणारा जिल्हा निवडा --</option>
                   {MAHARASHTRA_DISTRICTS.map((d) => (
@@ -1742,15 +1742,15 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               </div>
 
               <div>
-                <label className="font-bold text-[#4A0E0E] block mb-1">
-                  सध्या आपण कार्यरत असलेला तालुका निवडा <span className="text-[#8C2D19]">*</span>
+                <label className="font-bold text-[#0F172A] block mb-1">
+                  सध्या आपण कार्यरत असलेला तालुका निवडा <span className="text-[#B45309]">*</span>
                 </label>
                 <select
                   value={taluka}
                   onChange={(e) => setTaluka(e.target.value)}
                   required
                   disabled={!district}
-                  className="w-full p-2.5 bg-white border border-[#D4BA92] rounded-md focus:outline-none focus:border-[#8C2D19] disabled:bg-[#F5ECDC] disabled:cursor-not-allowed font-medium text-[#351410]"
+                  className="w-full p-2.5 bg-white border border-[#E7E5E4] rounded-md focus:outline-none focus:border-[#D97706] disabled:bg-[#FDFBF7] disabled:cursor-not-allowed font-medium text-[#0F172A]"
                 >
                   <option value="">{district ? '-- सध्या आपण कार्यरत असलेला तालुका निवडा --' : '-- आधी जिल्हा निवडा --'}</option>
                   {availableTalukas.map((t) => (
@@ -1763,25 +1763,25 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
               {/* तालुका निवडल्यास कार्यक्षेत्र / गाव प्रविष्ट करण्याचा बॉक्स */}
               {taluka && (
-                <div className="sm:col-span-2 bg-[#FDFBF7] p-4 rounded-md border border-[#DFC8A2] space-y-1.5">
-                  <label className="font-bold text-[#4A0E0E] block text-sm sm:text-base">
-                    कार्यक्षेत्र / गाव / शाखा नाव लिहा <span className="text-[#8C2D19]">*</span>
+                <div className="sm:col-span-2 bg-[#FDFBF7] p-4 rounded-md border border-[#E7E5E4] space-y-1.5">
+                  <label className="font-bold text-[#0F172A] block text-sm sm:text-base">
+                    कार्यक्षेत्र / गाव / शाखा नाव लिहा <span className="text-[#B45309]">*</span>
                   </label>
                   <input
                     type="text"
                     required
                     value={centerName}
                     onChange={(e) => setCenterName(e.target.value)}
-                    className="w-full p-2.5 bg-white border border-[#D4BA92] focus:border-[#8C2D19] rounded-md focus:outline-none text-sm sm:text-base font-semibold text-[#351410]"
+                    className="w-full p-2.5 bg-white border border-[#E7E5E4] focus:border-[#D97706] rounded-md focus:outline-none text-sm sm:text-base font-semibold text-[#0F172A]"
                   />
-                  <p className="text-xs sm:text-sm text-[#6B4332]">
+                  <p className="text-xs sm:text-sm text-[#475569]">
                     आपण ज्या गाव / शहर / मराठा सेवा संघ शाखेत कार्यरत आहात त्याचे नाव मराठीत प्रविष्ट करा.
                   </p>
                 </div>
               )}
 
               <div>
-                <label className="font-bold text-[#4A0E0E] block mb-1">
+                <label className="font-bold text-[#0F172A] block mb-1">
                   कुटुंबातील एकूण सदस्य
                 </label>
                 <input
@@ -1789,40 +1789,40 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                   min="1"
                   value={familyMembers}
                   onChange={(e) => setFamilyMembers(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-[#D4BA92] rounded-md focus:outline-none focus:border-[#8C2D19]"
+                  className="w-full p-2.5 bg-white border border-[#E7E5E4] rounded-md focus:outline-none focus:border-[#D97706]"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#4A0E0E] block mb-1">
+                <label className="font-bold text-[#0F172A] block mb-1">
                   छंद / विशेष आवड
                 </label>
                 <input
                   type="text"
                   value={hobby}
                   onChange={(e) => setHobby(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-[#D4BA92] focus:border-[#8C2D19] rounded-md focus:outline-none transition-colors"
+                  className="w-full p-2.5 bg-white border border-[#E7E5E4] focus:border-[#D97706] rounded-md focus:outline-none transition-colors"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="font-bold text-[#4A0E0E] block mb-1">
-                  पूर्ण निवासी व कार्यालयीन पत्ता / कार्यक्षेत्र <span className="text-[#8C2D19]">*</span>
+                <label className="font-bold text-[#0F172A] block mb-1">
+                  पूर्ण निवासी व कार्यालयीन पत्ता / कार्यक्षेत्र <span className="text-[#B45309]">*</span>
                 </label>
                 <textarea
                   required
                   rows={2}
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-[#D4BA92] focus:border-[#8C2D19] rounded-md focus:outline-none transition-colors"
+                  className="w-full p-2.5 bg-white border border-[#E7E5E4] focus:border-[#D97706] rounded-md focus:outline-none transition-colors"
                 />
               </div>
             </div>
           </div>
 
           {/* Section 2: Educational & Professional Qualifications */}
-          <div className="bg-white rounded-lg border border-[#DFC8A2] p-5 sm:p-6 space-y-4 shadow-sm">
-            <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#4A0E0E] pb-2.5 border-b border-[#EFE3D4]">
+          <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 space-y-4 shadow-sm">
+            <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A] pb-2.5 border-b border-[#EFE3D4]">
               २. शैक्षणिक व व्यावसायिक माहिती
             </h2>
 
@@ -1830,14 +1830,14 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* 1. शैक्षणिक पात्रता */}
                 <div>
-                  <label className="font-bold text-[#4A0E0E] block mb-1">
-                    शैक्षणिक पात्रता <span className="text-[#8C2D19]">*</span>
+                  <label className="font-bold text-[#0F172A] block mb-1">
+                    शैक्षणिक पात्रता <span className="text-[#B45309]">*</span>
                   </label>
                   <select
                     value={education}
                     onChange={(e) => setEducation(e.target.value)}
                     required
-                    className="w-full p-2.5 bg-white border border-[#D4BA92] rounded-md focus:outline-none focus:border-[#8C2D19]"
+                    className="w-full p-2.5 bg-white border border-[#E7E5E4] rounded-md focus:outline-none focus:border-[#D97706]"
                   >
                     <option value="">शैक्षणिक पात्रता निवडा</option>
                     <option value="बारावी (12th)">बारावी (12th)</option>
@@ -1852,14 +1852,14 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
                 {/* 2. व्यवसाय / क्षेत्र */}
                 <div>
-                  <label className="font-bold text-[#4A0E0E] block mb-1">
-                    व्यवसाय / कार्यक्षेत्र <span className="text-[#8C2D19]">*</span>
+                  <label className="font-bold text-[#0F172A] block mb-1">
+                    व्यवसाय / कार्यक्षेत्र <span className="text-[#B45309]">*</span>
                   </label>
                   <select
                     value={professionalQualification}
                     onChange={(e) => setProfessionalQualification(e.target.value)}
                     required
-                    className="w-full p-2.5 bg-white border border-[#D4BA92] rounded-md focus:outline-none focus:border-[#8C2D19]"
+                    className="w-full p-2.5 bg-white border border-[#E7E5E4] rounded-md focus:outline-none focus:border-[#D97706]"
                   >
                     <option value="">व्यवसाय / कार्यक्षेत्र निवडा</option>
                     {TEACHER_PROFESSIONAL_QUALIFICATIONS.map((qual) => (
@@ -1874,14 +1874,14 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               {/* 3. संबंधित कक्ष / सभासद संवर्ग */}
               <div className="space-y-3">
                 <div>
-                  <label className="font-bold text-[#4A0E0E] block mb-1">
-                    संबंधित कक्ष / सभासद संवर्ग <span className="text-[#8C2D19]">*</span>
+                  <label className="font-bold text-[#0F172A] block mb-1">
+                    संबंधित कक्ष / सभासद संवर्ग <span className="text-[#B45309]">*</span>
                   </label>
                   <select
                     value={professional}
                     onChange={(e) => setProfessional(e.target.value)}
                     required
-                    className="w-full p-2.5 bg-white border border-[#D4BA92] rounded-md focus:outline-none focus:border-[#8C2D19]"
+                    className="w-full p-2.5 bg-white border border-[#E7E5E4] rounded-md focus:outline-none focus:border-[#D97706]"
                   >
                     <option value="">संबंधित कक्ष / संवर्ग निवडा</option>
                     {OFFICIAL_CADRES.map((cadre) => (
@@ -1896,21 +1896,21 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           </div>
 
           {/* Section 3: Membership Fee & Consolidated Official Support Notice */}
-          <div className="bg-white rounded-lg border border-[#DFC8A2] p-5 sm:p-6 space-y-4 shadow-sm">
-            <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#4A0E0E] pb-2.5 border-b border-[#EFE3D4]">
+          <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 space-y-4 shadow-sm">
+            <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A] pb-2.5 border-b border-[#EFE3D4]">
               ३. सदस्यत्व शुल्क तपशील व पेमेंट सूचना
             </h2>
 
             {/* Official Fee Structure Table */}
-            <div className="border border-[#D4BA92] rounded-md overflow-hidden">
+            <div className="border border-[#E7E5E4] rounded-md overflow-hidden">
               <table className="w-full text-sm text-left border-collapse">
-                <thead className="bg-[#F5ECDC] text-[#4A0E0E] border-b border-[#D4BA92]">
+                <thead className="bg-[#FDFBF7] text-[#0F172A] border-b border-[#E7E5E4]">
                   <tr>
                     <th className="py-2.5 px-4 font-bold">शुल्काचा तपशील</th>
                     <th className="py-2.5 px-4 font-bold text-right w-36">रक्कम (INR)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFE3D4] text-[#351410]">
+                <tbody className="divide-y divide-[#F1EFEA] text-[#0F172A]">
                   <tr>
                     <td className="py-2.5 px-4">आजीवन सदस्यत्व शुल्क (एकदाच देय)</td>
                     <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold">₹ 100.00</td>
@@ -1923,44 +1923,44 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                     <td className="py-2.5 px-4">पेमेंट गेटवे चार्ज</td>
                     <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold">₹ 6.00</td>
                   </tr>
-                  <tr className="bg-[#FDFBF7] font-bold text-[#4A0E0E]">
+                  <tr className="bg-[#FDFBF7] font-bold text-[#0F172A]">
                     <td className="py-2.5 px-4">एकूण ऑनलाईन देय रक्कम</td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums text-base text-[#8C2D19]">₹ 226.00</td>
+                    <td className="py-2.5 px-4 text-right font-mono tabular-nums text-base text-[#B45309]">₹ 226.00</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <div className="bg-[#FDFBF7] border border-[#DFC8A2] rounded-md px-4 py-3 text-sm sm:text-base text-[#5E3A2B] leading-relaxed flex items-start gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-[#9E3C16] shrink-0 mt-1" />
+            <div className="bg-[#FDFBF7] border border-[#E7E5E4] rounded-md px-4 py-3 text-sm sm:text-base text-[#334155] leading-relaxed flex items-start gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-[#B45309] shrink-0 mt-1" />
               <span>
                 अर्ज सबमिट केल्यानंतर सुरक्षित <strong>Razorpay Payment Window</strong> उघडेल. त्याद्वारे UPI (PhonePe / GPay / Paytm) किंवा डेबिट/क्रेडिट कार्डने ₹226.00 शुल्क भरता येईल.
               </span>
             </div>
 
             {/* Single Consolidated Support & Instruction Notice */}
-            <div className="bg-[#FAF2E3] border border-[#D4BA92] rounded-md p-4 text-sm sm:text-base text-[#351410] space-y-2 leading-relaxed">
-              <div className="font-bold text-base sm:text-lg text-[#4A0E0E] flex items-center gap-1.5">
-                <Phone className="w-4 h-4 text-[#8C2D19] shrink-0" />
+            <div className="bg-[#FDFBF7] border border-[#E7E5E4] rounded-md p-4 text-sm sm:text-base text-[#0F172A] space-y-2 leading-relaxed">
+              <div className="font-bold text-base sm:text-lg text-[#0F172A] flex items-center gap-1.5">
+                <Phone className="w-4 h-4 text-[#B45309] shrink-0" />
                 <span>महत्त्वाची सूचना व पेमेंट साहाय्य</span>
               </div>
-              <ol className="list-decimal pl-5 space-y-1.5 text-[#5E3A2B]">
+              <ol className="list-decimal pl-5 space-y-1.5 text-[#334155]">
                 <li>
                   पेमेंट पूर्ण झाल्यानंतर आपले अधिकृत PDF आय-कार्ड तयार होण्यास सुमारे <strong>५ मिनिटे</strong> लागू शकतात; त्यानंतर वरील <strong>"अर्जाची स्थिती तपासा"</strong> विभागातून आय-कार्ड डाऊनलोड करता येईल.
                 </li>
                 <li>
-                  पेमेंट कट होऊनही १० मिनिटांनंतर अर्ज मंजूर न झाल्यास अथवा पेमेंट पूर्ण करण्यासंदर्भात काही तांत्रिक अडचण असल्यास मराठा सेवा संघाच्या अधिकृत संपर्क क्रमांकावर किंवा <a href="mailto:contact@marathasevasangh.in" className="font-bold text-[#8C2D19] underline">contact@marathasevasangh.in</a> वर पेमेंटचा स्क्रीनशॉट शेअर करावा.
+                  पेमेंट कट होऊनही १० मिनिटांनंतर अर्ज मंजूर न झाल्यास अथवा पेमेंट पूर्ण करण्यासंदर्भात काही तांत्रिक अडचण असल्यास मराठा सेवा संघाच्या अधिकृत संपर्क क्रमांकावर किंवा <a href="mailto:contact@marathasevasangh.in" className="font-bold text-[#B45309] underline">contact@marathasevasangh.in</a> वर पेमेंटचा स्क्रीनशॉट शेअर करावा.
                 </li>
               </ol>
             </div>
           </div>
 
           {/* Terms & Conditions (सदस्यत्वाचे नियम व अटी) */}
-          <div className="bg-[#FDFBF7] border border-[#DFC8A2] rounded-lg p-4 sm:p-5 space-y-2 text-sm sm:text-base text-[#351410]">
-            <h3 className="font-serifDevanagari text-base sm:text-lg font-bold text-[#4A0E0E] pb-2 border-b border-[#DFC8A2] flex items-center gap-2">
+          <div className="bg-[#FDFBF7] border border-[#E7E5E4] rounded-lg p-4 sm:p-5 space-y-2 text-sm sm:text-base text-[#0F172A]">
+            <h3 className="font-serifDevanagari text-base sm:text-lg font-bold text-[#0F172A] pb-2 border-b border-[#E7E5E4] flex items-center gap-2">
               <span>सदस्यत्वाचे नियम व अटी (Terms & Conditions)</span>
             </h3>
-            <ol className="list-decimal pl-5 space-y-2 text-[#5E3A2B] leading-relaxed">
+            <ol className="list-decimal pl-5 space-y-2 text-[#334155] leading-relaxed">
               <li>
                 <strong>पात्रता व माहितीची सत्यता:</strong> मराठा सेवा संघाची घटना, पंचसूत्री व शिव-फुले-शाहू-आंबेडकर विचारधारा मान्य असणाऱ्या कोणत्याही सुज्ञ नागरिकास सभासदत्वासाठी अर्ज करता येईल. अर्जात भरलेली सर्व वैयक्तिक माहिती अचूक आणि खरी असणे बंधनकारक आहे.
               </li>
@@ -1980,7 +1980,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           <div className={`rounded-lg border p-4 sm:p-5 transition-colors ${
             declarationAccepted
               ? 'bg-emerald-50/50 border-emerald-400'
-              : 'bg-white border-[#DFC8A2]'
+              : 'bg-white border-[#E7E5E4]'
           }`}>
             <label className="flex items-start gap-3 cursor-pointer select-none">
               <input
@@ -1990,11 +1990,11 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                   setDeclarationAccepted(e.target.checked);
                   if (formAlert) setFormAlert('');
                 }}
-                className="w-4 h-4 mt-1 text-[#8C2D19] rounded border-[#D4BA92] focus:ring-[#C59B27] shrink-0 cursor-pointer"
+                className="w-4 h-4 mt-1 text-[#B45309] rounded border-[#E7E5E4] focus:ring-[#D97706] shrink-0 cursor-pointer"
               />
-              <div className="text-sm sm:text-base text-[#351410] leading-relaxed">
-                <strong className="block text-base sm:text-lg text-[#4A0E0E] font-serifDevanagari mb-1">
-                  ४. सदस्यत्व स्वयंघोषणापत्र <span className="text-[#8C2D19]">*</span>
+              <div className="text-sm sm:text-base text-[#0F172A] leading-relaxed">
+                <strong className="block text-base sm:text-lg text-[#0F172A] font-serifDevanagari mb-1">
+                  ४. सदस्यत्व स्वयंघोषणापत्र <span className="text-[#B45309]">*</span>
                 </strong>
                 "मी याद्वारे घोषित करतो/करते की, मला मराठा सेवा संघ महाराष्ट्र राज्यची घटना, पंचसूत्री व उद्दिष्टे पूर्णपणे मान्य आहेत. माझ्याद्वारे अर्जात भरलेली सर्व वैयक्तिक माहिती पूर्णपणे सत्य आणि अचूक आहे. अर्जातील कोणतीही माहिती चुकीची आढळल्यास माझे सदस्यत्व व आय-कार्ड तात्काळ रद्द करण्याचा आणि भरलेले शुल्क जप्त करण्याचा सर्वस्वी अधिकार मराठा सेवा संघाकडे राखीव राहील, याची मला पूर्ण जाणीव आहे."
               </div>
@@ -2003,10 +2003,10 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
           {/* Existing Pending Form Recovery Banner */}
           {existingPendingMatch && (
-            <div className="bg-[#FAF2E3] border border-[#C59B27]/60 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="text-sm sm:text-base text-[#351410] space-y-1">
-                <div className="font-bold text-base sm:text-lg text-[#4A0E0E] flex items-center gap-1.5">
-                  <AlertCircle className="w-4 h-4 text-[#8C2D19] shrink-0" />
+            <div className="bg-[#FDFBF7] border border-[#D97706]/60 rounded-lg p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="text-sm sm:text-base text-[#0F172A] space-y-1">
+                <div className="font-bold text-base sm:text-lg text-[#0F172A] flex items-center gap-1.5">
+                  <AlertCircle className="w-4 h-4 text-[#B45309] shrink-0" />
                   <span>आपला अर्ज यापूर्वीच जतन आहे (नवीन फॉर्म भरण्याची आवश्यकता नाही)</span>
                 </div>
                 <p className="leading-relaxed">
@@ -2020,7 +2020,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                   setPendingApp(existingPendingMatch.app);
                   setShowPaymentModal(true);
                 }}
-                className="w-full sm:w-auto bg-[#8C2D19] hover:bg-[#6B1612] text-white font-semibold px-5 py-2.5 rounded-md text-sm sm:text-base flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+                className="w-full sm:w-auto bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold px-5 py-2.5 rounded-md text-sm sm:text-base flex items-center justify-center gap-2 shrink-0 cursor-pointer"
               >
                 <CreditCard className="w-4 h-4" />
                 <span>या अर्जाचे पेमेंट पूर्ण करा (₹226.00)</span>
@@ -2029,11 +2029,11 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           )}
 
           {/* Submit Button Section */}
-          <div className="bg-white rounded-lg border border-[#DFC8A2] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-            <div className="text-sm sm:text-base text-[#5E3A2B] max-w-md space-y-1.5 leading-relaxed">
+          <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+            <div className="text-sm sm:text-base text-[#334155] max-w-md space-y-1.5 leading-relaxed">
               {formAlert && (
-                <div className="text-sm font-semibold text-[#8C2D19] bg-[#FDF2EE] p-2.5 rounded-md border border-[#8C2D19]/30 flex items-center gap-1.5">
-                  <AlertCircle className="w-4 h-4 text-[#8C2D19] shrink-0" />
+                <div className="text-sm font-semibold text-[#B45309] bg-[#FDF2EE] p-2.5 rounded-md border border-[#D97706]/30 flex items-center gap-1.5">
+                  <AlertCircle className="w-4 h-4 text-[#B45309] shrink-0" />
                   <span>{formAlert}</span>
                 </div>
               )}
@@ -2044,7 +2044,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
             <button
               type="submit"
               disabled={isSubmittingForm}
-              className="w-full sm:w-auto bg-[#8C2D19] hover:bg-[#6B1612] disabled:opacity-65 text-white font-semibold px-7 py-3 rounded-md text-base transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer shadow-sm"
+              className="w-full sm:w-auto bg-[#F97316] hover:bg-[#EA580C] disabled:opacity-65 text-white font-semibold px-7 py-3 rounded-md text-base transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer shadow-sm"
             >
               <UserCheck className="w-4 h-4" />
               <span>{isSubmittingForm ? 'अर्ज जतन होत आहे...' : 'अर्ज जतन करा व ₹226.00 पेमेंट करा'}</span>
@@ -2054,12 +2054,12 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
         {/* Success Banner After Submission */}
         {submittedApp && (
-          <div ref={submittedAppRef} className="mt-8 bg-white border border-emerald-400 border-t-4 border-t-emerald-700 text-[#351410] rounded-lg p-5 sm:p-6 shadow-sm">
+          <div ref={submittedAppRef} className="mt-8 bg-white border border-emerald-400 border-t-4 border-t-emerald-700 text-[#0F172A] rounded-lg p-5 sm:p-6 shadow-sm">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-7 h-7 text-emerald-700 shrink-0 mt-0.5" />
               <div className="space-y-3 flex-1">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE3D4] pb-2.5">
-                  <h3 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#4A0E0E]">
+                  <h3 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0F172A]">
                     आपले आजीवन सदस्यत्व यशस्वीरित्या मंजूर झाले आहे
                   </h3>
                   <span className="px-2.5 py-1 rounded bg-emerald-700 text-white font-semibold text-xs sm:text-sm">
@@ -2067,29 +2067,29 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                   </span>
                 </div>
 
-                <div className="bg-[#FDFBF7] p-4 rounded-md border border-[#DFC8A2] space-y-2.5 text-sm">
+                <div className="bg-[#FDFBF7] p-4 rounded-md border border-[#E7E5E4] space-y-2.5 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <span className="text-[#6B4332] block text-xs sm:text-sm">अधिकृत आजीवन सदस्य क्रमांक:</span>
-                      <strong className="text-base sm:text-lg text-[#8C2D19] font-mono tabular-nums font-bold">
+                      <span className="text-[#475569] block text-xs sm:text-sm">अधिकृत आजीवन सदस्य क्रमांक:</span>
+                      <strong className="text-base sm:text-lg text-[#B45309] font-mono tabular-nums font-bold">
                         {submittedApp.memberNumber || 'MS/2026/MAHA/0001'}
                       </strong>
                     </div>
                     <div>
-                      <span className="text-[#6B4332] block text-xs sm:text-sm">अर्ज संदर्भ क्रमांक:</span>
-                      <strong className="text-sm sm:text-base text-[#4A0E0E] font-mono">
+                      <span className="text-[#475569] block text-xs sm:text-sm">अर्ज संदर्भ क्रमांक:</span>
+                      <strong className="text-sm sm:text-base text-[#0F172A] font-mono">
                         {submittedApp.applicationNumber}
                       </strong>
                     </div>
                   </div>
 
-                  <p className="text-sm sm:text-base text-[#5E3A2B] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
                     {ORG_DETAILS.name} मध्ये आपले स्वागत आहे. आपले अधिकृत सदस्यत्व ओळखपत्र (ID Card) डाऊनलोडसाठी तयार आहे.
                   </p>
 
                   {emailDeliveryStatus === 'sending' && (
-                    <div className="bg-[#FAF2E3] border border-[#D4BA92] text-[#4A0E0E] rounded-md px-3 py-2 text-sm font-medium flex items-center gap-2">
-                      <Mail className="w-4 h-4 text-[#9E3C16] shrink-0" />
+                    <div className="bg-[#FDFBF7] border border-[#E7E5E4] text-[#0F172A] rounded-md px-3 py-2 text-sm font-medium flex items-center gap-2">
+                      <Mail className="w-4 h-4 text-[#B45309] shrink-0" />
                       <span>आपले अभिनंदन व सदस्य क्रमांक <strong>{emailDeliveryAddress}</strong> या ई-मेलवर पाठवले जात आहे...</span>
                     </div>
                   )}
@@ -2102,8 +2102,8 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                   )}
 
                   {emailDeliveryStatus === 'skipped' && (
-                    <div className="bg-[#FAF2E3] border border-[#C59B27]/50 text-[#4A0E0E] rounded-md px-3 py-2 text-sm font-medium flex items-center gap-2">
-                      <Mail className="w-4 h-4 text-[#9E3C16] shrink-0" />
+                    <div className="bg-[#FDFBF7] border border-[#D97706]/50 text-[#0F172A] rounded-md px-3 py-2 text-sm font-medium flex items-center gap-2">
+                      <Mail className="w-4 h-4 text-[#B45309] shrink-0" />
                       <span>आपले सदस्यत्व मंजूर झाले असून खालील बटणावरून आपण आय-कार्ड डाऊनलोड करू शकता. (ई-मेल पाठवताना तात्पुरती तांत्रिक अडचण आली असल्यास कृपया <strong>{emailDeliveryAddress}</strong> नंतर तपासा.)</span>
                     </div>
                   )}
@@ -2113,7 +2113,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                       type="button"
                       onClick={() => handleDownloadApprovedCertificate(submittedApp)}
                       disabled={isDownloadingCert}
-                      className="bg-[#8C2D19] hover:bg-[#6B1612] text-white font-semibold text-sm px-5 py-2.5 rounded-md flex items-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
+                      className="bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold text-sm px-5 py-2.5 rounded-md flex items-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
                     >
                       <Download className={`w-4 h-4 ${isDownloadingCert ? 'animate-spin' : ''}`} />
                       {isDownloadingCert ? 'आय-कार्ड तयार होत आहे...' : 'अधिकृत आय-कार्ड डाऊनलोड (PDF)'}
@@ -2125,7 +2125,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                         setSubmittedApp(null);
                         window.scrollTo({ top: 380, behavior: 'smooth' });
                       }}
-                      className="bg-white hover:bg-[#FAF2E3] text-[#4A0E0E] border border-[#D4BA92] text-sm font-semibold px-4 py-2.5 rounded-md transition-colors cursor-pointer"
+                      className="bg-white hover:bg-[#FDFBF7] text-[#0F172A] border border-[#E7E5E4] text-sm font-semibold px-4 py-2.5 rounded-md transition-colors cursor-pointer"
                     >
                       नवीन अर्ज भरा
                     </button>
@@ -2139,9 +2139,9 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
         {/* Razorpay Online Payment Modal Popup (Standard Institutional Checkout) */}
         {showPaymentModal && pendingApp && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#2A1304]/75">
-            <div className="bg-white rounded-lg shadow-xl border border-[#D4BA92] w-full max-w-xl max-h-[95vh] flex flex-col overflow-y-auto relative">
+            <div className="bg-white rounded-lg shadow-xl border border-[#E7E5E4] w-full max-w-xl max-h-[95vh] flex flex-col overflow-y-auto relative">
               {/* Modal Header */}
-              <div className="sticky top-0 z-30 bg-[#4A0E0E] text-white px-5 py-4 flex items-center justify-between shrink-0 border-b-2 border-[#C59B27]">
+              <div className="sticky top-0 z-30 bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between shrink-0 border-b-2 border-[#D97706]">
                 <div>
                   <h3 className="font-serifDevanagari font-bold text-lg sm:text-xl leading-tight text-white">
                     अधिकृत सदस्यत्व शुल्क पेमेंट — ₹226.00
@@ -2167,12 +2167,12 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               {/* Checkout Summary & Payment Action */}
               <div className="p-5 sm:p-6 space-y-4">
                 {razorpayError && (
-                  <div className="p-3 bg-[#FDF2EE] border border-[#8C2D19]/30 text-[#8C2D19] text-sm rounded-md flex items-center justify-between gap-2 font-medium">
+                  <div className="p-3 bg-[#FDF2EE] border border-[#D97706]/30 text-[#B45309] text-sm rounded-md flex items-center justify-between gap-2 font-medium">
                     <span>{razorpayError}</span>
                     <button
                       type="button"
                       onClick={() => setRazorpayError('')}
-                      className="text-[#4A0E0E] hover:text-[#8C2D19] font-bold"
+                      className="text-[#0F172A] hover:text-[#B45309] font-bold"
                     >
                       ✕
                     </button>
@@ -2180,41 +2180,41 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 )}
 
                 {paymentStatusNotice && (
-                  <div className="p-3 bg-[#FAF2E3] border border-[#C59B27]/50 text-[#4A0E0E] text-sm rounded-md font-medium leading-relaxed">
+                  <div className="p-3 bg-[#FDFBF7] border border-[#D97706]/50 text-[#0F172A] text-sm rounded-md font-medium leading-relaxed">
                     {paymentStatusNotice}
                   </div>
                 )}
 
                 {existingPendingMatch && existingPendingMatch.app.id === pendingApp.id && (
-                  <div className="p-3 bg-[#FAF2E3] border border-[#C59B27]/50 text-[#4A0E0E] text-sm rounded-md font-medium leading-relaxed">
+                  <div className="p-3 bg-[#FDFBF7] border border-[#D97706]/50 text-[#0F172A] text-sm rounded-md font-medium leading-relaxed">
                     <strong>टीप:</strong> आपला अर्ज यापूर्वीच जतन केलेला आहे (संदर्भ क्र.: <span className="font-mono font-bold">{pendingApp.applicationNumber}</span>). नवीन फॉर्म न भरता या अर्जाचे ₹226.00 शुल्क पूर्ण करा.
                   </div>
                 )}
 
                 {/* Order Summary Table */}
-                <div className="border border-[#D4BA92] rounded-md overflow-hidden text-sm">
-                  <div className="bg-[#F5ECDC] px-4 py-2 border-b border-[#D4BA92] font-bold text-[#4A0E0E]">
+                <div className="border border-[#E7E5E4] rounded-md overflow-hidden text-sm">
+                  <div className="bg-[#FDFBF7] px-4 py-2 border-b border-[#E7E5E4] font-bold text-[#0F172A]">
                     अर्ज व देय रकमेचा तपशील
                   </div>
-                  <div className="divide-y divide-[#EFE3D4] bg-white">
+                  <div className="divide-y divide-[#F1EFEA] bg-white">
                     <div className="px-4 py-2 flex justify-between gap-2">
-                      <span className="text-[#6B4332]">अर्जदाराचे नाव</span>
-                      <span className="font-bold text-[#4A0E0E] text-right">{pendingApp.salutation} {pendingApp.fullName}</span>
+                      <span className="text-[#475569]">अर्जदाराचे नाव</span>
+                      <span className="font-bold text-[#0F172A] text-right">{pendingApp.salutation} {pendingApp.fullName}</span>
                     </div>
                     <div className="px-4 py-2 flex justify-between gap-2">
-                      <span className="text-[#6B4332]">अर्ज संदर्भ क्रमांक</span>
-                      <span className="font-mono font-semibold text-[#351410]">{pendingApp.applicationNumber}</span>
+                      <span className="text-[#475569]">अर्ज संदर्भ क्रमांक</span>
+                      <span className="font-mono font-semibold text-[#0F172A]">{pendingApp.applicationNumber}</span>
                     </div>
                     <div className="px-4 py-2 flex justify-between gap-2">
-                      <span className="text-[#6B4332]">शुल्क विवरण (आजीवन ₹100 + वार्षिक ₹120 + गेटवे चार्ज ₹6.00)</span>
-                      <span className="font-mono tabular-nums font-bold text-[#8C2D19] text-base shrink-0">₹ 226.00</span>
+                      <span className="text-[#475569]">शुल्क विवरण (आजीवन ₹100 + वार्षिक ₹120 + गेटवे चार्ज ₹6.00)</span>
+                      <span className="font-mono tabular-nums font-bold text-[#B45309] text-base shrink-0">₹ 226.00</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Primary Verified Payment Button */}
-                <div className="bg-[#FDFBF7] border border-[#DFC8A2] rounded-md p-4 text-center space-y-3">
-                  <p className="text-sm sm:text-base text-[#5E3A2B] leading-relaxed">
+                <div className="bg-[#FDFBF7] border border-[#E7E5E4] rounded-md p-4 text-center space-y-3">
+                  <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
                     UPI (PhonePe / GPay / Paytm) किंवा कार्डद्वारे पेमेंट पूर्ण करा. पेमेंट पडताळणी होताच आपले अधिकृत आय-कार्ड तात्काळ तयार होईल.
                   </p>
 
@@ -2222,21 +2222,21 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                     type="button"
                     onClick={() => handleStartRazorpayCheckout(pendingApp)}
                     disabled={isRazorpayLoading}
-                    className="w-full px-6 py-3 bg-[#8C2D19] hover:bg-[#6B1612] text-white font-semibold text-base rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+                    className="w-full px-6 py-3 bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold text-base rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
                   >
-                    <ShieldCheck className="w-4 h-4 text-[#C59B27]" />
+                    <ShieldCheck className="w-4 h-4 text-[#B45309]" />
                     <span>{isRazorpayLoading ? 'Razorpay पेमेंट खिडकी उघडत आहे...' : 'Razorpay द्वारे सुरक्षित ₹226.00 भरा'}</span>
                   </button>
 
-                  <p className="text-xs sm:text-sm text-[#6B4332]">
+                  <p className="text-xs sm:text-sm text-[#475569]">
                     अधिकृत पेमेंट पडताळणीनंतरच सदस्यत्व क्रमांक व आय-कार्ड जारी केले जाते.
                   </p>
                 </div>
 
                 {/* Secondary Direct Payment Page + Live Webhook Status Checker */}
-                <div className="bg-white border border-[#DFC8A2] rounded-md p-3.5 space-y-2.5">
-                  <div className="text-sm text-[#5E3A2B] leading-relaxed">
-                    <strong className="text-[#4A0E0E] block mb-0.5">पॉपअप खिडकी न उघडल्यास पर्यायी सुविधा:</strong>
+                <div className="bg-white border border-[#E7E5E4] rounded-md p-3.5 space-y-2.5">
+                  <div className="text-sm text-[#334155] leading-relaxed">
+                    <strong className="text-[#0F172A] block mb-0.5">पॉपअप खिडकी न उघडल्यास पर्यायी सुविधा:</strong>
                     पर्यायी लिंकवरून पेमेंट केल्यास २–५ मिनिटांत अर्ज आपोआप मंजूर होतो. त्यानंतर खालील <em>"पेमेंट स्थिती तपासा"</em> बटनावर क्लिक करा.
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -2244,7 +2244,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                       href={`https://pages.razorpay.com/pl_TyW790BRUB7ZLD/view?full_name=${encodeURIComponent(pendingApp.fullName)}&name=${encodeURIComponent(pendingApp.fullName)}&email=${encodeURIComponent(pendingApp.email)}&phone=${encodeURIComponent(pendingApp.phone)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-2 bg-white hover:bg-[#FDFBF7] text-[#4A0E0E] border border-[#D4BA92] font-semibold text-sm rounded-md flex items-center gap-1.5 transition-colors"
+                      className="px-3.5 py-2 bg-white hover:bg-[#FDFBF7] text-[#0F172A] border border-[#E7E5E4] font-semibold text-sm rounded-md flex items-center gap-1.5 transition-colors"
                     >
                       <span>पर्यायी Razorpay लिंक</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -2275,7 +2275,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                           setIsCheckingPaymentStatus(false);
                         }
                       }}
-                      className="px-3.5 py-2 bg-[#4A0E0E] hover:bg-[#8C2D19] disabled:opacity-60 text-white font-semibold text-sm rounded-md flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="px-3.5 py-2 bg-[#0F172A] hover:bg-[#F97316] disabled:opacity-60 text-white font-semibold text-sm rounded-md flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>{isCheckingPaymentStatus ? 'तपासत आहे...' : 'पेमेंट स्थिती तपासा'}</span>
@@ -2284,7 +2284,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 </div>
 
                 {/* Clean Modal Footer */}
-                <div className="flex items-center justify-between flex-wrap gap-2 text-xs sm:text-sm text-[#6B4332] pt-2 border-t border-[#DFC8A2]">
+                <div className="flex items-center justify-between flex-wrap gap-2 text-xs sm:text-sm text-[#475569] pt-2 border-t border-[#E7E5E4]">
                   <span>तांत्रिक मदतीसाठी मुख्य पानावरील पेमेंट साहाय्य कक्षाशी संपर्क साधावा.</span>
                   <button
                     type="button"
@@ -2292,7 +2292,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                       setShowPaymentModal(false);
                       setPaymentStatusNotice('');
                     }}
-                    className="px-3 py-1.5 bg-[#FDFBF7] border border-[#D4BA92] hover:bg-[#F5ECDC] text-[#4A0E0E] text-sm font-semibold rounded transition-colors cursor-pointer"
+                    className="px-3 py-1.5 bg-[#FDFBF7] border border-[#E7E5E4] hover:bg-[#FDFBF7] text-[#0F172A] text-sm font-semibold rounded transition-colors cursor-pointer"
                   >
                     बंद करा
                   </button>

@@ -30,20 +30,20 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
   };
 
   return (
-    <div className="mss-theme-canvas min-h-[75vh] py-8 sm:py-12 px-4 sm:px-6 text-[#351410]">
+    <div className="mss-theme-canvas min-h-[75vh] py-8 sm:py-12 px-4 sm:px-6 text-[#0F172A]">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Top Breadcrumb Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="inline-flex items-center gap-2 text-sm font-bold text-[#4A0E0E] hover:text-[#8C2D19] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-bold text-[#0F172A] hover:text-[#B45309] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>मुख्यपृष्ठावर परत जा</span>
           </button>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8C2D19]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#C59B27]" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B45309]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#B45309]" />
             <span>अधिकृत संस्थापक नेतृत्व परिचय</span>
           </span>
         </div>
@@ -54,12 +54,11 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           itemType="https://schema.org/Person"
           className="mss-heritage-card rounded-2xl shadow-md overflow-hidden"
         >
-          {/* Royal Crimson-Maroon & Gold Header Banner */}
-          <div className="mss-theme-hero text-[#FDFBF7] p-6 sm:p-8 md:p-10 relative overflow-hidden border-b-2 border-[#C59B27]/70">
-            <RajmudraCornerAccents />
+          {/* Soft Warm Cream Header Banner */}
+          <div className="mss-theme-hero text-[#0F172A] p-6 sm:p-8 md:p-10 relative overflow-hidden border-b border-[#EFE3D2]">
             <div className="relative flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
               <figure className="shrink-0 text-center space-y-2.5">
-                <div className="mss-medallion-ring p-[4px] rounded-2xl inline-block">
+                <div className="p-[3px] rounded-2xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] inline-block shadow-sm">
                   <img
                     src={founderPhotoSrc}
                     alt={`${ORG_DETAILS.founderPresident.name} — ${ORG_DETAILS.founderPresident.role}, ${ORG_DETAILS.name}`}
@@ -86,9 +85,9 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                 <button
                   type="button"
                   onClick={() => photoInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4A0E0E] hover:text-[#8C2D19] bg-[#FDFBF7] hover:bg-white border border-[#C59B27]/60 px-3 py-1.5 rounded-lg shadow-xs transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] hover:text-[#B45309] bg-white hover:bg-[#FEF3C7]/60 border border-[#E7E5E4] px-3 py-1.5 rounded-lg shadow-2xs transition-colors cursor-pointer"
                 >
-                  <Camera className="w-3.5 h-3.5 text-[#8C2D19]" />
+                  <Camera className="w-3.5 h-3.5 text-[#B45309]" />
                   <span>फोटो अपलोड / बदला</span>
                 </button>
                 <figcaption className="sr-only">
@@ -97,8 +96,8 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
               </figure>
 
               <div className="flex-1 text-center sm:text-left space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 text-[#F8DF95] text-xs sm:text-sm font-bold">
-                  <Award className="w-4 h-4 text-[#F2D06B] shrink-0" />
+                <div className="inline-flex items-center gap-1.5 text-[#B45309] text-xs sm:text-sm font-bold">
+                  <Award className="w-4 h-4 text-[#B45309] shrink-0" />
                   <span itemProp="jobTitle">
                     {ORG_DETAILS.founderPresident.role} (Founder President)
                   </span>
@@ -106,12 +105,12 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
 
                 <h1
                   itemProp="name"
-                  className="font-serifDevanagari text-2xl sm:text-3xl md:text-4xl font-black text-white leading-tight mss-hero-title-shadow"
+                  className="font-serifDevanagari text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0F172A] leading-tight"
                 >
                   {ORG_DETAILS.founderPresident.name}
                 </h1>
 
-                <p className="text-sm sm:text-base font-bold text-[#F8DF95] tracking-wide">
+                <p className="text-sm sm:text-base font-semibold text-[#B45309] tracking-wide">
                   Shivshri Purushottamji Khedekar
                 </p>
 
@@ -121,10 +120,10 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                   itemType="https://schema.org/Organization"
                   className="pt-1 space-y-0.5"
                 >
-                  <p itemProp="name" className="text-base sm:text-lg font-extrabold text-[#FDFBF7]">
+                  <p itemProp="name" className="text-base sm:text-lg font-bold text-[#0F172A]">
                     {ORG_DETAILS.name}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#EAD7BD] font-medium">
+                  <p className="text-xs sm:text-sm text-[#475569] font-medium">
                     Maratha Seva Sangh Maharashtra Rajya · नोंदणी क्र. {ORG_DETAILS.registrationShort}
                   </p>
                 </div>
@@ -133,17 +132,17 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                   <a
                     href={`tel:+91${ORG_DETAILS.founderPresident.phone}`}
                     itemProp="telephone"
-                    className="mss-btn-royal-gold inline-flex items-center gap-2 rounded-lg font-bold text-sm px-4 py-2"
+                    className="bg-[#F97316] hover:bg-[#EA580C] text-white inline-flex items-center gap-2 rounded-lg font-bold text-sm px-4 py-2 shadow-xs transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-[#FFF1C2] relative z-10" />
-                    <span className="relative z-10">+91 {ORG_DETAILS.founderPresident.phone}</span>
+                    <Phone className="w-4 h-4 text-white" />
+                    <span>+91 {ORG_DETAILS.founderPresident.phone}</span>
                   </a>
                   <a
                     href={`mailto:${ORG_DETAILS.email}`}
                     itemProp="email"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#FFFDF9] hover:bg-white text-[#4A0E0E] border border-[#C59B27]/60 font-bold text-sm px-4 py-2 transition-colors shadow-xs"
+                    className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-[#FDFBF7] text-[#0F172A] border border-[#E7E5E4] font-semibold text-sm px-4 py-2 transition-colors shadow-2xs"
                   >
-                    <Mail className="w-4 h-4 text-[#9E3C16]" />
+                    <Mail className="w-4 h-4 text-[#B45309]" />
                     <span>{ORG_DETAILS.email}</span>
                   </a>
                 </div>
@@ -155,33 +154,33 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           <div className="p-6 sm:p-8 space-y-6">
             {/* Key Identity Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="rounded-xl bg-[#FDFBF7] border border-[#DFC8A2] p-4 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#FAF2E3] text-[#8C2D19] flex items-center justify-center shrink-0">
+              <div className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-4 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-lg bg-[#FDFBF7] text-[#B45309] flex items-center justify-center shrink-0">
                   <GraduationCap className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#9E3C16]">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#B45309]">
                     स्थापना व ऐतिहासिक वाटचाल
                   </h2>
-                  <p className="text-sm sm:text-base font-bold text-[#4A0E0E] mt-1">
+                  <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-1">
                     {ORG_DETAILS.founderPresident.education}
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#FDFBF7] border border-[#DFC8A2] p-4 flex items-start gap-3">
-                <div className="w-10 h-10 rounded-lg bg-[#FAF2E3] text-[#9E3C16] flex items-center justify-center shrink-0">
+              <div className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-4 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-lg bg-[#FDFBF7] text-[#B45309] flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#9E3C16]">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#B45309]">
                     मुख्यालय व कार्यक्षेत्र
                   </h2>
-                  <p className="text-sm font-bold text-[#4A0E0E] mt-1">
+                  <p className="text-sm font-bold text-[#0F172A] mt-1">
                     <span itemProp="addressLocality">अकोला</span>,{' '}
                     <span itemProp="addressRegion">महाराष्ट्र राज्य</span>
                   </p>
-                  <p className="text-xs text-[#6B4332] mt-0.5">
+                  <p className="text-xs text-[#475569] mt-0.5">
                     कार्यक्षेत्र: महाराष्ट्र राज्य (34 जिल्हे · 350+ तालुके · 34 कक्ष)
                   </p>
                 </div>
@@ -189,40 +188,40 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             </div>
 
             {/* Founder Message */}
-            <section className="rounded-xl bg-[#FAF2E3] border border-[#DFC8A2] p-5 sm:p-6">
-              <h2 className="text-sm sm:text-base font-extrabold text-[#4A0E0E] flex items-center gap-2 mb-2.5">
-                <Building2 className="w-4 h-4 text-[#8C2D19]" />
+            <section className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-5 sm:p-6">
+              <h2 className="text-sm sm:text-base font-extrabold text-[#0F172A] flex items-center gap-2 mb-2.5">
+                <Building2 className="w-4 h-4 text-[#B45309]" />
                 <span>संस्थापक अध्यक्ष यांचा संदेश</span>
               </h2>
-              <blockquote className="text-sm sm:text-base text-[#5E3A2B] leading-relaxed italic">
+              <blockquote className="text-sm sm:text-base text-[#334155] leading-relaxed italic">
                 "{ORG_DETAILS.founderPresident.message}"
               </blockquote>
             </section>
 
             {/* Bilingual Overview */}
-            <section className="space-y-3 text-sm sm:text-base text-[#5E3A2B] leading-relaxed">
-              <h2 className="text-base sm:text-lg font-extrabold text-[#4A0E0E]">
+            <section className="space-y-3 text-sm sm:text-base text-[#334155] leading-relaxed">
+              <h2 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
                 संघटनात्मक नेतृत्व व सामाजिक कार्यपरिचय
               </h2>
               <p>
-                <strong className="text-[#4A0E0E]">शिवश्री पुरुषोत्तमजी खेडेकर</strong> यांच्या नेतृत्वाखाली दि. 22 जुलै 1990 रोजी अकोला येथे <strong className="text-[#4A0E0E]">मराठा सेवा संघ</strong> या संघटनेची स्थापना झाली. शिक्षण सत्ता, अर्थसत्ता, धर्मसत्ता, राजसत्ता व प्रचार-प्रसार माध्यम सत्ता या पंचसूत्रीच्या माध्यमातून 34 विविध कक्ष उभारून महाराष्ट्रासह देश-परदेशात सामाजिक, शैक्षणिक व सांस्कृतिक प्रबोधनाची लोकचळवळ उभी केली.
+                <strong className="text-[#0F172A]">शिवश्री पुरुषोत्तमजी खेडेकर</strong> यांच्या नेतृत्वाखाली दि. 22 जुलै 1990 रोजी अकोला येथे <strong className="text-[#0F172A]">मराठा सेवा संघ</strong> या संघटनेची स्थापना झाली. शिक्षण सत्ता, अर्थसत्ता, धर्मसत्ता, राजसत्ता व प्रचार-प्रसार माध्यम सत्ता या पंचसूत्रीच्या माध्यमातून 34 विविध कक्ष उभारून महाराष्ट्रासह देश-परदेशात सामाजिक, शैक्षणिक व सांस्कृतिक प्रबोधनाची लोकचळवळ उभी केली.
               </p>
-              <p className="text-[#6B4332] text-sm">
-                <strong className="text-[#4A0E0E]">Maratha Seva Sangh Maharashtra Rajya</strong> (Founded 22 July 1990, HQ Akola; Reg. No. Maharashtra-3038 &amp; F-2238) works across 34 districts, 350+ talukas, and 34 specialized wings for inclusive educational, economic, cultural, and social empowerment.
+              <p className="text-[#475569] text-sm">
+                <strong className="text-[#0F172A]">Maratha Seva Sangh Maharashtra Rajya</strong> (Founded 22 July 1990, HQ Akola; Reg. No. Maharashtra-3038 &amp; F-2238) works across 34 districts, 350+ talukas, and 34 specialized wings for inclusive educational, economic, cultural, and social empowerment.
               </p>
             </section>
 
             {/* Action Links */}
-            <div className="pt-4 border-t border-[#DFC8A2] flex flex-wrap items-center gap-3">
+            <div className="pt-4 border-t border-[#E7E5E4] flex flex-wrap items-center gap-3">
               <a
                 href="/leadership"
                 onClick={(e) => {
                   e.preventDefault();
                   navigate('leadership');
                 }}
-                className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-[#FAF2E3] text-[#4A0E0E] border border-[#D4BA92] font-bold text-sm px-4 py-2.5 transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-[#FDFBF7] text-[#0F172A] border border-[#E7E5E4] font-bold text-sm px-4 py-2.5 transition-colors"
               >
-                <Users className="w-4 h-4 text-[#9E3C16]" />
+                <Users className="w-4 h-4 text-[#B45309]" />
                 <span>राज्य कार्यकारिणी पहा</span>
               </a>
               <a
@@ -231,7 +230,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                   e.preventDefault();
                   navigate('membership');
                 }}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#8C2D19] hover:bg-[#6B1612] text-white font-bold text-sm px-4 py-2.5 shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm px-4 py-2.5 shadow-sm transition-colors"
               >
                 <UserPlus className="w-4 h-4 text-[#FDE5B0]" />
                 <span>ऑनलाईन सदस्यत्व नोंदणी</span>

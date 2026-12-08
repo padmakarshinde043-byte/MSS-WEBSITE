@@ -102,7 +102,17 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
   }, []);
 
   useEffect(() => {
-    loadInbox(false);
+    const w = window as unknown as {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout?: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId: number | undefined;
+    let initTimerId: number | undefined;
+    if (typeof w.requestIdleCallback === 'function') {
+      idleId = w.requestIdleCallback(() => loadInbox(false), { timeout: 1800 });
+    } else {
+      initTimerId = window.setTimeout(() => loadInbox(false), 1200);
+    }
 
     const intervalId = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
@@ -122,6 +132,8 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('mahasangh_push_inbox_refresh', onRefreshEvent);
     return () => {
+      if (idleId !== undefined) w.cancelIdleCallback?.(idleId);
+      if (initTimerId !== undefined) window.clearTimeout(initTimerId);
       window.clearInterval(intervalId);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('mahasangh_push_inbox_refresh', onRefreshEvent);
@@ -223,10 +235,10 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
         }
         className={`relative flex items-center justify-center w-8 h-8 min-[390px]:w-9 min-[390px]:h-9 sm:w-10 sm:h-10 rounded-full border transition-all cursor-pointer ${
           isOpen
-            ? 'bg-[#4A0E0E] border-[#C59B27] text-[#F8E29B] shadow-md'
+            ? 'bg-[#FEF3C7] border-[#D97706] text-[#B45309] shadow-xs'
             : unreadCount > 0
-              ? 'bg-[#FBF0DA] border-[#C59B27] text-[#4A0E0E] hover:bg-[#F4E1BE] shadow-xs'
-              : 'bg-[#FFFDF9] border-[#DFC8A2] text-[#4A0E0E] hover:border-[#C59B27] hover:bg-[#FAF1E0] shadow-xs'
+              ? 'bg-[#FEF3C7]/70 border-[#F59E0B]/50 text-[#B45309] hover:bg-[#FEF3C7]'
+              : 'bg-[#FDFBF7] border-[#E7E5E4] text-[#334155] hover:border-[#D97706]/50 hover:text-[#0F172A]'
         }`}
       >
         {unreadCount > 0 ? (
@@ -236,7 +248,7 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
         )}
 
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#8C2D19] text-white text-[10px] font-black leading-none flex items-center justify-center border-2 border-[#FDFBF7] shadow-sm">
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F97316] text-white text-[10px] font-black leading-none flex items-center justify-center border-2 border-white shadow-xs">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
@@ -246,19 +258,19 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
         <div
           role="dialog"
           aria-label="नोटिफिकेशन यादी"
-          className="fixed sm:absolute top-[74px] sm:top-12 right-2 left-2 sm:left-auto sm:right-0 sm:w-[395px] z-[95] rounded-2xl bg-white border border-[#DFC8A2] shadow-2xl overflow-hidden flex flex-col max-h-[78vh] sm:max-h-[540px]"
+          className="fixed sm:absolute top-[74px] sm:top-12 right-2 left-2 sm:left-auto sm:right-0 sm:w-[395px] z-[95] rounded-2xl bg-white border border-[#E7E5E4] shadow-2xl overflow-hidden flex flex-col max-h-[78vh] sm:max-h-[540px]"
         >
           {/* Header */}
-          <div className="mss-theme-hero text-white px-4 py-3 flex items-center justify-between gap-2 border-b border-[#C59B27]/50">
+          <div className="mss-theme-hero text-[#0F172A] px-4 py-3 flex items-center justify-between gap-2 border-b border-[#EFE3D2]">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-[#C59B27]/20 border border-[#C59B27]/50 text-[#F8E29B] flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[#FEF3C7] border border-[#F59E0B]/40 text-[#B45309] flex items-center justify-center shrink-0">
                 <Bell className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-serifDevanagari text-sm font-extrabold leading-tight truncate">
+                <h3 className="font-serifDevanagari text-sm font-extrabold leading-tight truncate text-[#0F172A]">
                   मराठा सेवा संघ नोटिफिकेशन
                 </h3>
-                <p className="text-[11px] text-[#E5D3BE] leading-tight mt-0.5">
+                <p className="text-[11px] text-[#475569] leading-tight mt-0.5">
                   एकूण {notifications.length} • न उघडलेले {unreadCount}
                 </p>
               </div>
@@ -271,7 +283,7 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
                 disabled={isLoading}
                 title="रिफ्रेश करा"
                 aria-label="नोटिफिकेशन रिफ्रेश करा"
-                className="p-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
+                className="p-1.5 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-white transition-colors cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
               </button>
@@ -280,7 +292,7 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
                 onClick={() => setIsOpen(false)}
                 title="बंद करा"
                 aria-label="नोटिफिकेशन पॅनेल बंद करा"
-                className="p-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -307,7 +319,7 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
                 className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer flex items-center gap-1 ${
                   filterMode === 'unread'
                     ? 'bg-[#AC2D00] text-white'
-                    : 'bg-white text-[#AC2D00] border border-[#E6CFAF] hover:bg-[#FAF1E4]'
+                    : 'bg-white text-[#AC2D00] border border-[#FDE68A] hover:bg-[#FEF3C7]/60'
                 }`}
               >
                 <span className={`w-1.5 h-1.5 rounded-full ${filterMode === 'unread' ? 'bg-white' : 'bg-[#AC2D00]'}`} />
@@ -339,7 +351,7 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
           </div>
 
           {/* Notification List */}
-          <div className="overflow-y-auto divide-y divide-[#EFE3D4] bg-white flex-1">
+          <div className="overflow-y-auto divide-y divide-[#F1EFEA] bg-white flex-1">
             {isLoading && notifications.length === 0 ? (
               <div className="py-10 px-4 text-center text-xs font-semibold text-[#6B4C35]">
                 नोटिफिकेशन लोड होत आहेत...
@@ -372,7 +384,7 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
                     className={`w-full text-left px-3.5 py-3 transition-colors cursor-pointer relative flex items-start gap-2.5 ${
                       isRead
                         ? 'bg-white hover:bg-[#FAF6F0]'
-                        : 'bg-[#FAF1E4] hover:bg-[#F3E2CA]'
+                        : 'bg-[#FEF3C7]/60 hover:bg-[#F3E2CA]'
                     }`}
                   >
                     {!isRead && (
@@ -560,7 +572,7 @@ export const PushNotificationPrompt: React.FC<PushNotificationPromptProps> = ({ 
                 type="button"
                 onClick={handleDeclineOnce}
                 aria-label="बंद करा"
-                className="text-[#8B6A50] hover:text-[#592D0A] p-0.5 cursor-pointer"
+                className="text-[#64748B] hover:text-[#592D0A] p-0.5 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -587,7 +599,7 @@ export const PushNotificationPrompt: React.FC<PushNotificationPromptProps> = ({ 
             type="button"
             onClick={handleDeclineOnce}
             disabled={isSubscribing}
-            className="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[#592D0A] bg-[#F5EDE3] hover:bg-[#EFE2D2] transition-colors cursor-pointer"
+            className="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[#592D0A] bg-[#F5EDE3] hover:bg-[#FEF3C7]/60 transition-colors cursor-pointer"
           >
             आता नको
           </button>

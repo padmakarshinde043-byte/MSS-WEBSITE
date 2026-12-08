@@ -310,9 +310,9 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#351410]">
+    <div className="min-h-screen flex flex-col bg-[#FDFBF7] text-[#0F172A]">
       {/* Clean Institutional Top Bar */}
-      <header className="bg-[#4A0E0E] text-white border-b-2 border-[#C59B27]">
+      <header className="bg-[#0F172A] text-white border-b-2 border-[#D97706]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <img
@@ -341,26 +341,26 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
       <main className="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Editorial Heading Section */}
         <div className="mb-7 space-y-2.5">
-          <p className="text-xs font-bold tracking-wide text-[#9E3C16]">
+          <p className="text-xs font-bold tracking-wide text-[#B45309]">
             अधिकृत One-Time माहिती अद्ययावत सुविधा
           </p>
-          <h1 className="font-serifDevanagari text-2xl sm:text-3xl font-bold text-[#4A0E0E] leading-tight text-balance">
+          <h1 className="font-serifDevanagari text-2xl sm:text-3xl font-bold text-[#0F172A] leading-tight text-balance">
             कार्यरत केंद्राचे नाव अद्ययावत करा
           </h1>
-          <p className="text-sm sm:text-[15px] text-[#5E3A2B] leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed">
             सुरुवातीच्या सदस्यत्व अर्जात ज्या सदस्यांचे <strong>कार्यरत केंद्र</strong> नोंदवायचे राहिले आहे, फक्त त्यांचीच नावे खालील यादीत दिसतील. आपला जिल्हा, तालुका व नाव निवडून केंद्राचे नाव सबमिट केल्यावर ते आपल्या अधिकृत नोंदीत आपोआप जोडले जाईल.
           </p>
 
           {!isLoading && !loadError && (
-            <div className="pt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-[#6B4332] font-medium tabular-nums">
-              <span>अद्ययावत बाकी सदस्य: <strong className="text-[#4A0E0E]">{toEnglishDigits(members.length)}</strong></span>
+            <div className="pt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-[#475569] font-medium tabular-nums">
+              <span>अद्ययावत बाकी सदस्य: <strong className="text-[#0F172A]">{toEnglishDigits(members.length)}</strong></span>
               <span aria-hidden="true">·</span>
-              <span>जिल्हे: <strong className="text-[#4A0E0E]">{toEnglishDigits(districtOptions.length)}</strong></span>
+              <span>जिल्हे: <strong className="text-[#0F172A]">{toEnglishDigits(districtOptions.length)}</strong></span>
               <span aria-hidden="true">·</span>
               <button
                 type="button"
                 onClick={() => loadMissingCenterMembers(true)}
-                className="text-[#8C2D19] hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer"
+                className="text-[#B45309] hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>यादी ताजी करा</span>
@@ -371,9 +371,9 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
 
         {/* Loading State */}
         {isLoading ? (
-          <div className="bg-white border border-[#DFC8A2] rounded-xl p-10 text-center space-y-3">
-            <div className="w-8 h-8 rounded-full border-[3px] border-[#C59B27]/30 border-t-[#4A0E0E] animate-spin mx-auto" />
-            <p className="text-sm font-semibold text-[#5E3A2B]">
+          <div className="bg-white border border-[#E7E5E4] rounded-xl p-10 text-center space-y-3">
+            <div className="w-8 h-8 rounded-full border-[3px] border-[#D97706]/30 border-t-[#4A0E0E] animate-spin mx-auto" />
+            <p className="text-sm font-semibold text-[#334155]">
               केंद्राचे नाव बाकी असलेल्या सदस्यांची यादी लोड होत आहे...
             </p>
           </div>
@@ -390,7 +390,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
             <button
               type="button"
               onClick={() => loadMissingCenterMembers(true)}
-              className="min-h-[44px] bg-[#4A0E0E] hover:bg-[#8C2D19] text-white font-semibold text-sm px-5 py-2.5 rounded-lg inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="min-h-[44px] bg-[#0F172A] hover:bg-[#F97316] text-white font-semibold text-sm px-5 py-2.5 rounded-lg inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <RefreshCw className="w-4 h-4" />
               <span>पुन्हा प्रयत्न करा</span>
@@ -398,7 +398,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
           </div>
         ) : receipt ? (
           /* One-Time Completion Receipt */
-          <section className="bg-white border border-[#DFC8A2] rounded-xl p-6 sm:p-8 space-y-6">
+          <section className="bg-white border border-[#E7E5E4] rounded-xl p-6 sm:p-8 space-y-6">
             <div className="flex items-start gap-3.5">
               <div className="w-11 h-11 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-6 h-6 text-emerald-700" />
@@ -407,36 +407,36 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                 <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-emerald-900">
                   कार्यरत केंद्र यशस्वीरीत्या अद्ययावत झाले!
                 </h2>
-                <p className="text-sm text-[#5E3A2B] leading-relaxed">
+                <p className="text-sm text-[#334155] leading-relaxed">
                   आपली माहिती आपल्या अधिकृत सदस्यत्व नोंदीमध्ये आपोआप जतन करण्यात आली आहे. ही One-Time प्रक्रिया पूर्ण झाल्यामुळे आपले नाव आता यादीतून वगळले गेले आहे.
                 </p>
               </div>
             </div>
 
-            <dl className="border-t border-b border-[#DFC8A2] divide-y divide-[#EFE3D4] text-sm">
+            <dl className="border-t border-b border-[#E7E5E4] divide-y divide-[#F1EFEA] text-sm">
               <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
-                <dt className="text-[#6B4332]">सदस्याचे नाव</dt>
-                <dd className="font-bold text-[#4A0E0E]">{receipt.memberName}</dd>
+                <dt className="text-[#475569]">सदस्याचे नाव</dt>
+                <dd className="font-bold text-[#0F172A]">{receipt.memberName}</dd>
               </div>
               <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
-                <dt className="text-[#6B4332]">सदस्य क्रमांक</dt>
-                <dd className="font-mono font-bold text-[#4A0E0E] tabular-nums">
+                <dt className="text-[#475569]">सदस्य क्रमांक</dt>
+                <dd className="font-mono font-bold text-[#0F172A] tabular-nums">
                   {toEnglishDigits(receipt.memberNumber)}
                 </dd>
               </div>
               <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
-                <dt className="text-[#6B4332]">पद / संवर्ग</dt>
-                <dd className="font-semibold text-[#351410]">{receipt.professional}</dd>
+                <dt className="text-[#475569]">पद / संवर्ग</dt>
+                <dd className="font-semibold text-[#0F172A]">{receipt.professional}</dd>
               </div>
               <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
-                <dt className="text-[#6B4332]">जिल्हा व तालुका</dt>
-                <dd className="font-semibold text-[#351410]">
+                <dt className="text-[#475569]">जिल्हा व तालुका</dt>
+                <dd className="font-semibold text-[#0F172A]">
                   {receipt.district}
                   {receipt.taluka && receipt.taluka !== '-' ? ` · ता. ${receipt.taluka}` : ''}
                 </dd>
               </div>
               <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
-                <dt className="text-[#6B4332]">नोंदवलेले कार्यरत केंद्र</dt>
+                <dt className="text-[#475569]">नोंदवलेले कार्यरत केंद्र</dt>
                 <dd className="font-bold text-emerald-800">{receipt.centerName}</dd>
               </div>
             </dl>
@@ -446,7 +446,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                 <button
                   type="button"
                   onClick={handleResetForAnotherMember}
-                  className="min-h-[46px] flex-1 bg-[#8C2D19] hover:bg-[#6B1612] text-white font-bold text-sm px-5 py-2.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                  className="min-h-[46px] flex-1 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm px-5 py-2.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                 >
                   दुसऱ्या सदस्याचे केंद्र अपडेट करा
                 </button>
@@ -454,7 +454,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
               <button
                 type="button"
                 onClick={onGoHome}
-                className="min-h-[46px] bg-white hover:bg-[#FDFBF7] text-[#4A0E0E] border border-[#D4BA92] font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                className="min-h-[46px] bg-white hover:bg-[#FDFBF7] text-[#0F172A] border border-[#E7E5E4] font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
               >
                 मुख्य वेबसाईटवर जा
               </button>
@@ -462,15 +462,15 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
           </section>
         ) : members.length === 0 ? (
           /* All Members Already Updated State */
-          <section className="bg-white border border-[#DFC8A2] rounded-xl p-8 text-center space-y-4">
+          <section className="bg-white border border-[#E7E5E4] rounded-xl p-8 text-center space-y-4">
             <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto">
               <Check className="w-6 h-6 text-emerald-700" />
             </div>
             <div className="space-y-1.5">
-              <h2 className="font-serifDevanagari text-xl font-bold text-[#4A0E0E]">
+              <h2 className="font-serifDevanagari text-xl font-bold text-[#0F172A]">
                 सर्व सदस्यांची कार्यरत केंद्राची माहिती पूर्ण झाली आहे
               </h2>
-              <p className="text-sm text-[#5E3A2B] max-w-md mx-auto leading-relaxed">
+              <p className="text-sm text-[#334155] max-w-md mx-auto leading-relaxed">
                 सध्या कोणत्याही सदस्याचे कार्यरत केंद्र अद्ययावत करणे बाकी नाही. या सहकार्याबद्दल मनःपूर्वक धन्यवाद!
               </p>
             </div>
@@ -478,7 +478,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
               <button
                 type="button"
                 onClick={onGoHome}
-                className="min-h-[44px] bg-[#4A0E0E] hover:bg-[#8C2D19] text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition-colors cursor-pointer"
+                className="min-h-[44px] bg-[#0F172A] hover:bg-[#F97316] text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition-colors cursor-pointer"
               >
                 मुख्य वेबसाईटवर जा
               </button>
@@ -488,7 +488,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
           /* Main 4-Step One-Time Update Form */
           <form
             onSubmit={handleSubmit}
-            className="bg-white border border-[#DFC8A2] rounded-xl p-5 sm:p-8 space-y-6"
+            className="bg-white border border-[#E7E5E4] rounded-xl p-5 sm:p-8 space-y-6"
           >
             {submitError && (
               <div
@@ -504,16 +504,16 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
             <div className="space-y-1.5">
               <label
                 htmlFor="cu-district"
-                className="block text-sm font-bold text-[#4A0E0E]"
+                className="block text-sm font-bold text-[#0F172A]"
               >
-                १. जिल्हा निवडा <span className="text-[#8C2D19]">*</span>
+                १. जिल्हा निवडा <span className="text-[#B45309]">*</span>
               </label>
               <select
                 id="cu-district"
                 value={selectedDistrict}
                 onChange={(e) => handleDistrictChange(e.target.value)}
                 required
-                className="w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D4BA92] rounded-lg text-[#351410] font-medium focus:outline-none focus:border-[#8C2D19] focus:ring-2 focus:ring-[#C59B27]/20"
+                className="w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#E7E5E4] rounded-lg text-[#0F172A] font-medium focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#D97706]/20"
               >
                 <option value="">-- जिल्हा निवडा --</option>
                 {districtOptions.map((opt) => (
@@ -528,9 +528,9 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
             <div className="space-y-1.5">
               <label
                 htmlFor="cu-taluka"
-                className="block text-sm font-bold text-[#4A0E0E]"
+                className="block text-sm font-bold text-[#0F172A]"
               >
-                २. तालुका निवडा <span className="text-[#8C2D19]">*</span>
+                २. तालुका निवडा <span className="text-[#B45309]">*</span>
               </label>
               <select
                 id="cu-taluka"
@@ -538,7 +538,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                 onChange={(e) => handleTalukaChange(e.target.value)}
                 disabled={!selectedDistrict}
                 required
-                className="w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D4BA92] rounded-lg text-[#351410] font-medium disabled:bg-[#FAF2E3] disabled:text-[#8B6A4E] focus:outline-none focus:border-[#8C2D19] focus:ring-2 focus:ring-[#C59B27]/20"
+                className="w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#E7E5E4] rounded-lg text-[#0F172A] font-medium disabled:bg-[#FDFBF7] disabled:text-[#8B6A4E] focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#D97706]/20"
               >
                 <option value="">
                   {selectedDistrict ? '-- तालुका निवडा --' : '-- आधी जिल्हा निवडा --'}
@@ -555,9 +555,9 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
             <div className="space-y-1.5">
               <label
                 htmlFor="cu-member"
-                className="block text-sm font-bold text-[#4A0E0E]"
+                className="block text-sm font-bold text-[#0F172A]"
               >
-                ३. आपले नाव निवडा <span className="text-[#8C2D19]">*</span>
+                ३. आपले नाव निवडा <span className="text-[#B45309]">*</span>
               </label>
               <select
                 id="cu-member"
@@ -565,7 +565,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                 onChange={(e) => handleMemberChange(e.target.value)}
                 disabled={!selectedTaluka}
                 required
-                className="w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D4BA92] rounded-lg text-[#351410] font-medium disabled:bg-[#FAF2E3] disabled:text-[#8B6A4E] focus:outline-none focus:border-[#8C2D19] focus:ring-2 focus:ring-[#C59B27]/20"
+                className="w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#E7E5E4] rounded-lg text-[#0F172A] font-medium disabled:bg-[#FDFBF7] disabled:text-[#8B6A4E] focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#D97706]/20"
               >
                 <option value="">
                   {selectedTaluka ? '-- यादीतून आपले नाव निवडा --' : '-- आधी तालुका निवडा --'}
@@ -587,14 +587,14 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
 
             {/* Selected Member Clean Verification Summary */}
             {selectedMember && (
-              <div className="bg-[#FDFBF7] border border-[#DFC8A2] rounded-lg px-4 py-3.5 space-y-1">
-                <div className="text-sm font-bold text-[#4A0E0E]">
+              <div className="bg-[#FDFBF7] border border-[#E7E5E4] rounded-lg px-4 py-3.5 space-y-1">
+                <div className="text-sm font-bold text-[#0F172A]">
                   {formatMemberDisplayName(selectedMember.salutation, selectedMember.fullName)}
                 </div>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6B4332] tabular-nums">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#475569] tabular-nums">
                   {selectedMember.memberNumber && (
                     <>
-                      <span className="font-mono font-semibold text-[#4A0E0E]">
+                      <span className="font-mono font-semibold text-[#0F172A]">
                         {toEnglishDigits(selectedMember.memberNumber)}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -618,9 +618,9 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
               <div className="space-y-1.5">
                 <label
                   htmlFor="cu-manual-taluka"
-                  className="block text-sm font-bold text-[#4A0E0E]"
+                  className="block text-sm font-bold text-[#0F172A]"
                 >
-                  आपला योग्य तालुका निवडा <span className="text-[#8C2D19]">*</span>
+                  आपला योग्य तालुका निवडा <span className="text-[#B45309]">*</span>
                 </label>
                 {knownTalukasForManualFill.length > 0 ? (
                   <select
@@ -628,7 +628,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                     value={manualTaluka}
                     onChange={(e) => setManualTaluka(e.target.value)}
                     required
-                    className="w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D4BA92] rounded-lg text-[#351410] font-medium focus:outline-none focus:border-[#8C2D19] focus:ring-2 focus:ring-[#C59B27]/20"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#E7E5E4] rounded-lg text-[#0F172A] font-medium focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#D97706]/20"
                   >
                     <option value="">-- तालुका निवडा --</option>
                     {knownTalukasForManualFill.map((t) => (
@@ -645,7 +645,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                     onChange={(e) => setManualTaluka(e.target.value)}
                     placeholder="आपल्या तालुक्याचे नाव लिहा"
                     required
-                    className="w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D4BA92] rounded-lg text-[#351410] font-medium focus:outline-none focus:border-[#8C2D19] focus:ring-2 focus:ring-[#C59B27]/20"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#E7E5E4] rounded-lg text-[#0F172A] font-medium focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#D97706]/20"
                   />
                 )}
               </div>
@@ -655,9 +655,9 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
             <div className="space-y-1.5">
               <label
                 htmlFor="cu-center-name"
-                className="block text-sm font-bold text-[#4A0E0E]"
+                className="block text-sm font-bold text-[#0F172A]"
               >
-                ४. कार्यरत केंद्राचे नाव लिहा <span className="text-[#8C2D19]">*</span>
+                ४. कार्यरत केंद्राचे नाव लिहा <span className="text-[#B45309]">*</span>
               </label>
               <div className="relative">
                 <Building2 className="w-4 h-4 text-[#8B6A4E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -669,10 +669,10 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                   disabled={!selectedMember}
                   maxLength={160}
                   required
-                  className="w-full min-h-[46px] pl-10 pr-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#D4BA92] rounded-lg text-[#351410] font-medium disabled:bg-[#FAF2E3] disabled:text-[#8B6A4E] focus:outline-none focus:border-[#8C2D19] focus:ring-2 focus:ring-[#C59B27]/20"
+                  className="w-full min-h-[46px] pl-10 pr-3.5 py-2.5 text-base sm:text-sm bg-white border border-[#E7E5E4] rounded-lg text-[#0F172A] font-medium disabled:bg-[#FDFBF7] disabled:text-[#8B6A4E] focus:outline-none focus:border-[#D97706] focus:ring-2 focus:ring-[#D97706]/20"
                 />
               </div>
-              <p className="text-xs text-[#6B4332]">
+              <p className="text-xs text-[#475569]">
                 कृपया आपल्या कार्यरत केंद्राचे अचूक नाव मराठीत लिहा. सबमिट केल्यावर ही माहिती थेट आपल्या सदस्यत्व नोंदीत जोडली जाईल.
               </p>
             </div>
@@ -682,7 +682,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
               <button
                 type="submit"
                 disabled={isSubmitting || !selectedMember || !centerNameInput.trim()}
-                className="w-full min-h-[48px] bg-[#8C2D19] hover:bg-[#6B1612] disabled:bg-[#D4BA92] disabled:text-[#8B6A4E] text-white font-bold text-sm sm:text-base px-6 py-3 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
+                className="w-full min-h-[48px] bg-[#F97316] hover:bg-[#EA580C] disabled:bg-[#D4BA92] disabled:text-[#8B6A4E] text-white font-bold text-sm sm:text-base px-6 py-3 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
               >
                 <Send className="w-4 h-4" />
                 <span>
@@ -695,7 +695,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
       </main>
 
       {/* Quiet Institutional Footer */}
-      <footer className="border-t border-[#DFC8A2] py-5 px-4 text-center text-xs text-[#6B4332]">
+      <footer className="border-t border-[#E7E5E4] py-5 px-4 text-center text-xs text-[#475569]">
         मराठा सेवा संघ महाराष्ट्र राज्य · नोंदणी क्र. महाराष्ट्र - 3038 - अकोला | एफ-2238, अकोला
       </footer>
     </div>

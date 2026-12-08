@@ -4,7 +4,7 @@ import { HeaderPushBellButton } from './PushNotificationPrompt';
 import { resolveTabFromLocation } from '../utils/routes';
 import { MAIN_NAV_PAGES } from '../utils/pageNavigation';
 import { resolvePublicUrl } from '../utils/publicUrl';
-import { RoyalMedallionPortrait, KanguraBorderStrip } from './MarathaHeritageMotifs';
+import { RoyalMedallionPortrait } from './MarathaHeritageMotifs';
 
 interface HeaderProps {
   currentTab: string;
@@ -32,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
     };
   }, []);
 
-  // Secret 5-tap gesture on the Mahasangh emblem logo opens Admin Login in the same browser/TWA app
+  // Secret 5-tap gesture on the organization logo opens Admin Login
   const handleLogoClick = () => {
     if (logoTapTimerRef.current !== null) {
       window.clearTimeout(logoTapTimerRef.current);
@@ -73,21 +73,21 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
   }, [currentTab]);
 
   return (
-    <header className="sticky top-0 z-50 shadow-md">
-      {/* Top Royal Crimson-Saffron-Gold Metallic Trim */}
-      <div className="h-1.5 w-full bg-gradient-to-r from-[#4A0E0E] via-[#C59B27] via-50% to-[#4A0E0E]" />
+    <header className="sticky top-0 z-50 bg-white border-b border-[#E7E5E4] shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)]">
+      {/* Sleek Modern Warm Saffron/Amber Top Accent Bar (#D97706) */}
+      <div className="h-1 w-full bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#F97316]" />
 
-      {/* 1. Main Ivory Royal Header Strip with Flanking Heritage Medallions */}
-      <div className="mss-royal-header-strip border-b border-[#DFC8A2]">
-        <div className="max-w-[1320px] mx-auto px-2 sm:px-5 lg:px-6 py-2 sm:py-3 flex items-center justify-between gap-1.5 sm:gap-3 md:gap-4">
-          {/* Left Side: Rajmata Jijau Royal Medallion + Official Organization Emblem */}
-          <div className="flex items-center gap-1.5 sm:gap-3 md:gap-4 shrink-0">
+      {/* 1. Clean White Header Strip with Subtle Cultural Warmth & Dark Slate Text (#0F172A) */}
+      <div className="bg-white border-b border-[#F1EFEA]">
+        <div className="max-w-[1320px] mx-auto px-2.5 sm:px-5 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 md:gap-4">
+          {/* Left Side: Rajmata Jijau Portrait + Official Organization Emblem */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <RoyalMedallionPortrait
-              src={resolvePublicUrl('/images/rajmata-jijau.jpg')}
+              src={resolvePublicUrl('/images/rajmata-jijau-opt.webp')}
               alt="राष्ट्रमाता राजमाता जिजाऊ"
               title="राष्ट्रमाता राजमाता जिजाऊ"
               caption="राजमाता जिजाऊ"
-              objectPositionClass="object-[50%_18%]"
+              objectPositionClass="object-top"
             />
 
             <button
@@ -96,43 +96,43 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
               className="flex items-center group focus:outline-none shrink-0 touch-manipulation select-none cursor-pointer"
               aria-label="मराठा सेवा संघ महाराष्ट्र राज्य मुख्यपृष्ठ"
             >
-              <div className="relative p-[2px] rounded-xl bg-gradient-to-br from-[#F2D06B] via-[#C59B27] to-[#8C2D19] shadow-sm group-hover:scale-105 transition-transform">
+              <div className="p-[2px] rounded-xl bg-[#FEF3C7] border border-[#D97706]/40 shadow-2xs group-hover:scale-[1.03] transition-transform">
                 <img
                   src={resolvePublicUrl('/mss-logo.svg')}
                   alt="मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत मानचिन्ह"
-                  width="64"
-                  height="64"
+                  width="56"
+                  height="56"
                   loading="eager"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
-                  className="w-9 h-9 min-[390px]:w-11 min-[390px]:h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 object-contain rounded-[10px] bg-[#F8D200]"
+                  className="w-9 h-9 min-[390px]:w-11 min-[390px]:h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain rounded-[9px] bg-[#F8D200]"
                 />
               </div>
             </button>
           </div>
 
-          {/* Center: Dignified Organization Title Lockup */}
+          {/* Center: Crisp Dark Slate Organization Title Lockup */}
           <button
             type="button"
             onClick={() => handleNavClick('home')}
             className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-1 focus:outline-none group cursor-pointer"
           >
-            <span className="text-[10px] min-[390px]:text-xs sm:text-sm font-bold text-[#8C2D19] tracking-wide leading-tight">
+            <span className="text-[10px] min-[390px]:text-xs font-semibold text-[#B45309] tracking-wide leading-tight">
               महाराष्ट्र राज्य · स्थापना २२ जुलै १९९०
             </span>
 
-            <span className="block font-serifDevanagari font-black text-[15px] min-[370px]:text-[17px] min-[420px]:text-xl sm:text-2xl md:text-[28px] lg:text-[32px] text-[#4A0E0E] group-hover:text-[#8C2D19] transition-colors tracking-tight leading-tight my-0.5 drop-shadow-[0_1px_0_rgba(255,250,235,0.9)]">
+            <span className="block font-serifDevanagari font-extrabold text-[15px] min-[370px]:text-[17px] min-[420px]:text-xl sm:text-2xl md:text-[26px] lg:text-[30px] text-[#0F172A] group-hover:text-[#D97706] transition-colors tracking-tight leading-tight my-0.5">
               मराठा सेवा संघ महाराष्ट्र राज्य
             </span>
 
-            <span className="hidden min-[390px]:block text-[9.5px] sm:text-xs text-[#6B4332] font-semibold tracking-wide leading-tight truncate max-w-full">
+            <span className="hidden min-[390px]:block text-[10px] sm:text-xs text-[#64748B] font-medium tracking-wide leading-tight truncate max-w-full">
               नोंदणी क्र. {ORG_DETAILS.registrationShort} · मुख्यालय: अकोला
             </span>
           </button>
 
-          {/* Right Side: Notification Center + Chhatrapati Shivaji Maharaj Royal Medallion */}
-          <div className="flex items-center gap-1.5 sm:gap-3 md:gap-4 shrink-0">
+          {/* Right Side: Notification Center + Chhatrapati Shivaji Maharaj Portrait */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <HeaderPushBellButton
               onNavigatePath={(path) => {
                 const targetTab = resolveTabFromLocation(path, '');
@@ -141,22 +141,22 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
             />
 
             <RoyalMedallionPortrait
-              src={resolvePublicUrl('/images/chhatrapati-shivaji.jpg')}
+              src={resolvePublicUrl('/images/chhatrapati-shivaji-opt.webp')}
               alt="छत्रपती शिवाजी महाराज"
               title="छत्रपती शिवाजी महाराज"
               caption="छत्रपती शिवाजी महाराज"
-              objectPositionClass="object-[50%_18%]"
+              objectPositionClass="object-top"
             />
           </div>
         </div>
       </div>
 
-      {/* 2. Glossy Dark Mahogany-Maroon Glassmorphism Navigation Bar */}
-      <div className="mss-royal-nav relative border-t border-[#C59B27]/45">
+      {/* 2. Clean White Navigation Bar with Dark Slate Links & Warm Saffron Active Accent */}
+      <div className="bg-white">
         <div className="max-w-[1320px] mx-auto px-2 sm:px-4">
           {/* Desktop Nav Items */}
           <nav
-            className="hidden lg:flex flex-nowrap items-center overflow-x-auto no-scrollbar justify-start xl:justify-center gap-1 xl:gap-1.5 py-2"
+            className="hidden lg:flex flex-nowrap items-center overflow-x-auto no-scrollbar justify-start xl:justify-center gap-1 py-1.5"
             aria-label="मुख्य नेव्हिगेशन"
           >
             {navItems.map((item) => {
@@ -167,10 +167,10 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                   onMouseEnter={() => onPrefetchTab?.(item.id)}
                   onFocus={() => onPrefetchTab?.(item.id)}
                   onClick={() => handleNavClick(item.id)}
-                  className={`mhs-btn-press whitespace-nowrap shrink-0 text-[12px] xl:text-[13px] px-3 xl:px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
+                  className={`mhs-btn-press whitespace-nowrap shrink-0 text-[13px] px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     isActive
-                      ? 'mss-nav-pill-active font-black'
-                      : 'text-[#FAF0DC] hover:text-[#F8E29B] hover:bg-white/10 font-semibold'
+                      ? 'bg-[#FEF3C7] text-[#B45309] font-bold border border-[#F59E0B]/40'
+                      : 'text-[#334155] hover:text-[#0F172A] hover:bg-[#FDFBF7] font-semibold border border-transparent'
                   }`}
                 >
                   {item.label}
@@ -183,7 +183,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
           <div className="lg:hidden py-1.5">
             <div
               ref={scrollNavRef}
-              className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth px-1"
+              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth px-1"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {navItems.map((item) => {
@@ -194,10 +194,10 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                     data-active={isActive ? 'true' : 'false'}
                     onTouchStart={() => onPrefetchTab?.(item.id)}
                     onClick={() => handleNavClick(item.id)}
-                    className={`mhs-btn-press shrink-0 text-sm sm:text-base px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap active:scale-98 ${
+                    className={`mhs-btn-press shrink-0 text-sm px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
                       isActive
-                        ? 'mss-nav-pill-active font-black'
-                        : 'text-[#FAF0DC] hover:text-[#F8E29B] bg-white/10 hover:bg-white/15 border border-[#C59B27]/25 font-semibold'
+                        ? 'bg-[#FEF3C7] text-[#B45309] font-bold border border-[#F59E0B]/45'
+                        : 'text-[#334155] hover:text-[#0F172A] bg-[#FDFBF7] border border-[#E7E5E4] font-semibold'
                     }`}
                   >
                     {item.label}
@@ -206,11 +206,6 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
               })}
             </div>
           </div>
-        </div>
-
-        {/* Antique Gold Fort-Bastion (Kangura) Geometric Bottom Accent Border */}
-        <div className="w-full border-t border-[#C59B27]/50 bg-[#320707]/60">
-          <KanguraBorderStrip />
         </div>
       </div>
     </header>

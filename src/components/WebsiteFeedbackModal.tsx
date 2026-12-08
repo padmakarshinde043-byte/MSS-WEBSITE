@@ -141,15 +141,15 @@ export const WebsiteFeedbackModal: React.FC<WebsiteFeedbackModalProps> = ({
         }
       }}
     >
-      <div className="w-full max-w-[500px] max-h-[94vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#D4BA92] overflow-hidden">
-        {/* Heritage Bronze Brand Header with Burnished Ochre trim */}
-        <div className="relative mss-theme-hero text-white px-4 sm:px-5 py-3.5 sm:py-4 border-b-2 border-[#C59B27]">
+      <div className="w-full max-w-[500px] max-h-[94vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#E7E5E4] overflow-hidden">
+        {/* Clean Warm Light Header */}
+        <div className="relative mss-theme-hero text-[#0F172A] px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[#EFE3D2]">
           <button
             type="button"
             onClick={handleDismiss}
             aria-label="बंद करा"
             title="बंद करा"
-            className="absolute top-3 right-3 w-8 h-8 rounded-lg flex items-center justify-center text-[#F5ECDC] hover:text-white hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] transition-colors cursor-pointer"
+            className="absolute top-3 right-3 w-8 h-8 rounded-lg flex items-center justify-center text-[#475569] hover:text-[#0F172A] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -158,16 +158,16 @@ export const WebsiteFeedbackModal: React.FC<WebsiteFeedbackModalProps> = ({
             <img
               src={resolvePublicUrl('/mss-logo.svg')}
               alt="मराठा सेवा संघ महाराष्ट्र राज्य"
-              className="w-9 h-9 rounded-lg ring-2 ring-[#C59B27] bg-[#F8D200] object-contain shrink-0"
+              className="w-9 h-9 rounded-lg ring-1 ring-[#D97706]/50 bg-[#F8D200] object-contain shrink-0"
             />
             <div className="min-w-0">
               <h2
                 id="mhs-feedback-modal-title"
-                className="font-serifDevanagari text-base sm:text-lg font-extrabold text-white leading-tight"
+                className="font-serifDevanagari text-base sm:text-lg font-extrabold text-[#0F172A] leading-tight"
               >
                 वेबसाइट अभिप्राय (Feedback)
               </h2>
-              <p className="text-[11px] sm:text-xs text-[#F3DFC1] leading-snug mt-0.5">
+              <p className="text-[11px] sm:text-xs text-[#475569] leading-snug mt-0.5">
                 आपली वेबसाइट अधिक चांगली करण्यासाठी तुमचे १ मिनिटाचे मत नोंदवा.
               </p>
             </div>
@@ -180,17 +180,17 @@ export const WebsiteFeedbackModal: React.FC<WebsiteFeedbackModalProps> = ({
             <div className="w-14 h-14 mx-auto rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="font-serifDevanagari text-xl font-extrabold text-[#4A0E0E]">
+            <h3 className="font-serifDevanagari text-xl font-extrabold text-[#0F172A]">
               तुमच्या अमूल्य अभिप्रायाबद्दल धन्यवाद!
             </h3>
-            <p className="text-sm text-[#6B4332]">
+            <p className="text-sm text-[#475569]">
               तुमचे मत मराठा सेवा संघ महाराष्ट्र राज्यचे डिजिटल व्यासपीठ अधिक उत्कृष्ट करण्यासाठी मोलाचे ठरेल.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="px-4 sm:px-5 py-3.5 sm:py-4 space-y-3 bg-white">
             {/* 5 Interactive Star Rating Criteria (Compact single-view layout) */}
-            <div className="divide-y divide-[#EFE3D4] border border-[#DFC8A2] rounded-xl bg-[#FDFBF7] px-3 sm:px-3.5">
+            <div className="divide-y divide-[#F1EFEA] border border-[#E7E5E4] rounded-xl bg-[#FDFBF7] px-3 sm:px-3.5">
               {FEEDBACK_CRITERIA.map((criterion) => {
                 const selectedVal = ratings[criterion.key];
                 const activeVal = hoverRatings[criterion.key] || selectedVal;
@@ -201,7 +201,7 @@ export const WebsiteFeedbackModal: React.FC<WebsiteFeedbackModalProps> = ({
                     className="py-2 sm:py-2.5 flex flex-col min-[420px]:flex-row min-[420px]:items-center justify-between gap-1.5 sm:gap-3"
                   >
                     <div className="min-w-0 pr-1">
-                      <span className="text-[13px] sm:text-sm font-bold text-[#4A0E0E] leading-snug block">
+                      <span className="text-[13px] sm:text-sm font-bold text-[#0F172A] leading-snug block">
                         {criterion.index}. {criterion.labelMr}
                       </span>
                     </div>
@@ -230,13 +230,13 @@ export const WebsiteFeedbackModal: React.FC<WebsiteFeedbackModalProps> = ({
                               }))
                             }
                             onClick={() => handleSelectStar(criterion.key, starVal)}
-                            className="p-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C59B27] transition-transform hover:scale-110 active:scale-95 cursor-pointer"
+                            className="p-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] transition-transform hover:scale-110 active:scale-95 cursor-pointer"
                           >
                             <Star
                               className={`w-6 h-6 sm:w-[25px] sm:h-[25px] transition-colors ${
                                 isLit
-                                  ? 'fill-[#C59B27] text-[#9E3C16]'
-                                  : 'fill-transparent text-[#D6C4AF] hover:text-[#C59B27]'
+                                  ? 'fill-[#C59B27] text-[#B45309]'
+                                  : 'fill-transparent text-[#D6C4AF] hover:text-[#B45309]'
                               }`}
                             />
                           </button>
@@ -256,14 +256,14 @@ export const WebsiteFeedbackModal: React.FC<WebsiteFeedbackModalProps> = ({
                 value={suggestion}
                 onChange={(e) => setSuggestion(e.target.value)}
                 placeholder="तुमच्या काही महत्त्वाच्या सूचना किंवा सुधारणा असल्यास येथे लिहा (ऐच्छिक)..."
-                className="allow-copy w-full rounded-xl border border-[#D4BA92] bg-white px-3 py-2 text-sm text-[#351410] placeholder:text-[#8B6A4E] focus:border-[#8C2D19] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30 resize-none"
+                className="allow-copy w-full rounded-xl border border-[#E7E5E4] bg-white px-3 py-2 text-sm text-[#0F172A] placeholder:text-[#8B6A4E] focus:border-[#D97706] focus:outline-none focus:ring-2 focus:ring-[#D97706]/30 resize-none"
               />
             </div>
 
             {errorMsg && (
               <p
                 role="alert"
-                className="text-xs font-bold text-[#8C2D19] bg-[#FDF2EE] border border-[#8C2D19]/25 rounded-lg px-3 py-2"
+                className="text-xs font-bold text-[#B45309] bg-[#FDF2EE] border border-[#D97706]/25 rounded-lg px-3 py-2"
               >
                 {errorMsg}
               </p>
@@ -275,7 +275,7 @@ export const WebsiteFeedbackModal: React.FC<WebsiteFeedbackModalProps> = ({
                 type="button"
                 onClick={handleDismiss}
                 disabled={isSubmitting}
-                className="px-3.5 py-2.5 rounded-xl border border-[#D4BA92] bg-[#FDFBF7] hover:bg-[#F5ECDC] text-[#4A0E0E] font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
+                className="px-3.5 py-2.5 rounded-xl border border-[#E7E5E4] bg-[#FDFBF7] hover:bg-[#FDFBF7] text-[#0F172A] font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
               >
                 नंतर कळवतो
               </button>
@@ -283,7 +283,7 @@ export const WebsiteFeedbackModal: React.FC<WebsiteFeedbackModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#8C2D19] hover:bg-[#6B1612] text-white font-extrabold text-sm shadow-sm transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-extrabold text-sm shadow-sm transition-all active:scale-[0.99] disabled:opacity-60 cursor-pointer whitespace-nowrap"
               >
                 <Send className="w-4 h-4 text-[#F3DFC1] shrink-0" />
                 <span>{isSubmitting ? 'पाठवत आहे...' : 'अभिप्राय पाठवा'}</span>

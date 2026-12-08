@@ -5,7 +5,10 @@ import { PageNavigationBar } from './components/PageNavigationBar';
 import { HomeTab } from './components/HomeTab';
 import { OfflineIndicator } from './components/PWAInstallButton';
 import { PushNotificationPrompt } from './components/PushNotificationPrompt';
-import { WebsiteFeedbackModal } from './components/WebsiteFeedbackModal';
+
+const WebsiteFeedbackModal = lazy(() =>
+  import('./components/WebsiteFeedbackModal').then((m) => ({ default: m.WebsiteFeedbackModal }))
+);
 
 const loadAboutTab = () => import('./components/AboutTab');
 const loadLeadershipTab = () => import('./components/LeadershipTab');
@@ -82,9 +85,9 @@ const prefetchTabChunk = (tabId: string) => {
 };
 
 const TabLoadingFallback: React.FC = () => (
-  <div className="min-h-[52vh] flex flex-col items-center justify-center py-16 px-4 mss-theme-canvas text-[#4A0E0E]">
-    <div className="w-9 h-9 rounded-full border-[3px] border-[#DFC8A2] border-t-[#8C2D19] animate-spin mb-3" />
-    <p className="text-sm font-bold text-[#6B4332]">विभाग उघडत आहे...</p>
+  <div className="min-h-[52vh] flex flex-col items-center justify-center py-16 px-4 bg-[#FDFBF7] text-[#0F172A]">
+    <div className="w-9 h-9 rounded-full border-[3px] border-[#EFE3D2] border-t-[#D97706] animate-spin mb-3" />
+    <p className="text-sm font-semibold text-[#475569]">विभाग उघडत आहे...</p>
   </div>
 );
 import {
@@ -894,10 +897,12 @@ export function App() {
       <PushNotificationPrompt
         disabled={currentTab === 'admin' || currentTab === 'center_update'}
       />
-      <WebsiteFeedbackModal
-        delayMs={7000}
-        disabled={currentTab === 'admin' || currentTab === 'center_update'}
-      />
+      <Suspense fallback={null}>
+        <WebsiteFeedbackModal
+          delayMs={7000}
+          disabled={currentTab === 'admin' || currentTab === 'center_update'}
+        />
+      </Suspense>
     </div>
   );
 }

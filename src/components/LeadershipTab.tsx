@@ -123,9 +123,9 @@ export const LeadershipTab: React.FC<LeadershipTabProps> = ({ mode = 'state', se
     return (
       <div
         key={(leader.id || leader.name) + (leader.region || '')}
-        className="bg-white rounded-xl border border-[#DFC8A2] shadow-2xs hover:shadow-md hover:border-[#9E3C16] transition-all flex flex-col items-center p-3.5 text-center group overflow-hidden"
+        className="bg-white rounded-xl border border-[#E7E5E4] shadow-2xs hover:shadow-md hover:border-[#D97706] transition-all flex flex-col items-center p-3.5 text-center group overflow-hidden"
       >
-        <div className="w-full aspect-[4/4.2] bg-[#FAF2E3] flex items-center justify-center mb-3 rounded-lg overflow-hidden border border-[#DFC8A2] group-hover:border-[#9E3C16] transition-all relative shrink-0">
+        <div className="w-full aspect-[4/4.2] bg-[#FDFBF7] flex items-center justify-center mb-3 rounded-lg overflow-hidden border border-[#E7E5E4] group-hover:border-[#D97706] transition-all relative shrink-0">
           {resolvedPhoto ? (
             <img
               src={resolvedPhoto}
@@ -135,21 +135,21 @@ export const LeadershipTab: React.FC<LeadershipTabProps> = ({ mode = 'state', se
               className="w-full h-full object-cover object-top"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center text-[#8B6A50] bg-[#FAF2E3]">
+            <div className="w-full h-full flex flex-col items-center justify-center text-[#64748B] bg-[#FDFBF7]">
               <ImageIcon className="w-8 h-8 opacity-50" />
-              <span className="text-[10px] font-bold mt-1 text-[#6B4332]">फोटो नाही</span>
+              <span className="text-[10px] font-bold mt-1 text-[#475569]">फोटो नाही</span>
             </div>
           )}
         </div>
 
         <div className="flex-1 w-full space-y-1 flex flex-col justify-center">
-          <h5 className="font-serifDevanagari text-base sm:text-lg font-bold text-[#4A0E0E] leading-snug group-hover:text-[#8C2D19] transition-colors">
+          <h5 className="font-serifDevanagari text-base sm:text-lg font-bold text-[#0F172A] leading-snug group-hover:text-[#B45309] transition-colors">
             {leader.name}
           </h5>
-          <p className="text-sm sm:text-base font-bold text-[#9E3C16] tracking-wide">
+          <p className="text-sm sm:text-base font-bold text-[#B45309] tracking-wide">
             {leader.role}
           </p>
-          <p className="text-sm sm:text-base font-semibold text-[#6B4332]">
+          <p className="text-sm sm:text-base font-semibold text-[#475569]">
             {leader.region}
           </p>
         </div>
@@ -158,15 +158,15 @@ export const LeadershipTab: React.FC<LeadershipTabProps> = ({ mode = 'state', se
   };
 
   return (
-    <div className="mss-theme-canvas pt-4 pb-10 text-[#351410] mhs-tab-enter">
+    <div className="mss-theme-canvas pt-4 pb-10 text-[#0F172A] mhs-tab-enter">
       {/* Page Header */}
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-4">
-        <div className="border-b border-[#DFC8A2] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="border-b border-[#E7E5E4] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#9E3C16]">
+            <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">
               {meta.eyebrow}
             </span>
-            <h1 className="font-serifDevanagari text-xl sm:text-2xl md:text-3xl font-extrabold text-[#4A0E0E] mt-0.5">
+            <h1 className="font-serifDevanagari text-xl sm:text-2xl md:text-3xl font-extrabold text-[#0F172A] mt-0.5">
               {meta.pageTitle}
             </h1>
           </div>
@@ -176,7 +176,7 @@ export const LeadershipTab: React.FC<LeadershipTabProps> = ({ mode = 'state', se
               setCurrentTab('district_leadership');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#8C2D19] hover:bg-[#6B1612] text-white font-bold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer"
+            className="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs sm:text-sm shadow-xs transition-colors cursor-pointer"
           >
             जिल्हा पदाधिकारी पहा →
           </button>
@@ -184,20 +184,20 @@ export const LeadershipTab: React.FC<LeadershipTabProps> = ({ mode = 'state', se
       </div>
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-        <section className="bg-white p-5 sm:p-6 rounded-2xl border border-[#DFC8A2] shadow-xs">
-          <div className="mb-6 flex items-center justify-between pb-3 border-b border-[#DFC8A2]">
-            <h3 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#4A0E0E]">
+        <section className="bg-white p-5 sm:p-6 rounded-2xl border border-[#E7E5E4] shadow-xs">
+          <div className="mb-6 flex items-center justify-between pb-3 border-b border-[#E7E5E4]">
+            <h3 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0F172A]">
               {meta.sectionTitle}
             </h3>
-            <span className="text-xs sm:text-sm text-[#6B4332] font-bold">
-              एकूण: <strong className="font-mono tabular-nums text-[#8C2D19]">{sectionLeaders.length}</strong>
+            <span className="text-xs sm:text-sm text-[#475569] font-bold">
+              एकूण: <strong className="font-mono tabular-nums text-[#B45309]">{sectionLeaders.length}</strong>
             </span>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {sectionLeaders.length > 0 ? (
               sectionLeaders.map((leader) => renderLeaderCard(leader))
             ) : (
-              <div className="col-span-full py-8 text-center text-sm sm:text-base text-[#6B4332]">
+              <div className="col-span-full py-8 text-center text-sm sm:text-base text-[#475569]">
                 {meta.emptyText}
               </div>
             )}
