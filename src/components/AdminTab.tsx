@@ -968,7 +968,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
   );
   const [isLoadingFeedback, setIsLoadingFeedback] = useState(false);
   const [mailboxEmails, setMailboxEmails] = useState<MailboxEmailItem[]>([]);
-  const [mailboxAccount, setMailboxAccount] = useState('contact@marathasevasangh.in');
+  const [mailboxAccount, setMailboxAccount] = useState('contact@marathasewasangh.org');
   const [mailboxError, setMailboxError] = useState('');
   const [isLoadingContacts, setIsLoadingContacts] = useState(false);
   const [contactSearchQuery, setContactSearchQuery] = useState('');
@@ -6469,7 +6469,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
                             salutation: 'शिवश्री',
                             fullName: 'पुरुषोत्तमजी खेडेकर',
                             phone: '9822000001',
-                            email: 'contact@marathasevasangh.in',
+                            email: 'contact@marathasewasangh.org',
                             address: 'अकोला, महाराष्ट्र',
                             district: 'अकोला',
                             taluka: 'अकोला',
@@ -7116,13 +7116,13 @@ export const AdminTab: React.FC<AdminTabProps> = ({
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-700">
                       <div className="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
                         <div className="font-bold text-[#193568]">Incoming Server (IMAP)</div>
-                        <div>Host: <code className="font-mono font-bold text-slate-900">mail.marathasevasangh.in</code></div>
+                        <div>Host: <code className="font-mono font-bold text-slate-900">mail.marathasewasangh.org</code></div>
                         <div>Port & Security: <code className="font-mono font-bold text-slate-900">993 (SSL/TLS)</code></div>
                         <div>Username: <code className="font-mono font-bold text-slate-900">{mailboxAccount}</code></div>
                       </div>
                       <div className="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
                         <div className="font-bold text-[#193568]">Outgoing Server (SMTP)</div>
-                        <div>Host: <code className="font-mono font-bold text-slate-900">mail.marathasevasangh.in</code></div>
+                        <div>Host: <code className="font-mono font-bold text-slate-900">mail.marathasewasangh.org</code></div>
                         <div>Port & Security: <code className="font-mono font-bold text-slate-900">465 (SSL/TLS)</code></div>
                         <div>Webmail: <code className="font-mono text-slate-800">panel.hostkarle.in/roundcube</code></div>
                       </div>

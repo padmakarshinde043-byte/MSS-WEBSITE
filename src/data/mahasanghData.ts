@@ -200,8 +200,8 @@ export const ORG_DETAILS = {
   officeAddress: 'मुख्यालय — सिव्हिल लाईन्स परिसर, अकोला, महाराष्ट्र राज्य — 444001',
   phonePrimary: '9800000000',
   phonePhonePe: '9800000000',
-  email: 'contact@marathasevasangh.in',
-  websiteUrl: 'https://marathasevasangh.in',
+  email: 'contact@marathasewasangh.org',
+  websiteUrl: 'https://marathasewasangh.org',
   officeHours: 'सोमवार ते शनिवार: सकाळी 10 ते सायंकाळी 6',
   directContacts: [
     { name: 'मराठा सेवा संघ राज्य कार्यालय', phone: '9800000001', designation: 'मुख्यालय समन्वय कक्ष, अकोला' },

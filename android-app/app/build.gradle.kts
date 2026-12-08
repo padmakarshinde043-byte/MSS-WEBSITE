@@ -27,7 +27,7 @@ val hasReleaseSigning = !releaseStoreFilePath.isNullOrBlank() &&
 
 val websiteUrl = (project.findProperty("SITE_URL") as String?)?.takeIf { it.isNotBlank() }
     ?: System.getenv("MSS_SITE_URL")?.takeIf { it.isNotBlank() }
-    ?: "https://padmakarshinde043-byte.github.io/MSS-WEBSITE/"
+    ?: "https://marathasewasangh.org/"
 
 android {
     namespace = "in.marathasevasangh.app"

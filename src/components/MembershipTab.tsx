@@ -1949,7 +1949,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                   पेमेंट पूर्ण झाल्यानंतर आपले अधिकृत PDF आय-कार्ड तयार होण्यास सुमारे <strong>५ मिनिटे</strong> लागू शकतात; त्यानंतर वरील <strong>"अर्जाची स्थिती तपासा"</strong> विभागातून आय-कार्ड डाऊनलोड करता येईल.
                 </li>
                 <li>
-                  पेमेंट कट होऊनही १० मिनिटांनंतर अर्ज मंजूर न झाल्यास अथवा पेमेंट पूर्ण करण्यासंदर्भात काही तांत्रिक अडचण असल्यास मराठा सेवा संघाच्या अधिकृत संपर्क क्रमांकावर किंवा <a href="mailto:contact@marathasevasangh.in" className="font-bold text-[#B45309] underline">contact@marathasevasangh.in</a> वर पेमेंटचा स्क्रीनशॉट शेअर करावा.
+                  पेमेंट कट होऊनही १० मिनिटांनंतर अर्ज मंजूर न झाल्यास अथवा पेमेंट पूर्ण करण्यासंदर्भात काही तांत्रिक अडचण असल्यास मराठा सेवा संघाच्या अधिकृत संपर्क क्रमांकावर किंवा <a href="mailto:contact@marathasewasangh.org" className="font-bold text-[#B45309] underline">contact@marathasewasangh.org</a> वर पेमेंटचा स्क्रीनशॉट शेअर करावा.
                 </li>
               </ol>
             </div>

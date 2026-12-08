@@ -454,7 +454,7 @@ export const MemberEditManager: React.FC<MemberEditManagerProps> = ({
       gender: resolvedGender,
       fullName: editingMember.fullName.trim(),
       phone: cleanPhone,
-      email: (editingMember.email || `${cleanPhone}@marathasevasangh.in`).trim().toLowerCase(),
+      email: (editingMember.email || `${cleanPhone}@marathasewasangh.org`).trim().toLowerCase(),
       memberNumber: toEnglishDigits((editingMember.memberNumber || '').trim()).toUpperCase(),
       applicationNumber: toEnglishDigits((editingMember.applicationNumber || '').trim()).toUpperCase(),
       address: (editingMember.address || '').trim(),

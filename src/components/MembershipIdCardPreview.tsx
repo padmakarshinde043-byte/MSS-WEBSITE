@@ -259,7 +259,7 @@ export const MembershipIdCardPreview: React.FC<MembershipIdCardPreviewProps> = (
         style={{ right: '4.2%', top: '43.2%', width: '16.35%', aspectRatio: '1 / 1' }}
       >
         <img
-          src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=1&ecc=M&data=https%3A%2F%2Fmarathasevasangh.in"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=1&ecc=M&data=https%3A%2F%2Fmarathasewasangh.org"
           alt="QR"
           className="w-full h-full object-contain"
           style={{ imageRendering: 'pixelated' }}

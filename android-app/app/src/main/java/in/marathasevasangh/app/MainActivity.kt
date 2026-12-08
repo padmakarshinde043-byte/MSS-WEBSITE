@@ -57,6 +57,8 @@ class MainActivity : AppCompatActivity() {
     private var hasLoadError = false
 
     private val allowedInAppHosts = setOf(
+        "marathasewasangh.org",
+        "www.marathasewasangh.org",
         "padmakarshinde043-byte.github.io",
         "marathasevasangh.in",
         "www.marathasevasangh.in",

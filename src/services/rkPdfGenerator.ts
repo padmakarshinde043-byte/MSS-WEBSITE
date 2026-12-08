@@ -105,7 +105,7 @@ export async function getLogoDataUrl(): Promise<string> {
 }
 
 const cachedQrByValue = new Map<string, string>();
-export async function getQrCodeDataUrl(targetUrl = 'https://marathasevasangh.in'): Promise<string> {
+export async function getQrCodeDataUrl(targetUrl = 'https://marathasewasangh.org'): Promise<string> {
   const existing = cachedQrByValue.get(targetUrl);
   if (existing) return existing;
   try {
@@ -1055,7 +1055,7 @@ async function buildMembershipIdCardPdfDocument(
       <div style="position: absolute; right: 4.2%; top: 43.2%; width: 140px; height: 140px; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 2px; box-sizing: border-box;">
         ${
           qrUrl
-            ? `<img src="${qrUrl}" alt="marathasevasangh.in QR Code" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; display: block;" />`
+            ? `<img src="${qrUrl}" alt="marathasewasangh.org QR Code" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; display: block;" />`
             : ''
         }
       </div>
@@ -1278,7 +1278,7 @@ async function buildOfficialIdCardPdfDocument(
       <div style="position: absolute; right: 4.2%; top: 43.2%; width: 140px; height: 140px; background: #ffffff; border: 1.5px solid #fed7aa; border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 3px; box-sizing: border-box;">
         ${
           qrUrl
-            ? `<img src="${qrUrl}" alt="marathasevasangh.in QR Code" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; display: block;" />`
+            ? `<img src="${qrUrl}" alt="marathasewasangh.org QR Code" style="width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; display: block;" />`
             : ''
         }
       </div>
@@ -1406,7 +1406,7 @@ export async function generateDistrictBatchIdCardsPdf(
 
     const [sharpLogoUrl, qrUrl, rawPhotoUrl] = await Promise.all([
       getSharpLogoDataUrl(240),
-      getQrCodeDataUrl(`https://marathasevasangh.in/member/${memberNo}`),
+      getQrCodeDataUrl(`https://marathasewasangh.org/member/${memberNo}`),
       resolveImageUrlForPdf(app.photo),
     ]);
     const croppedPhotoUrl = rawPhotoUrl ? await cropPhotoToCoverDataUrl(rawPhotoUrl, 284, 350) : '';

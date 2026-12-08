@@ -445,10 +445,10 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                   <div className="pt-2.5 border-t border-[#F1EFEA] flex items-center gap-2 flex-wrap">
                     <span className="text-[#64748B] text-sm sm:text-base font-semibold">संपर्क ईमेल :</span>
                     <a
-                      href="mailto:contact@marathasevasangh.in"
+                      href="mailto:contact@marathasewasangh.org"
                       className="text-[#B45309] hover:text-[#F97316] font-mono font-bold text-base sm:text-lg tracking-wide break-all transition-colors"
                     >
-                      contact@marathasevasangh.in
+                      contact@marathasewasangh.org
                     </a>
                   </div>
                 </div>

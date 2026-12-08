@@ -1559,7 +1559,7 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
           <div>
             <h4 className="text-base sm:text-lg font-bold flex items-center gap-2">
               <Mail className="w-5 h-5 text-[#efb24b] shrink-0" />
-              <span>४. जिल्हानिहाय नियुक्तीपत्र ईमेल वितरण प्रणाली (contact@marathasevasangh.in)</span>
+              <span>४. जिल्हानिहाय नियुक्तीपत्र ईमेल वितरण प्रणाली (contact@marathasewasangh.org)</span>
             </h4>
             <p className="text-xs text-slate-200 mt-0.5">
               जिल्हाध्यक्ष लॉगिनद्वारे नोंदवलेले सर्व जिल्ह्यांतील पदाधिकारी, सदस्य अर्जातून जुळवलेले ईमेल पत्ते आणि अधिकृत PDF + पोर्टल लिंक ईमेल प्रेषण.
@@ -2396,7 +2396,7 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
                 )}
 
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 text-[11px] leading-relaxed">
-                <strong>प्रेषण तपशील:</strong> <code>contact@marathasevasangh.in</code> वरून जतन केलेल्या अधिकृत टेम्पलेटचे A4 PDF संलग्नक (~400KB–950KB) आणि सुरक्षित पोर्टल डाउनलोड लिंक पाठवली जाईल.
+                <strong>प्रेषण तपशील:</strong> <code>contact@marathasewasangh.org</code> वरून जतन केलेल्या अधिकृत टेम्पलेटचे A4 PDF संलग्नक (~400KB–950KB) आणि सुरक्षित पोर्टल डाउनलोड लिंक पाठवली जाईल.
               </div>
 
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
@@ -2526,7 +2526,7 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
               </div>
 
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-600 text-[11px] leading-relaxed">
-                प्रत्येक पात्र पदाधिकाऱ्यासाठी स्वतंत्र नाव, पदनाम, तालुका व जावक क्रमांकाचे A4 PDF तयार करून क्रमाने <code>contact@marathasevasangh.in</code> वरून पाठवले जाईल. एखाद्या मेलमध्ये त्रुटी आल्यास पुढील प्रेषण न थांबता सुरू राहील.
+                प्रत्येक पात्र पदाधिकाऱ्यासाठी स्वतंत्र नाव, पदनाम, तालुका व जावक क्रमांकाचे A4 PDF तयार करून क्रमाने <code>contact@marathasewasangh.org</code> वरून पाठवले जाईल. एखाद्या मेलमध्ये त्रुटी आल्यास पुढील प्रेषण न थांबता सुरू राहील.
               </div>
 
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">

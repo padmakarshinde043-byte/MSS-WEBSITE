@@ -8,7 +8,7 @@ const BASE_TITLE = 'मराठा सेवा संघ महाराष्
 const HOME_TITLE = 'मराठा सेवा संघ महाराष्ट्र राज्य | Maratha Seva Sangh';
 const DEFAULT_DESCRIPTION =
   'मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत पोर्टल — स्थापना 22 जुलै 1990 (अकोला), पंचसूत्री, 34 कक्ष, ऑनलाईन सदस्यत्व नोंदणी, डिजिटल ओळखपत्र, पदाधिकारी निर्देशिका व ताज्या घडामोडी.';
-const CANONICAL_ORIGIN = 'https://marathasevasangh.in';
+const CANONICAL_ORIGIN = 'https://marathasewasangh.org';
 const DEFAULT_OG_IMAGE =
   '/assets/aistudio/614188938_1186133247055222_572344168419358640_n_6f5cc054.jpg';
 const DEFAULT_OG_IMAGE_ALT = 'मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत मानचिन्ह व बॅनर';

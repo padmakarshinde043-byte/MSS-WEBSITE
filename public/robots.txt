@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /center-update
 Disallow: /api/
 
-Sitemap: https://marathasevasangh.in/sitemap.xml
+Sitemap: https://marathasewasangh.org/sitemap.xml

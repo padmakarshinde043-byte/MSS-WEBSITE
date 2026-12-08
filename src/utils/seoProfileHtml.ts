@@ -3,7 +3,7 @@
  * for मराठा सेवा संघ महाराष्ट्र राज्य.
  */
 
-export const CANONICAL_ORIGIN = 'https://marathasevasangh.in';
+export const CANONICAL_ORIGIN = 'https://marathasewasangh.org';
 
 export const FOUNDER_PROFILE_PATH = '/founder';
 export const FOUNDER_PROFILE_ALIASES = new Set<string>([

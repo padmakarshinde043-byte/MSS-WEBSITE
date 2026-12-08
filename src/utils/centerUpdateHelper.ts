@@ -156,7 +156,7 @@ export function buildCenterUpdateShareUrl(origin?: string): string {
     origin ||
     (typeof window !== 'undefined' && window.location?.origin
       ? window.location.origin
-      : 'https://marathasevasangh.in');
+      : 'https://marathasewasangh.org');
   return `${base.replace(/\/+$/, '')}/center-update`;
 }
 

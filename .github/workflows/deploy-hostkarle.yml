@@ -1,0 +1,54 @@
+name: Build & Deploy Hostkarle (marathasewasangh.org)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-hostkarle:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build production website for marathasewasangh.org (root path /)
+        env:
+          VITE_BASE_PATH: /
+        run: npm run build
+
+      - name: Package public_html zip for DirectAdmin File Manager
+        run: |
+          cd dist
+          zip -r -q ../marathasewasangh-org-public_html.zip .
+          cd ..
+          ls -lh marathasewasangh-org-public_html.zip
+
+      - name: Upload Hostkarle public_html ZIP Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: marathasewasangh-org-hostkarle-zip
+          path: marathasewasangh-org-public_html.zip
+          retention-days: 30
+
+      - name: Auto-Deploy via FTP to Hostkarle (only when FTP secrets are configured)
+        if: ${{ secrets.HOSTKARLE_FTP_SERVER != '' && secrets.HOSTKARLE_FTP_USERNAME != '' && secrets.HOSTKARLE_FTP_PASSWORD != '' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTKARLE_FTP_SERVER }}
+          username: ${{ secrets.HOSTKARLE_FTP_USERNAME }}
+          password: ${{ secrets.HOSTKARLE_FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ secrets.HOSTKARLE_FTP_DIR || '/domains/marathasewasangh.org/public_html/' }}
+          dangerous-clean-slate: false

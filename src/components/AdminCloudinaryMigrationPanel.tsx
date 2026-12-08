@@ -364,7 +364,7 @@ export const AdminCloudinaryMigrationPanel: React.FC<AdminCloudinaryMigrationPan
 
         {audit && !audit.mysqlActive && (
           <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 text-xs leading-relaxed">
-            <strong>सूचना:</strong> सध्या लाइव्ह Hostkarle MySQL डेटाबेस कनेक्ट नाही (प्रिव्ह्यू / मॉक मोड सुरू आहे). तुमच्या लाइव्ह वेबसाइटवर (`marathasevasangh.in`) हे पॅनल उघडताच Hostkarle MySQL मधील सर्व Cloudinary लिंक्स येथे दिसतील आणि एका क्लिकवर स्थलांतरित करता येतील.
+            <strong>सूचना:</strong> सध्या लाइव्ह Hostkarle MySQL डेटाबेस कनेक्ट नाही (प्रिव्ह्यू / मॉक मोड सुरू आहे). तुमच्या लाइव्ह वेबसाइटवर (`marathasewasangh.org`) हे पॅनल उघडताच Hostkarle MySQL मधील सर्व Cloudinary लिंक्स येथे दिसतील आणि एका क्लिकवर स्थलांतरित करता येतील.
           </div>
         )}
 

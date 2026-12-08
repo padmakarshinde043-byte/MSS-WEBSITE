@@ -157,7 +157,7 @@ export function formatPresidentWhatsAppMessage(params: {
     ? `*${params.senderName.trim()}*${params.senderTitle ? `\n_${params.senderTitle.trim()}_` : ''}`
     : '';
 
-  const footerLine = `\n\n— *मराठा सेवा संघ महाराष्ट्र राज्य* (marathasevasangh.in)`;
+  const footerLine = `\n\n— *मराठा सेवा संघ महाराष्ट्र राज्य* (marathasewasangh.org)`;
   return `${headerLine ? `${headerLine}\n\n` : ''}${body}${footerLine}`;
 }
 

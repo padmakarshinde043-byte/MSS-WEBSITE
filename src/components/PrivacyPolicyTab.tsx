@@ -27,7 +27,7 @@ export const PrivacyPolicyTab: React.FC = () => {
 
         <div className="bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6 text-[#334155] text-sm sm:text-base leading-relaxed">
           <p className="font-medium">
-            मराठा सेवा संघ महाराष्ट्र राज्य (<a href="https://marathasevasangh.in" className="text-[#B45309] underline font-semibold">https://marathasevasangh.in</a>) या अधिकृत पोर्टल आणि मोबाईल ॲपवर आपले स्वागत आहे. आपल्या वैयक्तिक माहितीच्या सुरक्षिततेचा आणि डिजिटल साहित्याच्या अधिकारांचा आम्ही पूर्ण आदर करतो.
+            मराठा सेवा संघ महाराष्ट्र राज्य (<a href="https://marathasewasangh.org" className="text-[#B45309] underline font-semibold">https://marathasewasangh.org</a>) या अधिकृत पोर्टल आणि मोबाईल ॲपवर आपले स्वागत आहे. आपल्या वैयक्तिक माहितीच्या सुरक्षिततेचा आणि डिजिटल साहित्याच्या अधिकारांचा आम्ही पूर्ण आदर करतो.
           </p>
 
           {/* Part 1: Privacy Policy */}
@@ -120,7 +120,7 @@ export const PrivacyPolicyTab: React.FC = () => {
 
             <div className="bg-[#FDFBF7] border border-[#E7E5E4] rounded-xl p-4 sm:p-5 space-y-3 text-[#0F172A] text-xs sm:text-sm leading-relaxed">
               <p>
-                <strong>शासकीय संलग्नता नसल्याचे स्पष्ट अस्वीकरण:</strong> हे ॲप व संकेतस्थळ (<strong>marathasevasangh.in</strong>) कोणत्याही सरकारी संस्थेचे, मंत्रालयाचे किंवा महाराष्ट्र शासनाचे अधिकृत ॲप नाही आणि आम्ही कोणत्याही सरकारी संस्थेचे प्रतिनिधित्व करत नाही. हे केवळ <strong>मराठा सेवा संघ महाराष्ट्र राज्य</strong> (नोंदणी क्र. महाराष्ट्र - 3038 - अकोला दि. 31/08/1990 | एफ-2238, अकोला दि. 20/11/1990) या नोंदणीकृत सामाजिक संघटनेचे सदस्यांच्या माहिती, संवाद आणि संदर्भासाठी तयार केलेले स्वतंत्र व्यासपीठ आहे.
+                <strong>शासकीय संलग्नता नसल्याचे स्पष्ट अस्वीकरण:</strong> हे ॲप व संकेतस्थळ (<strong>marathasewasangh.org</strong>) कोणत्याही सरकारी संस्थेचे, मंत्रालयाचे किंवा महाराष्ट्र शासनाचे अधिकृत ॲप नाही आणि आम्ही कोणत्याही सरकारी संस्थेचे प्रतिनिधित्व करत नाही. हे केवळ <strong>मराठा सेवा संघ महाराष्ट्र राज्य</strong> (नोंदणी क्र. महाराष्ट्र - 3038 - अकोला दि. 31/08/1990 | एफ-2238, अकोला दि. 20/11/1990) या नोंदणीकृत सामाजिक संघटनेचे सदस्यांच्या माहिती, संवाद आणि संदर्भासाठी तयार केलेले स्वतंत्र व्यासपीठ आहे.
               </p>
               <p className="text-[#334155]">
                 <strong>Non-Government Affiliation Disclaimer (English):</strong> This application and website do <strong>NOT</strong> represent any government entity and are not affiliated with, authorized by, or endorsed by the Government of Maharashtra or any government department. This is an independent platform of the registered social organization &ldquo;Maratha Seva Sangh Maharashtra Rajya&rdquo; (Reg. No. Maharashtra - 3038 - Akola | F-2238, Akola).
@@ -156,11 +156,11 @@ export const PrivacyPolicyTab: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#B45309] font-bold">ईमेल:</span>
-                <a href="mailto:contact@marathasevasangh.in" className="text-[#B45309] underline font-bold">contact@marathasevasangh.in</a>
+                <a href="mailto:contact@marathasewasangh.org" className="text-[#B45309] underline font-bold">contact@marathasewasangh.org</a>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#B45309] font-bold">वेबसाइट:</span>
-                <a href="https://marathasevasangh.in" className="text-[#B45309] underline font-bold">https://marathasevasangh.in</a>
+                <a href="https://marathasewasangh.org" className="text-[#B45309] underline font-bold">https://marathasewasangh.org</a>
               </div>
             </div>
           </div>

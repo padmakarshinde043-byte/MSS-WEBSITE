@@ -620,7 +620,7 @@ export const AdminWhatsappBroadcastPanel: React.FC<AdminWhatsappBroadcastPanelPr
       .replace(/\{जिल्हा\}|\{district\}/gi, sampleDist)
       .trim();
     return includeSignatureHeader
-      ? `${senderName}\n${senderTitle}\n\n${body}\n\n— मराठा सेवा संघ महाराष्ट्र राज्य (marathasevasangh.in)`
+      ? `${senderName}\n${senderTitle}\n\n${body}\n\n— मराठा सेवा संघ महाराष्ट्र राज्य (marathasewasangh.org)`
       : body;
   }, [messageText, senderName, senderTitle, includeSignatureHeader, activeRecipients]);
 
