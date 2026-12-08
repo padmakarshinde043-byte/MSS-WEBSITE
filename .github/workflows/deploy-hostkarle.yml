@@ -42,8 +42,21 @@ jobs:
           path: marathasewasangh-org-public_html.zip
           retention-days: 30
 
+      - name: Check whether Hostkarle FTP secrets are configured
+        id: check-ftp
+        env:
+          FTP_SERVER: ${{ secrets.HOSTKARLE_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.HOSTKARLE_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.HOSTKARLE_FTP_PASSWORD }}
+        run: |
+          if [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ]; then
+            echo "has_ftp=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_ftp=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Auto-Deploy via FTP to Hostkarle (only when FTP secrets are configured)
-        if: ${{ secrets.HOSTKARLE_FTP_SERVER != '' && secrets.HOSTKARLE_FTP_USERNAME != '' && secrets.HOSTKARLE_FTP_PASSWORD != '' }}
+        if: steps.check-ftp.outputs.has_ftp == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.HOSTKARLE_FTP_SERVER }}
