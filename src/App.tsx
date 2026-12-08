@@ -4,11 +4,6 @@ import { Footer } from './components/Footer';
 import { PageNavigationBar } from './components/PageNavigationBar';
 import { HomeTab } from './components/HomeTab';
 import { OfflineIndicator } from './components/PWAInstallButton';
-import { PushNotificationPrompt } from './components/PushNotificationPrompt';
-
-const WebsiteFeedbackModal = lazy(() =>
-  import('./components/WebsiteFeedbackModal').then((m) => ({ default: m.WebsiteFeedbackModal }))
-);
 
 const loadAboutTab = () => import('./components/AboutTab');
 const loadLeadershipTab = () => import('./components/LeadershipTab');
@@ -894,15 +889,6 @@ export function App() {
       />
       <Footer setCurrentTab={navigateToTab} />
       <OfflineIndicator />
-      <PushNotificationPrompt
-        disabled={currentTab === 'admin' || currentTab === 'center_update'}
-      />
-      <Suspense fallback={null}>
-        <WebsiteFeedbackModal
-          delayMs={7000}
-          disabled={currentTab === 'admin' || currentTab === 'center_update'}
-        />
-      </Suspense>
     </div>
   );
 }

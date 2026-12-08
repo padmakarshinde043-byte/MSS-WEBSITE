@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: hostkarle-deploy
+  cancel-in-progress: true
+
 jobs:
   build-hostkarle:
     runs-on: ubuntu-latest
@@ -53,15 +57,27 @@ jobs:
             echo "has_ftp=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_ftp=false" >> "$GITHUB_OUTPUT"
+            echo "### Hostkarle Auto-Deploy Status" >> "$GITHUB_STEP_SUMMARY"
+            echo "ZIP build तयार झाला आहे. Auto-Deploy साठी GitHub Secrets मध्ये \`HOSTKARLE_FTP_SERVER\`, \`HOSTKARLE_FTP_USERNAME\`, आणि \`HOSTKARLE_FTP_PASSWORD\` जोडा." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Auto-Deploy via FTP to Hostkarle (only when FTP secrets are configured)
+      - name: Auto-Deploy via FTP to Hostkarle (marathasewasangh.org)
         if: steps.check-ftp.outputs.has_ftp == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.HOSTKARLE_FTP_SERVER }}
           username: ${{ secrets.HOSTKARLE_FTP_USERNAME }}
           password: ${{ secrets.HOSTKARLE_FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          security: loose
+          timeout: 60000
           local-dir: ./dist/
           server-dir: ${{ secrets.HOSTKARLE_FTP_DIR || '/domains/marathasewasangh.org/public_html/' }}
           dangerous-clean-slate: false
+
+      - name: Report Hostkarle Auto-Deploy Success
+        if: steps.check-ftp.outputs.has_ftp == 'true'
+        run: |
+          echo "### Hostkarle Auto-Deploy यशस्वी!" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://marathasewasangh.org वर नवीन वेबसाईट आपोआप अपडेट झाली आहे." >> "$GITHUB_STEP_SUMMARY"
