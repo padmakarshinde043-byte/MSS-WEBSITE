@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useEffect, useState } from 'react';
 import {
   Award,
   Phone,
@@ -7,9 +6,6 @@ import {
   ArrowLeft,
   Users,
   UserPlus,
-  Camera,
-  ZoomIn,
-  X,
   BookOpen,
   Calendar,
   Compass,
@@ -251,9 +247,7 @@ const BOOKS_CATALOG: BookEntry[] = [
 ];
 
 export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrentTab }) => {
-  const { photoSrc: founderPhotoSrc, updateFromFile: updateFounderPhoto } = useFounderPhoto();
-  const photoInputRef = useRef<HTMLInputElement | null>(null);
-  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const { photoSrc: founderPhotoSrc } = useFounderPhoto();
   const [photoError, setPhotoError] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('founder-bio');
 
@@ -273,17 +267,6 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
   useEffect(() => {
     setPhotoError(false);
   }, [founderPhotoSrc]);
-
-  useEffect(() => {
-    if (!isLightboxOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsLightboxOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isLightboxOpen]);
 
   return (
     <div className="mss-theme-canvas min-h-[75vh] py-8 sm:py-12 px-4 sm:px-6 text-[#0F172A]">
@@ -315,13 +298,8 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             <div className="p-6 sm:p-8 lg:p-10">
               <div className="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-10">
                 {/* Large Dignified Founder Portrait */}
-                <figure className="shrink-0 flex flex-col items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => !photoError && setIsLightboxOpen(true)}
-                    className="group relative p-1 rounded-2xl bg-gradient-to-br from-[#F59E0B] via-[#D97706] to-[#B45309] shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D97706] focus-visible:ring-offset-2 cursor-pointer"
-                    aria-label="संस्थापक अध्यक्ष शिवश्री पुरुषोत्तम सूर्यभान खेडेकर यांचा मोठा फोटो पहा"
-                  >
+                <figure className="shrink-0 flex flex-col items-center">
+                  <div className="p-1 rounded-2xl bg-gradient-to-br from-[#F59E0B] via-[#D97706] to-[#B45309] shadow-md">
                     {!photoError ? (
                       <img
                         src={founderPhotoSrc}
@@ -333,7 +311,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                         loading="eager"
                         referrerPolicy="no-referrer"
                         onError={() => setPhotoError(true)}
-                        className="w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-[13px] object-cover object-top bg-white block transition-transform duration-200 group-hover:scale-[1.015]"
+                        className="w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-[13px] object-cover object-top bg-white block"
                       />
                     ) : (
                       <div className="w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-[13px] bg-[#FEF3C7] flex flex-col items-center justify-center p-4 text-center">
@@ -343,35 +321,6 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                         </span>
                       </div>
                     )}
-                    {!photoError && (
-                      <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-lg bg-[#0F172A]/80 text-white text-xs font-semibold px-2.5 py-1.5 backdrop-blur-xs opacity-95 group-hover:bg-[#0F172A] transition-colors">
-                        <ZoomIn className="w-3.5 h-3.5" />
-                        <span>मोठा फोटो</span>
-                      </span>
-                    )}
-                  </button>
-
-                  <input
-                    ref={photoInputRef}
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) updateFounderPhoto(file);
-                      e.target.value = '';
-                    }}
-                  />
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => photoInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#334155] hover:text-[#B45309] bg-white hover:bg-[#FEF3C7]/60 border border-[#E7E5E4] px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
-                    >
-                      <Camera className="w-3.5 h-3.5 text-[#B45309]" />
-                      <span>फोटो अपलोड / बदला</span>
-                    </button>
                   </div>
 
                   <figcaption className="sr-only">
@@ -785,48 +734,6 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           </section>
         </article>
       </div>
-
-      {/* Full-Screen Founder Portrait Lightbox */}
-      {isLightboxOpen &&
-        typeof document !== 'undefined' &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर छायाचित्र"
-            onClick={() => setIsLightboxOpen(false)}
-            className="fixed inset-0 z-[100] bg-[#0F172A]/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-[#EFE3D2]"
-            >
-              <button
-                type="button"
-                onClick={() => setIsLightboxOpen(false)}
-                aria-label="बंद करा"
-                className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-[#0F172A]/80 hover:bg-[#0F172A] text-white flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              <img
-                src={founderPhotoSrc}
-                alt="युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर — संस्थापक अध्यक्ष, मराठा सेवा संघ महाराष्ट्र राज्य"
-                referrerPolicy="no-referrer"
-                className="w-full max-h-[75vh] object-contain bg-[#FDFBF7]"
-              />
-              <div className="px-5 py-4 bg-white border-t border-[#E7E5E4] text-center">
-                <p className="font-serifDevanagari font-extrabold text-lg text-[#0F172A]">
-                  युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर
-                </p>
-                <p className="text-xs sm:text-sm text-[#B45309] font-semibold mt-0.5">
-                  संस्थापक अध्यक्ष · मराठा सेवा संघ महाराष्ट्र राज्य
-                </p>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
     </div>
   );
 };

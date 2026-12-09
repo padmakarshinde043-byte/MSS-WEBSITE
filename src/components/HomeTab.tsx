@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ArrowRight, ShieldCheck, Users, School, Award,
-  Layers, Phone, X, Camera
+  Layers, Phone, X
 } from 'lucide-react';
 import { ORG_DETAILS, NewsItem, LatestBannerItem } from '../data/mahasanghData';
 import { toEnglishDigits } from '../utils/formatters';
@@ -21,8 +21,7 @@ interface HomeTabProps {
 
 export const HomeTab: React.FC<HomeTabProps> = ({ setCurrentTab, latestBanners, registeredMembersCount }) => {
   const [fullScreenPhoto, setFullScreenPhoto] = useState<string | null>(null);
-  const { photoSrc: founderPhotoSrc, updateFromFile: updateFounderPhoto } = useFounderPhoto();
-  const founderPhotoInputRef = useRef<HTMLInputElement | null>(null);
+  const { photoSrc: founderPhotoSrc } = useFounderPhoto();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -124,30 +123,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({ setCurrentTab, latestBanners, 
                 <div className="h-1 w-full bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#F97316]" />
 
                 <div className="p-5 sm:p-6">
-                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                  <div className="mb-3.5">
                     <span className="text-xs font-bold text-[#B45309] tracking-wide">
                       संस्थापक नेतृत्व · मराठा सेवा संघ
                     </span>
-                    <input
-                      ref={founderPhotoInputRef}
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) updateFounderPhoto(file);
-                        e.target.value = '';
-                      }}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => founderPhotoInputRef.current?.click()}
-                      title="संस्थापक अध्यक्षांचा फोटो बदला"
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#475569] hover:text-[#0F172A] bg-[#FDFBF7] hover:bg-[#FEF3C7]/60 border border-[#E7E5E4] px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
-                    >
-                      <Camera className="w-3 h-3 text-[#B45309]" />
-                      <span>फोटो बदला</span>
-                    </button>
                   </div>
 
                   <div className="flex items-center gap-3.5 mb-4">
