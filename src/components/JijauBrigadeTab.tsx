@@ -243,7 +243,7 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
               <figure className="shrink-0 flex flex-col items-center">
                 <div className="p-2.5 rounded-2xl bg-white border-2 border-[#EFE3D2] shadow-md">
                   <img
-                    src={resolvePublicUrl('/assets/aistudio/______d13a8a06.jpg')}
+                    src={resolvePublicUrl('/assets/aistudio/______d1a9e3b8.jpg')}
                     alt="जिजाऊ ब्रिगेड अधिकृत मानचिन्ह"
                     title="जिजाऊ ब्रिगेड मानचिन्ह"
                     width="240"

@@ -190,7 +190,7 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
               <figure className="shrink-0 flex flex-col items-center">
                 <div className="p-2.5 rounded-full bg-white border-2 border-[#EFE3D2] shadow-md">
                   <img
-                    src={resolvePublicUrl('/assets/aistudio/_______6095c1d2.jfif')}
+                    src={resolvePublicUrl('/assets/aistudio/_______1b91237d.jpg')}
                     alt="संभाजी ब्रिगेड अधिकृत मानचिन्ह"
                     title="संभाजी ब्रिगेड मानचिन्ह"
                     width="240"
