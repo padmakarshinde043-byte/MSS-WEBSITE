@@ -167,7 +167,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                   onMouseEnter={() => onPrefetchTab?.(item.id)}
                   onFocus={() => onPrefetchTab?.(item.id)}
                   onClick={() => handleNavClick(item.id)}
-                  className={`mhs-btn-press whitespace-nowrap shrink-0 text-[13px] px-3.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  className={`mhs-btn-press whitespace-nowrap shrink-0 text-[13px] px-2.5 xl:px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#FEF3C7] text-[#B45309] font-bold border border-[#F59E0B]/40'
                       : 'text-[#334155] hover:text-[#0F172A] hover:bg-[#FDFBF7] font-semibold border border-transparent'
