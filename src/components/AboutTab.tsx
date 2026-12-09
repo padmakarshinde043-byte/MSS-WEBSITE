@@ -67,7 +67,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({ setCurrentTab }) => {
       </div>
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
-        {/* भाग १: स्थापना, इतिहास, नोंदणी व पंचसूत्री */}
+        {/* भाग 1: स्थापना, इतिहास, नोंदणी व पंचसूत्री */}
         <section className="mss-heritage-card rounded-2xl p-5 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-7 space-y-3.5">
@@ -81,7 +81,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({ setCurrentTab }) => {
               </h2>
 
               <p className="text-base text-[#334155] leading-relaxed">
-                <strong className="text-[#0F172A]">दि. 22 जुलै 1990</strong> रोजी अकोला शहरातील सार्वजनिक बांधकाम विभागाच्या सिव्हिल लाईन्स स्थित विकास बंगल्यावर राज्यभरातील सुमारे 300 निमंत्रित निवडक मराठा बंधू-भगिनी एकत्र आले. समाजाच्या शैक्षणिक, आर्थिक, सांस्कृतिक व सामाजिक आव्हानांवर सखोल चर्चा होऊन <strong className="text-[#0F172A]">कुणबी, मराठा, पाटील, देशमुख, राजपूत</strong> असे सर्व घटक एकत्रित करून <strong className="text-[#0F172A]">मराठा सेवा संघ</strong> या संघटनेची स्थापना झाली.
+                <strong className="text-[#0F172A]">दि. 1 सप्टेंबर 1990</strong> रोजी अकोला येथे संस्थापक अध्यक्ष शिवश्री पुरुषोत्तमजी खेडेकर यांच्या नेतृत्वाखाली समाजाच्या शैक्षणिक, आर्थिक, सांस्कृतिक व सामाजिक उन्नतीसाठी <strong className="text-[#0F172A]">कुणबी, मराठा, पाटील, देशमुख, राजपूत</strong> असे सर्व घटक एकत्रित करून <strong className="text-[#0F172A]">मराठा सेवा संघ</strong> या संघटनेची स्थापना झाली. (त्यापूर्वी 22 जुलै 1990 रोजी अकोला येथील सिव्हिल लाईन्स स्थित विकास बंगल्यावर राज्यभरातील सुमारे 300 निमंत्रित बंधू-भगिनींची ऐतिहासिक बैठक पार पडली होती.)
               </p>
 
               <p className="text-base text-[#334155] leading-relaxed">
@@ -290,7 +290,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({ setCurrentTab }) => {
           </div>
         </section>
 
-        {/* भाग २: संस्थेची 20 अधिकृत उद्दिष्टे, अभियाने व कृती आराखडा */}
+        {/* भाग 2: संस्थेची 20 अधिकृत उद्दिष्टे, अभियाने व कृती आराखडा */}
         <div className="pt-6 border-t-2 border-[#D97706]/35">
           <div className="mb-6">
             <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">

@@ -360,7 +360,7 @@ export const AppointmentLetterA4Sheet: React.FC<AppointmentLetterA4SheetProps> =
                     {cfg.sign1ImageUrl && (
                       <img
                         src={cfg.sign1ImageUrl}
-                        alt="स्वाक्षरी १"
+                        alt="स्वाक्षरी 1"
                         style={{
                           maxHeight: '48px',
                           maxWidth: '170px',

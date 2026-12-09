@@ -3,10 +3,10 @@ import type { Leader } from './mahasanghData';
 /**
  * 14 नोव्हेंबर 2026 रोजी Firestore मधून जतन केलेल्या राज्य कार्यकारिणी,
  * महिला आघाडी राज्य कार्यकारिणी व विभागीय समन्वयक / कार्यकारिणीच्या
- * मूळ ३६ रिकाम्या पदांची अचूक यादी (नाव व फोटो नसतानाही पदे सुरक्षित ठेवण्यासाठी).
+ * मूळ 36 रिकाम्या पदांची अचूक यादी (नाव व फोटो नसतानाही पदे सुरक्षित ठेवण्यासाठी).
  */
 export const RECOVERED_VACANT_LEADERS: Leader[] = [
-  // १. राज्य कार्यकारिणी (१५ रिकामी पदे)
+  // 1. राज्य कार्यकारिणी (15 रिकामी पदे)
   { id: 'ldr-1794339858236', name: '-', role: 'राज्य कार्याध्यक्ष', region: 'महाराष्ट्र', education: '', phone: '-', photo: '', isKey: false, category: 'राज्य कार्यकारिणी' },
   { id: 'ldr-1794414737503', name: '-', role: 'राज्य उपाध्यक्ष', region: 'महाराष्ट्र', education: '', phone: '-', photo: '', isKey: false, category: 'राज्य कार्यकारिणी' },
   { id: 'ldr-1794414771439', name: '-', role: 'राज्य उपाध्यक्ष', region: 'महाराष्ट्र', education: '', phone: '-', photo: '', isKey: false, category: 'राज्य कार्यकारिणी' },
@@ -23,7 +23,7 @@ export const RECOVERED_VACANT_LEADERS: Leader[] = [
   { id: 'ldr-1794414998161', name: '-', role: 'राज्य संपर्क प्रमुख', region: 'महाराष्ट्र', education: '', phone: '-', photo: '', isKey: false, category: 'राज्य कार्यकारिणी' },
   { id: 'ldr-1794339262091', name: '-', role: 'राज्य संपर्क प्रमुख', region: 'महाराष्ट्र', education: '', phone: '-', photo: '', isKey: false, category: 'राज्य कार्यकारिणी' },
 
-  // २. महिला आघाडी राज्य कार्यकारिणी (९ रिकामी पदे)
+  // 2. महिला आघाडी राज्य कार्यकारिणी (9 रिकामी पदे)
   { id: 'ldr-1794423021513', name: '-', role: 'महिला आघाडी राज्य प्रमुख', region: 'महाराष्ट्र', education: '', phone: '-', photo: '', isKey: false, category: 'महिला आघाडी राज्य कार्यकारिणी' },
   { id: 'ldr-1794422993476', name: '-', role: 'महिला आघाडी राज्य सचिव', region: 'महाराष्ट्र', education: '', phone: '-', photo: '', isKey: false, category: 'महिला आघाडी राज्य कार्यकारिणी' },
   { id: 'ldr-1794422962493', name: '-', role: 'महिला आघाडी राज्य उपाध्यक्ष', region: 'महाराष्ट्र', education: '', phone: '-', photo: '', isKey: false, category: 'महिला आघाडी राज्य कार्यकारिणी' },
@@ -34,7 +34,7 @@ export const RECOVERED_VACANT_LEADERS: Leader[] = [
   { id: 'ldr-1794422799017', name: '-', role: 'महिला आघाडी राज्य संपर्क प्रमुख', region: 'महाराष्ट्र', education: '', phone: '-', photo: '', isKey: false, category: 'महिला आघाडी राज्य कार्यकारिणी' },
   { id: 'ldr-1794414877823', name: '-', role: 'महिला आघाडी राज्य मुख्य संघटक', region: 'महाराष्ट्र', education: '', phone: '-', photo: '', isKey: false, category: 'महिला आघाडी राज्य कार्यकारिणी' },
 
-  // ३. विभागीय समन्वयक / कार्यकारिणी (१२ रिकामी पदे: ६ विभागीय अध्यक्ष + ६ विभागीय सरचिटणीस)
+  // 3. विभागीय समन्वयक / कार्यकारिणी (12 रिकामी पदे: 6 विभागीय अध्यक्ष + 6 विभागीय सरचिटणीस)
   { id: 'ldr-1794340258121', name: '-', role: 'विभागीय अध्यक्ष', region: 'नाशिक विभाग', education: '', phone: '-', photo: '', isKey: false, category: 'विभागीय समन्वयक' },
   { id: 'ldr-1794340237358', name: '-', role: 'विभागीय अध्यक्ष', region: 'पुणे विभाग', education: '', phone: '-', photo: '', isKey: false, category: 'विभागीय समन्वयक' },
   { id: 'ldr-1794340220710', name: '-', role: 'विभागीय अध्यक्ष', region: 'कोकण विभाग', education: '', phone: '-', photo: '', isKey: false, category: 'विभागीय समन्वयक' },

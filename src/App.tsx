@@ -18,6 +18,8 @@ const loadPrivacyPolicyTab = () => import('./components/PrivacyPolicyTab');
 const loadCenterUpdatePage = () => import('./components/CenterUpdatePage');
 const loadFounderProfileTab = () => import('./components/FounderProfileTab');
 const loadPublicAppointmentLetterPage = () => import('./components/PublicAppointmentLetterPage');
+const loadSambhajiBrigadeTab = () => import('./components/SambhajiBrigadeTab');
+const loadJijauBrigadeTab = () => import('./components/JijauBrigadeTab');
 
 const AboutTab = lazy(() => loadAboutTab().then((m) => ({ default: m.AboutTab })));
 const LeadershipTab = lazy(() => loadLeadershipTab().then((m) => ({ default: m.LeadershipTab })));
@@ -34,6 +36,8 @@ const FounderProfileTab = lazy(() => loadFounderProfileTab().then((m) => ({ defa
 const PublicAppointmentLetterPage = lazy(() =>
   loadPublicAppointmentLetterPage().then((m) => ({ default: m.PublicAppointmentLetterPage }))
 );
+const SambhajiBrigadeTab = lazy(() => loadSambhajiBrigadeTab().then((m) => ({ default: m.SambhajiBrigadeTab })));
+const JijauBrigadeTab = lazy(() => loadJijauBrigadeTab().then((m) => ({ default: m.JijauBrigadeTab })));
 
 const prefetchTabChunk = (tabId: string) => {
   switch (tabId) {
@@ -42,9 +46,14 @@ const prefetchTabChunk = (tabId: string) => {
       loadAboutTab();
       break;
     case 'leadership':
-    case 'women_leadership':
     case 'division_leadership':
       loadLeadershipTab();
+      break;
+    case 'sambhaji_brigade':
+      loadSambhajiBrigadeTab();
+      break;
+    case 'women_leadership':
+      loadJijauBrigadeTab();
       break;
     case 'district_leadership':
       loadDistrictLeadershipTab();
@@ -806,9 +815,14 @@ export function App() {
               <LeadershipTab mode="state" setCurrentTab={navigateToTab} />
             </div>
           )}
+          {(visitedTabs.sambhaji_brigade || currentTab === 'sambhaji_brigade') && (
+            <div className={currentTab === 'sambhaji_brigade' ? 'block mhs-tab-enter' : 'hidden'}>
+              <SambhajiBrigadeTab setCurrentTab={navigateToTab} />
+            </div>
+          )}
           {(visitedTabs.women_leadership || currentTab === 'women_leadership') && (
             <div className={currentTab === 'women_leadership' ? 'block mhs-tab-enter' : 'hidden'}>
-              <LeadershipTab mode="women" setCurrentTab={navigateToTab} />
+              <JijauBrigadeTab setCurrentTab={navigateToTab} />
             </div>
           )}
           {(visitedTabs.division_leadership || currentTab === 'division_leadership') && (

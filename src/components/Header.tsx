@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
             className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-1 focus:outline-none group cursor-pointer"
           >
             <span className="text-[10px] min-[390px]:text-xs font-semibold text-[#B45309] tracking-wide leading-tight">
-              महाराष्ट्र राज्य · स्थापना २२ जुलै १९९०
+              महाराष्ट्र राज्य · स्थापना 1 सप्टेंबर 1990
             </span>
 
             <span className="block font-serifDevanagari font-extrabold text-[15px] min-[370px]:text-[17px] min-[420px]:text-xl sm:text-2xl md:text-[26px] lg:text-[30px] text-[#0F172A] group-hover:text-[#D97706] transition-colors tracking-tight leading-tight my-0.5">
@@ -167,7 +167,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                   onMouseEnter={() => onPrefetchTab?.(item.id)}
                   onFocus={() => onPrefetchTab?.(item.id)}
                   onClick={() => handleNavClick(item.id)}
-                  className={`mhs-btn-press whitespace-nowrap shrink-0 text-[13px] px-2.5 xl:px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  className={`mhs-btn-press whitespace-nowrap shrink-0 text-[12.5px] xl:text-[13px] px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#FEF3C7] text-[#B45309] font-bold border border-[#F59E0B]/40'
                       : 'text-[#334155] hover:text-[#0F172A] hover:bg-[#FDFBF7] font-semibold border border-transparent'

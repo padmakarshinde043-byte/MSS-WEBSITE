@@ -394,7 +394,7 @@ export function buildUnifiedAppointmentLetterHtml(params: {
                           <div style="height: 50px; display: flex; align-items: center; justify-content: center;">
                             ${
                               sign1Url
-                                ? `<img src="${escapePdfHtml(sign1Url)}" alt="स्वाक्षरी १" style="max-height: 48px; max-width: 170px; object-fit: contain; display: block;" />`
+                                ? `<img src="${escapePdfHtml(sign1Url)}" alt="स्वाक्षरी 1" style="max-height: 48px; max-width: 170px; object-fit: contain; display: block;" />`
                                 : ''
                             }
                           </div>

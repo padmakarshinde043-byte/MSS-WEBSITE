@@ -168,7 +168,7 @@ export const WebsiteFeedbackModal: React.FC<WebsiteFeedbackModalProps> = ({
                 वेबसाइट अभिप्राय (Feedback)
               </h2>
               <p className="text-[11px] sm:text-xs text-[#475569] leading-snug mt-0.5">
-                आपली वेबसाइट अधिक चांगली करण्यासाठी तुमचे १ मिनिटाचे मत नोंदवा.
+                आपली वेबसाइट अधिक चांगली करण्यासाठी तुमचे 1 मिनिटाचे मत नोंदवा.
               </p>
             </div>
           </div>

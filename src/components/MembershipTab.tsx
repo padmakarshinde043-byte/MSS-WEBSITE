@@ -171,7 +171,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
     const cleanEmail = normalizeVerifyEmail(correctionEmail);
 
     if (cleanPhone.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone)) {
-      setCorrectionError('मोबाईल नंबर जुळत नाही किंवा चुकीचा आहे. कृपया वैध १० अंकी मोबाईल नंबर प्रविष्ट करा.');
+      setCorrectionError('मोबाईल नंबर जुळत नाही किंवा चुकीचा आहे. कृपया वैध 10 अंकी मोबाईल नंबर प्रविष्ट करा.');
       return;
     }
     if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
@@ -635,7 +635,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
       }
 
       if (isUploadingPhoto) {
-        setFormAlert('फोटो अपलोड होत आहे, कृपया २ सेकंद थांबा आणि पुन्हा सबमिट करा.');
+        setFormAlert('फोटो अपलोड होत आहे, कृपया 2 सेकंद थांबा आणि पुन्हा सबमिट करा.');
         window.scrollTo({ top: 420, behavior: 'smooth' });
         return;
       }
@@ -955,7 +955,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                   : 'border-transparent text-[#475569] hover:text-[#0F172A]'
               }`}
             >
-              १. सदस्य यादी
+              1. सदस्य यादी
             </button>
             <button
               type="button"
@@ -970,7 +970,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               }`}
             >
               <Search className="w-3.5 h-3.5 shrink-0" />
-              <span>२. अर्जाची स्थिती तपासा</span>
+              <span>2. अर्जाची स्थिती तपासा</span>
             </button>
             <button
               type="button"
@@ -985,7 +985,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>३. सदस्याची माहिती दुरुस्त करा</span>
+              <span>3. सदस्याची माहिती दुरुस्त करा</span>
             </button>
             <button
               type="button"
@@ -1000,7 +1000,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               }`}
             >
               <UserCheck className="w-3.5 h-3.5 shrink-0 text-[#F3DFC1]" />
-              <span>४. नवीन सदस्यत्व अर्ज</span>
+              <span>4. नवीन सदस्यत्व अर्ज</span>
             </button>
           </div>
         </div>
@@ -1035,7 +1035,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           <div className="p-5 sm:p-6 bg-[#FDFBF7]/75">
             <div className="flex flex-col gap-3">
               <p className="text-sm sm:text-base text-[#0F172A] font-bold leading-relaxed">
-                आपला १० अंकी मोबाईल नंबर, सदस्य क्रमांक किंवा अर्ज संदर्भ क्रमांक खालील रकान्यात प्रविष्ट करा:
+                आपला 10 अंकी मोबाईल नंबर, सदस्य क्रमांक किंवा अर्ज संदर्भ क्रमांक खालील रकान्यात प्रविष्ट करा:
               </p>
 
               <form onSubmit={handleTrackStatus} className="flex flex-col sm:flex-row gap-2.5 w-full">
@@ -1312,7 +1312,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           {searchResult === 'not_found' && !trackedOfficial && (
             <div className="mt-4 p-3.5 bg-[#FDF2EE] border border-[#D97706]/30 text-[#B45309] text-sm font-medium rounded-md flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>कोणताही अर्ज आढळला नाही. कृपया अचूक १० अंकी मोबाईल नंबर, सदस्य क्रमांक किंवा अर्ज क्रमांक तपासून पुन्हा प्रयत्न करा.</span>
+              <span>कोणताही अर्ज आढळला नाही. कृपया अचूक 10 अंकी मोबाईल नंबर, सदस्य क्रमांक किंवा अर्ज क्रमांक तपासून पुन्हा प्रयत्न करा.</span>
             </div>
           )}
           </div>
@@ -1339,7 +1339,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           <div className="p-5 sm:p-6 bg-[#FDFBF7]/75">
             <div className="flex flex-col gap-3">
               <p className="text-sm sm:text-base text-[#0F172A] font-bold leading-relaxed">
-                आपला नोंदणीकृत १० अंकी मोबाईल नंबर आणि अचूक ई-मेल आयडी खालील रकान्यात प्रविष्ट करा:
+                आपला नोंदणीकृत 10 अंकी मोबाईल नंबर आणि अचूक ई-मेल आयडी खालील रकान्यात प्रविष्ट करा:
               </p>
 
               <form
@@ -1353,8 +1353,8 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                     type="tel"
                     inputMode="numeric"
                     maxLength={10}
-                    aria-label="नोंदणीकृत १० अंकी मोबाईल नंबर"
-                    placeholder="१० अंकी मोबाईल नंबर"
+                    aria-label="नोंदणीकृत 10 अंकी मोबाईल नंबर"
+                    placeholder="10 अंकी मोबाईल नंबर"
                     value={correctionPhone}
                     onChange={(e) => {
                       setCorrectionPhone(
@@ -1440,7 +1440,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           {/* Section 1: Personal Details & Passport Photo Upload with Live Preview */}
           <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 space-y-4 shadow-sm">
             <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A] pb-2.5 border-b border-[#EFE3D4]">
-              १. वैयक्तिक माहिती व पासपोर्ट फोटो
+              1. वैयक्तिक माहिती व पासपोर्ट फोटो
             </h2>
 
             {/* Marathi Language Notice */}
@@ -1823,7 +1823,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           {/* Section 2: Educational & Professional Qualifications */}
           <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 space-y-4 shadow-sm">
             <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A] pb-2.5 border-b border-[#EFE3D4]">
-              २. शैक्षणिक व व्यावसायिक माहिती
+              2. शैक्षणिक व व्यावसायिक माहिती
             </h2>
 
             <div className="space-y-4 text-sm sm:text-base">
@@ -1898,7 +1898,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           {/* Section 3: Membership Fee & Consolidated Official Support Notice */}
           <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 space-y-4 shadow-sm">
             <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A] pb-2.5 border-b border-[#EFE3D4]">
-              ३. सदस्यत्व शुल्क तपशील व पेमेंट सूचना
+              3. सदस्यत्व शुल्क तपशील व पेमेंट सूचना
             </h2>
 
             {/* Official Fee Structure Table */}
@@ -1946,10 +1946,10 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               </div>
               <ol className="list-decimal pl-5 space-y-1.5 text-[#334155]">
                 <li>
-                  पेमेंट पूर्ण झाल्यानंतर आपले अधिकृत PDF आय-कार्ड तयार होण्यास सुमारे <strong>५ मिनिटे</strong> लागू शकतात; त्यानंतर वरील <strong>"अर्जाची स्थिती तपासा"</strong> विभागातून आय-कार्ड डाऊनलोड करता येईल.
+                  पेमेंट पूर्ण झाल्यानंतर आपले अधिकृत PDF आय-कार्ड तयार होण्यास सुमारे <strong>5 मिनिटे</strong> लागू शकतात; त्यानंतर वरील <strong>"अर्जाची स्थिती तपासा"</strong> विभागातून आय-कार्ड डाऊनलोड करता येईल.
                 </li>
                 <li>
-                  पेमेंट कट होऊनही १० मिनिटांनंतर अर्ज मंजूर न झाल्यास अथवा पेमेंट पूर्ण करण्यासंदर्भात काही तांत्रिक अडचण असल्यास मराठा सेवा संघाच्या अधिकृत संपर्क क्रमांकावर किंवा <a href="mailto:contact@marathasewasangh.org" className="font-bold text-[#B45309] underline">contact@marathasewasangh.org</a> वर पेमेंटचा स्क्रीनशॉट शेअर करावा.
+                  पेमेंट कट होऊनही 10 मिनिटांनंतर अर्ज मंजूर न झाल्यास अथवा पेमेंट पूर्ण करण्यासंदर्भात काही तांत्रिक अडचण असल्यास मराठा सेवा संघाच्या अधिकृत संपर्क क्रमांकावर किंवा <a href="mailto:contact@marathasewasangh.org" className="font-bold text-[#B45309] underline">contact@marathasewasangh.org</a> वर पेमेंटचा स्क्रीनशॉट शेअर करावा.
                 </li>
               </ol>
             </div>
@@ -1994,7 +1994,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               />
               <div className="text-sm sm:text-base text-[#0F172A] leading-relaxed">
                 <strong className="block text-base sm:text-lg text-[#0F172A] font-serifDevanagari mb-1">
-                  ४. सदस्यत्व स्वयंघोषणापत्र <span className="text-[#B45309]">*</span>
+                  4. सदस्यत्व स्वयंघोषणापत्र <span className="text-[#B45309]">*</span>
                 </strong>
                 "मी याद्वारे घोषित करतो/करते की, मला मराठा सेवा संघ महाराष्ट्र राज्यची घटना, पंचसूत्री व उद्दिष्टे पूर्णपणे मान्य आहेत. माझ्याद्वारे अर्जात भरलेली सर्व वैयक्तिक माहिती पूर्णपणे सत्य आणि अचूक आहे. अर्जातील कोणतीही माहिती चुकीची आढळल्यास माझे सदस्यत्व व आय-कार्ड तात्काळ रद्द करण्याचा आणि भरलेले शुल्क जप्त करण्याचा सर्वस्वी अधिकार मराठा सेवा संघाकडे राखीव राहील, याची मला पूर्ण जाणीव आहे."
               </div>
@@ -2237,7 +2237,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 <div className="bg-white border border-[#E7E5E4] rounded-md p-3.5 space-y-2.5">
                   <div className="text-sm text-[#334155] leading-relaxed">
                     <strong className="text-[#0F172A] block mb-0.5">पॉपअप खिडकी न उघडल्यास पर्यायी सुविधा:</strong>
-                    पर्यायी लिंकवरून पेमेंट केल्यास २–५ मिनिटांत अर्ज आपोआप मंजूर होतो. त्यानंतर खालील <em>"पेमेंट स्थिती तपासा"</em> बटनावर क्लिक करा.
+                    पर्यायी लिंकवरून पेमेंट केल्यास 2–5 मिनिटांत अर्ज आपोआप मंजूर होतो. त्यानंतर खालील <em>"पेमेंट स्थिती तपासा"</em> बटनावर क्लिक करा.
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <a
@@ -2268,7 +2268,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                             });
                           } else {
                             setPaymentStatusNotice(
-                              'Razorpay कडून अद्याप पेमेंट कन्फर्मेशन प्राप्त झालेले नाही (स्थिती: Pending). कृपया वरील बटनावरून पेमेंट पूर्ण करा; किंवा रक्कम कट झाली असल्यास २–५ मिनिटांनंतर पुन्हा तपासा.'
+                              'Razorpay कडून अद्याप पेमेंट कन्फर्मेशन प्राप्त झालेले नाही (स्थिती: Pending). कृपया वरील बटनावरून पेमेंट पूर्ण करा; किंवा रक्कम कट झाली असल्यास 2–5 मिनिटांनंतर पुन्हा तपासा.'
                             );
                           }
                         } finally {

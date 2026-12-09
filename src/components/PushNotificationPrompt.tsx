@@ -41,7 +41,7 @@ function formatNotificationDateTime(iso: string): string {
   const dt = new Date(iso);
   if (Number.isNaN(dt.getTime())) return '';
   try {
-    return dt.toLocaleString('mr-IN', {
+    return dt.toLocaleString('mr-IN-u-nu-latn', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',

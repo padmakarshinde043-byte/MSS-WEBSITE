@@ -630,7 +630,7 @@ export function exportStatewideRegistryExcel(officials: OfficialMember[]) {
  * - Compact A4 landscape layout with wrapped headers
  */
 export function exportOrganizationStatusExcel(stats: Array<any>) {
-  const titleRow = ['मराठा सेवा संघ महाराष्ट्र राज्य - संघटना सद्यस्थिती अहवाल (३६ जिल्हे)'];
+  const titleRow = ['मराठा सेवा संघ महाराष्ट्र राज्य - संघटना सद्यस्थिती अहवाल (36 जिल्हे)'];
   const subtitleRow = [`दिनांक: ${new Date().toLocaleDateString('en-IN')} | अधिकृत संघटनात्मक आकडेवारी (A4 लँडस्केप मांडणी)`];
   const blankRow: string[] = [];
   const headerRow = [

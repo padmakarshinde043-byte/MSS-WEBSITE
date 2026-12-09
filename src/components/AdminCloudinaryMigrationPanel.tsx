@@ -349,7 +349,7 @@ export const AdminCloudinaryMigrationPanel: React.FC<AdminCloudinaryMigrationPan
           <div className="text-[11px] font-semibold text-slate-500">Cloudinary अपलोड स्थिती</div>
           <div className="text-sm font-bold text-emerald-700 mt-1.5 flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 shrink-0" />
-            <span>कायमचे बंद (१००% MySQL)</span>
+            <span>कायमचे बंद (100% MySQL)</span>
           </div>
         </div>
       </div>
@@ -455,7 +455,7 @@ export const AdminCloudinaryMigrationPanel: React.FC<AdminCloudinaryMigrationPan
         {audit && audit.tables.length > 0 && (
           <div className="rounded-xl border border-slate-200 overflow-hidden">
             <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 text-xs font-bold text-[#193568] flex items-center justify-between">
-              <span>टेबलनिहाय Cloudinary तपासणी अहवाल (९ MySQL टेबल्स)</span>
+              <span>टेबलनिहाय Cloudinary तपासणी अहवाल (9 MySQL टेबल्स)</span>
               <span className="text-[11px] font-mono text-slate-500 font-normal">
                 शेवटची तपासणी: {audit.checkedAt.slice(0, 19).replace('T', ' ')}
               </span>

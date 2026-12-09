@@ -66,7 +66,7 @@ export const PresidentQuickPinPad: React.FC<PresidentQuickPinPadProps> = ({
         setLockMinutes(result.lockRemainingMinutes || 15);
         setErrorMsg(
           result.message ||
-            'सलग ५ चुकीच्या प्रयत्नांमुळे जलद पिन १५ मिनिटांसाठी लॉक आहे. कृपया संपूर्ण पासवर्डने लॉगिन करा.'
+            'सलग 5 चुकीच्या प्रयत्नांमुळे जलद पिन 15 मिनिटांसाठी लॉक आहे. कृपया संपूर्ण पासवर्डने लॉगिन करा.'
         );
         return;
       }
@@ -79,7 +79,7 @@ export const PresidentQuickPinPad: React.FC<PresidentQuickPinPadProps> = ({
         return;
       }
 
-      setErrorMsg(result.message || 'चुकीचा ४ अंकी पिन!');
+      setErrorMsg(result.message || 'चुकीचा 4 अंकी पिन!');
     } catch {
       setPin('');
       setErrorMsg('सर्व्हरशी संपर्क साधताना अडचण आली. कृपया पुन्हा प्रयत्न करा.');
@@ -143,12 +143,12 @@ export const PresidentQuickPinPad: React.FC<PresidentQuickPinPadProps> = ({
           <span>नोंदणीकृत मोबाईल · {deviceLabel || 'राज्याध्यक्ष मोबाईल'}</span>
         </div>
         <p className="text-sm text-slate-600">
-          प्रवेशासाठी आपला ४ अंकी जलद पिन प्रविष्ट करा
+          प्रवेशासाठी आपला 4 अंकी जलद पिन प्रविष्ट करा
         </p>
       </div>
 
       {/* 4 PIN Indicators */}
-      <div className="flex items-center justify-center gap-3.5 py-2" aria-label="४ अंकी पिन स्थिती">
+      <div className="flex items-center justify-center gap-3.5 py-2" aria-label="4 अंकी पिन स्थिती">
         {[0, 1, 2, 3].map((slot) => {
           const filled = slot < pin.length;
           return (
@@ -254,7 +254,7 @@ function formatIsoToMarathiShort(iso?: string): string {
   if (!iso) return '—';
   const dt = new Date(iso);
   if (Number.isNaN(dt.getTime())) return '—';
-  return dt.toLocaleDateString('mr-IN', {
+  return dt.toLocaleDateString('mr-IN-u-nu-latn', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -322,11 +322,11 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
     setErrorMsg('');
 
     if (!/^\d{4}$/.test(pin1)) {
-      setErrorMsg('कृपया अचूक ४ अंकी (उदा. 4829) पिन प्रविष्ट करा.');
+      setErrorMsg('कृपया अचूक 4 अंकी (उदा. 4829) पिन प्रविष्ट करा.');
       return;
     }
     if (pin1 !== pin2) {
-      setErrorMsg('दोन्ही ४ अंकी पिन जुळत नाहीत. कृपया पुन्हा तपासा.');
+      setErrorMsg('दोन्ही 4 अंकी पिन जुळत नाहीत. कृपया पुन्हा तपासा.');
       return;
     }
 
@@ -345,8 +345,8 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
       onStatusChanged?.();
       onToast(
         isThisDeviceActive
-          ? 'या मोबाईलवरील ४ अंकी जलद पिन यशस्वीरीत्या अद्ययावत झाला!'
-          : 'या मोबाईलवर ४ अंकी जलद पिन सक्रिय झाला! पुढील वेळी फक्त या मोबाईलवरून ४ अंकी पिनने लॉगिन करता येईल.',
+          ? 'या मोबाईलवरील 4 अंकी जलद पिन यशस्वीरीत्या अद्ययावत झाला!'
+          : 'या मोबाईलवर 4 अंकी जलद पिन सक्रिय झाला! पुढील वेळी फक्त या मोबाईलवरून 4 अंकी पिनने लॉगिन करता येईल.',
         'success'
       );
     } finally {
@@ -388,7 +388,7 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
           <div className="flex items-center gap-2">
             <Smartphone className="w-4 h-4 text-[#B45309] shrink-0" />
             <h3 className="font-serifDevanagari text-base sm:text-lg font-bold">
-              मोबाईल ४ अंकी जलद पिन सेटिंग्ज
+              मोबाईल 4 अंकी जलद पिन सेटिंग्ज
             </h3>
           </div>
           <button
@@ -419,11 +419,11 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
               {isThisDeviceActive ? (
                 <>
                   <strong className="font-bold">या मोबाईलवर जलद पिन सक्रिय आहे.</strong> पुढील वेळी या
-                  मोबाईलवर फक्त ४ अंकी पिनने प्रवेश मिळेल; इतर सर्व डिव्हाइसवर संपूर्ण पासवर्ड अनिवार्य राहील.
+                  मोबाईलवर फक्त 4 अंकी पिनने प्रवेश मिळेल; इतर सर्व डिव्हाइसवर संपूर्ण पासवर्ड अनिवार्य राहील.
                 </>
               ) : (
                 <>
-                  फक्त <strong className="font-bold">याच मोबाईलवर</strong> ४ अंकी पिनने त्वरित लॉगिन
+                  फक्त <strong className="font-bold">याच मोबाईलवर</strong> 4 अंकी पिनने त्वरित लॉगिन
                   करण्यासाठी खालील फॉर्म भरा. इतर कोणत्याही फोन किंवा संगणकावर हा पिन दिसणार नाही.
                 </>
               )}
@@ -449,7 +449,7 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                  नवीन ४ अंकी पिन:
+                  नवीन 4 अंकी पिन:
                 </label>
                 <input
                   type="password"
@@ -482,7 +482,7 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
             </div>
 
             <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
-              सुरक्षा नियम: सलग ५ चुकीच्या प्रयत्नांनंतर पिन १५ मिनिटांसाठी लॉक होतो. मुख्य पासवर्ड बदलल्यास सर्व मोबाईलवरील जलद पिन आपोआप रद्द होतात.
+              सुरक्षा नियम: सलग 5 चुकीच्या प्रयत्नांनंतर पिन 15 मिनिटांसाठी लॉक होतो. मुख्य पासवर्ड बदलल्यास सर्व मोबाईलवरील जलद पिन आपोआप रद्द होतात.
             </p>
 
             {errorMsg && (
@@ -501,8 +501,8 @@ export const PresidentQuickPinManageModal: React.FC<PresidentQuickPinManageModal
                 {isSaving
                   ? 'जतन करत आहे...'
                   : isThisDeviceActive
-                    ? 'या मोबाईलचा ४ अंकी पिन बदला'
-                    : 'या मोबाईलवर ४ अंकी जलद पिन सक्रिय करा'}
+                    ? 'या मोबाईलचा 4 अंकी पिन बदला'
+                    : 'या मोबाईलवर 4 अंकी जलद पिन सक्रिय करा'}
               </span>
             </button>
           </form>

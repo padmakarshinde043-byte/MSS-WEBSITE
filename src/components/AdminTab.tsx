@@ -8827,7 +8827,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
                 <FileText className="w-6 h-6 text-[#efb24b]" />
                 <div>
                   <h3 className="text-lg font-bold">कार्यकारणी व रिक्त पदे ऑडिट रिपोर्ट (4-Page Report)</h3>
-                  <p className="text-xs text-slate-300">सर्व ४ कार्यकारी मंडळांचे भरलेली पदे व रिक्त पदांचा आढावा</p>
+                  <p className="text-xs text-slate-300">सर्व 4 कार्यकारी मंडळांचे भरलेली पदे व रिक्त पदांचा आढावा</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -8855,7 +8855,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
               <div className="bg-white p-6 rounded-2xl border border-[#e7ded1] shadow-xs print-page space-y-4">
                 <div className="text-center border-b border-[#e7ded1] pb-4">
                   <h4 className="text-xl font-bold text-[#0b1e36]">मराठा सेवा संघ महाराष्ट्र राज्य</h4>
-                  <p className="text-sm font-semibold text-[#df6b16] mt-1">१. राज्य कार्यकारिणी व रिक्त पदे ऑडिट रिपोर्ट</p>
+                  <p className="text-sm font-semibold text-[#df6b16] mt-1">1. राज्य कार्यकारिणी व रिक्त पदे ऑडिट रिपोर्ट</p>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs sm:text-sm">
@@ -8911,7 +8911,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
               <div className="bg-white p-6 rounded-2xl border border-[#e7ded1] shadow-xs print-page space-y-4">
                 <div className="text-center border-b border-[#e7ded1] pb-4">
                   <h4 className="text-xl font-bold text-[#0b1e36]">मराठा सेवा संघ महाराष्ट्र राज्य</h4>
-                  <p className="text-sm font-semibold text-[#df6b16] mt-1">२. महिला आघाडी राज्य कार्यकारिणी व रिक्त पदे ऑडिट रिपोर्ट</p>
+                  <p className="text-sm font-semibold text-[#df6b16] mt-1">2. महिला आघाडी राज्य कार्यकारिणी व रिक्त पदे ऑडिट रिपोर्ट</p>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs sm:text-sm">
@@ -8965,7 +8965,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
               <div className="bg-white p-6 rounded-2xl border border-[#e7ded1] shadow-xs print-page space-y-4">
                 <div className="text-center border-b border-[#e7ded1] pb-4">
                   <h4 className="text-xl font-bold text-[#0b1e36]">मराठा सेवा संघ महाराष्ट्र राज्य</h4>
-                  <p className="text-sm font-semibold text-[#df6b16] mt-1">३. विभाग कार्यकारिणी / समन्वयक व रिक्त पदे ऑडिट रिपोर्ट</p>
+                  <p className="text-sm font-semibold text-[#df6b16] mt-1">3. विभाग कार्यकारिणी / समन्वयक व रिक्त पदे ऑडिट रिपोर्ट</p>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs sm:text-sm">
@@ -9019,7 +9019,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
               <div className="bg-white p-6 rounded-2xl border border-[#e7ded1] shadow-xs print-page space-y-4">
                 <div className="text-center border-b border-[#e7ded1] pb-4">
                   <h4 className="text-xl font-bold text-[#0b1e36]">मराठा सेवा संघ महाराष्ट्र राज्य</h4>
-                  <p className="text-sm font-semibold text-[#df6b16] mt-1">४. राज्य सल्लागार मंडळ व कायदेविषयक सल्लागार ऑडिट रिपोर्ट</p>
+                  <p className="text-sm font-semibold text-[#df6b16] mt-1">4. राज्य सल्लागार मंडळ व कायदेविषयक सल्लागार ऑडिट रिपोर्ट</p>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs sm:text-sm">

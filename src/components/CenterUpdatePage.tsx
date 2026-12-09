@@ -191,7 +191,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
 
     const cleanCenter = centerNameInput.replace(/\s+/g, ' ').trim();
     if (cleanCenter.length < 2) {
-      setSubmitError('कृपया कार्यरत केंद्राचे अचूक नाव प्रविष्ट करा (किमान २ अक्षरे).');
+      setSubmitError('कृपया कार्यरत केंद्राचे अचूक नाव प्रविष्ट करा (किमान 2 अक्षरे).');
       return;
     }
 
@@ -506,7 +506,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                 htmlFor="cu-district"
                 className="block text-sm font-bold text-[#0F172A]"
               >
-                १. जिल्हा निवडा <span className="text-[#B45309]">*</span>
+                1. जिल्हा निवडा <span className="text-[#B45309]">*</span>
               </label>
               <select
                 id="cu-district"
@@ -530,7 +530,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                 htmlFor="cu-taluka"
                 className="block text-sm font-bold text-[#0F172A]"
               >
-                २. तालुका निवडा <span className="text-[#B45309]">*</span>
+                2. तालुका निवडा <span className="text-[#B45309]">*</span>
               </label>
               <select
                 id="cu-taluka"
@@ -557,7 +557,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                 htmlFor="cu-member"
                 className="block text-sm font-bold text-[#0F172A]"
               >
-                ३. आपले नाव निवडा <span className="text-[#B45309]">*</span>
+                3. आपले नाव निवडा <span className="text-[#B45309]">*</span>
               </label>
               <select
                 id="cu-member"
@@ -657,7 +657,7 @@ export const CenterUpdatePage: React.FC<CenterUpdatePageProps> = ({ onGoHome }) 
                 htmlFor="cu-center-name"
                 className="block text-sm font-bold text-[#0F172A]"
               >
-                ४. कार्यरत केंद्राचे नाव लिहा <span className="text-[#B45309]">*</span>
+                4. कार्यरत केंद्राचे नाव लिहा <span className="text-[#B45309]">*</span>
               </label>
               <div className="relative">
                 <Building2 className="w-4 h-4 text-[#8B6A4E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />

@@ -42,12 +42,12 @@ interface BookEntry {
 }
 
 const SECTION_LINKS = [
-  { id: 'founder-bio', label: '१. परिचय व शिक्षण' },
-  { id: 'founder-timeline', label: '२. ऐतिहासिक वाटचाल' },
-  { id: 'founder-ideology', label: '३. वैचारिक भूमिका' },
-  { id: 'founder-speeches', label: '४. भाषणे व प्रबोधन' },
-  { id: 'founder-events', label: '५. राजकीय व सामाजिक घटना' },
-  { id: 'founder-books', label: '६. ग्रंथसंपदा' },
+  { id: 'founder-bio', label: '1. परिचय व शिक्षण' },
+  { id: 'founder-timeline', label: '2. ऐतिहासिक वाटचाल' },
+  { id: 'founder-ideology', label: '3. वैचारिक भूमिका' },
+  { id: 'founder-speeches', label: '4. भाषणे व प्रबोधन' },
+  { id: 'founder-events', label: '5. राजकीय व सामाजिक घटना' },
+  { id: 'founder-books', label: '6. ग्रंथसंपदा' },
 ] as const;
 
 const PERSONAL_FACTS = [
@@ -56,7 +56,7 @@ const PERSONAL_FACTS = [
   { label: 'जन्मदिनांक', value: '5 जानेवारी 1950' },
   { label: 'जन्मगाव / मूळ गाव', value: 'अंत्री खेडेकर, तालुका चिखली, जिल्हा बुलढाणा, महाराष्ट्र' },
   { label: 'शिक्षण', value: 'स्थापत्य अभियांत्रिकी पदवीधर (B.E. Civil Engineering) · विधी पदवीधर (LL.B. / Advocate)' },
-  { label: 'संस्थापक अध्यक्ष', value: 'मराठा सेवा संघ महाराष्ट्र राज्य (स्थापना: 1990, अकोला)' },
+  { label: 'संस्थापक अध्यक्ष', value: 'मराठा सेवा संघ (स्थापना: 1 सप्टेंबर 1990, अकोला)' },
 ] as const;
 
 const TIMELINE_MILESTONES: TimelineMilestone[] = [
@@ -303,7 +303,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                     {!photoError ? (
                       <img
                         src={founderPhotoSrc}
-                        alt="युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर — संस्थापक अध्यक्ष, मराठा सेवा संघ महाराष्ट्र राज्य"
+                        alt="युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर — संस्थापक अध्यक्ष, मराठा सेवा संघ"
                         title="युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर"
                         itemProp="image"
                         width="288"
@@ -324,7 +324,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                   </div>
 
                   <figcaption className="sr-only">
-                    युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर — संस्थापक अध्यक्ष, मराठा सेवा संघ महाराष्ट्र राज्य
+                    युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर — संस्थापक अध्यक्ष, मराठा सेवा संघ
                   </figcaption>
                 </figure>
 
@@ -333,7 +333,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                   <div className="inline-flex items-center gap-2 text-[#B45309] text-xs sm:text-sm font-bold">
                     <Award className="w-4 h-4 text-[#B45309] shrink-0" />
                     <span itemProp="jobTitle">
-                      संस्थापक अध्यक्ष, मराठा सेवा संघ महाराष्ट्र राज्य
+                      संस्थापक अध्यक्ष, मराठा सेवा संघ
                     </span>
                   </div>
 
@@ -425,7 +425,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
-              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग ०१</p>
+              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 01</p>
               <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
                 <User className="w-6 h-6 text-[#B45309] shrink-0" />
                 <span>वैयक्तिक परिचय, बालपण आणि शिक्षण</span>
@@ -482,7 +482,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
-              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग ०२ · १९५० ते २०२६</p>
+              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 02 · 1950 ते 2026</p>
               <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
                 <Calendar className="w-6 h-6 text-[#B45309] shrink-0" />
                 <span>दिनांकवार ऐतिहासिक वाटचाल आणि महत्त्वाचे टप्पे</span>
@@ -517,7 +517,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-2">
-              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग ०३</p>
+              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 03</p>
               <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
                 <Compass className="w-6 h-6 text-[#B45309] shrink-0" />
                 <span>वैचारिक भूमिका आणि तत्त्वज्ञान</span>
@@ -552,7 +552,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                           className="rounded-lg bg-white border border-[#E7E5E4] px-3 py-2.5 text-center"
                         >
                           <span className="block font-mono tabular-nums text-[11px] font-semibold text-[#B45309]">
-                            ०{idx + 1}
+                            0{idx + 1}
                           </span>
                           <span className="text-xs sm:text-sm font-bold text-[#0F172A]">
                             {pillar}
@@ -585,7 +585,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
-              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग ०४</p>
+              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 04</p>
               <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
                 <Mic className="w-6 h-6 text-[#B45309] shrink-0" />
                 <span>भाषणे आणि प्रबोधन शैली</span>
@@ -618,7 +618,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
-              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग ०५</p>
+              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 05</p>
               <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
                 <Landmark className="w-6 h-6 text-[#B45309] shrink-0" />
                 <span>संबंधित राजकीय व सामाजिक घटना</span>
@@ -653,7 +653,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-2">
-              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग ०६ · साहित्य व प्रबोधन</p>
+              <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 06 · साहित्य व प्रबोधन</p>
               <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
                 <BookOpen className="w-6 h-6 text-[#B45309] shrink-0" />
                 <span>पुरुषोत्तम खेडेकर यांची ग्रंथसंपदा (पुस्तकांची यादी)</span>

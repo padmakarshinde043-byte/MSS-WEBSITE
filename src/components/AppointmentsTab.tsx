@@ -686,7 +686,7 @@ export const AppointmentsTab: React.FC = () => {
   const handleSaveInitialPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newInitialPass1.trim() || newInitialPass1.trim().length < 4 || newInitialPass1.trim() === DEFAULT_DISTRICT_PASSWORD) {
-      setDistrictLoginError(`कृपया किमान ४ अक्षरी सुरक्षित पासवर्ड तयार करा (डिफॉल्ट '${DEFAULT_DISTRICT_PASSWORD}' वगळता)!`);
+      setDistrictLoginError(`कृपया किमान 4 अक्षरी सुरक्षित पासवर्ड तयार करा (डिफॉल्ट '${DEFAULT_DISTRICT_PASSWORD}' वगळता)!`);
       return;
     }
     if (newInitialPass1.trim() !== newInitialPass2.trim()) {
@@ -832,7 +832,7 @@ export const AppointmentsTab: React.FC = () => {
       return;
     }
     if (!changeNewPass1.trim() || changeNewPass1.trim().length < 4) {
-      setChangePassError('कृपया किमान ४ अक्षरी नवीन व वेगळा पासवर्ड प्रविष्ट करा!');
+      setChangePassError('कृपया किमान 4 अक्षरी नवीन व वेगळा पासवर्ड प्रविष्ट करा!');
       return;
     }
     if (changeNewPass1.trim() !== changeNewPass2.trim()) {
@@ -1529,7 +1529,7 @@ export const AppointmentsTab: React.FC = () => {
     if (isGeneratingDirPdf || activePdfKey) return;
     setIsGeneratingDirPdf(true);
     setActivePdfKey('status');
-    setPdfProgressStatus('३४ जिल्ह्यांचा संघटना सद्यस्थिती तक्ता लोड होत आहे...');
+    setPdfProgressStatus('34 जिल्ह्यांचा संघटना सद्यस्थिती तक्ता लोड होत आहे...');
     try {
       const { freshOfficials, freshApps } = await ensureFreshSqlData();
       const freshStats = computeMatrixForData(freshOfficials, freshApps);
@@ -1538,7 +1538,7 @@ export const AppointmentsTab: React.FC = () => {
       });
       if (result) {
         showToast(
-          `संघटना सद्यस्थिती (३४ जिल्हे) PDF डाऊनलोड झाली! (${toEnglishDigits(result.pageCount)} पाने · ${toEnglishDigits(result.sizeKb)} KB)`,
+          `संघटना सद्यस्थिती (34 जिल्हे) PDF डाऊनलोड झाली! (${toEnglishDigits(result.pageCount)} पाने · ${toEnglishDigits(result.sizeKb)} KB)`,
           'success'
         );
       }
@@ -1971,7 +1971,7 @@ export const AppointmentsTab: React.FC = () => {
                 </h2>
                 <p className="text-[#F3DFC1] text-xs sm:text-sm mt-0.5">
                   {isSuperAdmin
-                    ? 'राज्याध्यक्ष अधिकार — सर्व ३४ जिल्हे संपादन योग्य'
+                    ? 'राज्याध्यक्ष अधिकार — सर्व 34 जिल्हे संपादन योग्य'
                     : `फक्त '${currentDistrict}' जिल्हा संपादन अधिकार`}
                 </p>
               </div>
@@ -2184,7 +2184,7 @@ export const AppointmentsTab: React.FC = () => {
                       ? 'bg-[#C59B27]/20 hover:bg-[#C59B27]/30 text-[#fde68a] border-[#D97706]/60'
                       : 'bg-white/10 hover:bg-white/20 text-white border-white/25'
                   }`}
-                  title="फक्त या मोबाईलवर ४ अंकी जलद पिन लॉगिन सेट किंवा व्यवस्थापित करा"
+                  title="फक्त या मोबाईलवर 4 अंकी जलद पिन लॉगिन सेट किंवा व्यवस्थापित करा"
                 >
                   <Smartphone className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
                   <span>
@@ -2274,10 +2274,10 @@ export const AppointmentsTab: React.FC = () => {
                           ensureFreshSqlData();
                         }}
                         className="bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-300 text-xs font-bold px-3 py-1 rounded-full inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-                        title="३४ जिल्ह्यांचा संघटनात्मक सद्यस्थिती तक्ता स्क्रीनवर पहा"
+                        title="34 जिल्ह्यांचा संघटनात्मक सद्यस्थिती तक्ता स्क्रीनवर पहा"
                       >
                         <Eye className="w-3.5 h-3.5 text-[#B45309]" />
-                        <span>३४ जिल्हे तक्ता पहा</span>
+                        <span>34 जिल्हे तक्ता पहा</span>
                       </button>
                     </div>
 
@@ -2285,7 +2285,7 @@ export const AppointmentsTab: React.FC = () => {
                     <div className="grid grid-cols-2 gap-x-2.5 sm:gap-x-4 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide">
                       <div className="text-emerald-800 px-2 flex items-center gap-1.5">
                         <FileText className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                        <span>Excel डाऊनलोड (६ अहवाल)</span>
+                        <span>Excel डाऊनलोड (6 अहवाल)</span>
                       </div>
                       <div className="text-[#0F172A] px-2 flex items-center gap-1.5">
                         <Download className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
@@ -2298,13 +2298,13 @@ export const AppointmentsTab: React.FC = () => {
                       {[
                         {
                           key: 'status',
-                          label: 'संघटना सद्यस्थिती (३४ जिल्हे)',
+                          label: 'संघटना सद्यस्थिती (34 जिल्हे)',
                           onExcel: handleDownloadStatusMatrixExcel,
                           onPdf: handleDownloadStatusMatrixPdf,
                           excelDisabled: false,
                           pdfDisabled: false,
-                          excelTitle: '३४ जिल्ह्यांचा संघटना सद्यस्थिती अहवाल Excel फाइल डाऊनलोड करा',
-                          pdfTitle: '३४ जिल्ह्यांचा संघटना सद्यस्थिती अहवाल लेटरपॅड व स्वाक्षरीसह A4 PDF (≤ 1 MB) डाऊनलोड करा',
+                          excelTitle: '34 जिल्ह्यांचा संघटना सद्यस्थिती अहवाल Excel फाइल डाऊनलोड करा',
+                          pdfTitle: '34 जिल्ह्यांचा संघटना सद्यस्थिती अहवाल लेटरपॅड व स्वाक्षरीसह A4 PDF (≤ 1 MB) डाऊनलोड करा',
                         },
                         {
                           key: 'district_exec',
@@ -3507,10 +3507,10 @@ export const AppointmentsTab: React.FC = () => {
                   मराठा सेवा संघ महाराष्ट्र राज्य
                 </div>
                 <h3 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-white">
-                  संघटना सद्यस्थिती अहवाल (३४ जिल्हे)
+                  संघटना सद्यस्थिती अहवाल (34 जिल्हे)
                 </h3>
                 <p className="text-slate-200 text-xs sm:text-sm mt-0.5">
-                  सर्व ३४ जिल्ह्यांतील राज्य, विभागीय, जिल्हा, तालुका पदाधिकारी व नोंदणीकृत सभासदांची आकडेवारी
+                  सर्व 34 जिल्ह्यांतील राज्य, विभागीय, जिल्हा, तालुका पदाधिकारी व नोंदणीकृत सभासदांची आकडेवारी
                 </p>
               </div>
 

@@ -94,7 +94,7 @@ export function matchMemberCredentials<T extends CredentialCandidate>(
     return {
       ok: false,
       code: 'INVALID_INPUT',
-      message: 'कृपया वैध १० अंकी मोबाईल नंबर प्रविष्ट करा.',
+      message: 'कृपया वैध 10 अंकी मोबाईल नंबर प्रविष्ट करा.',
     };
   }
 
@@ -128,7 +128,7 @@ export function matchMemberCredentials<T extends CredentialCandidate>(
       ok: false,
       code: 'PHONE_MISMATCH',
       message:
-        'मोबाईल नंबर जुळत नाही. कृपया सदस्यत्व अर्जात नोंदवलेला अचूक १० अंकी मोबाईल नंबर प्रविष्ट करा.',
+        'मोबाईल नंबर जुळत नाही. कृपया सदस्यत्व अर्जात नोंदवलेला अचूक 10 अंकी मोबाईल नंबर प्रविष्ट करा.',
     };
   }
 

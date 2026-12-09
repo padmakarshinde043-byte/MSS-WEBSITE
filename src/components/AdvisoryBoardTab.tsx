@@ -127,7 +127,7 @@ export const AdvisoryBoardTab: React.FC = () => {
       </div>
 
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8">
-        {/* १. कायदेविषयक सल्लागार */}
+        {/* 1. कायदेविषयक सल्लागार */}
         <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E7E5E4] shadow-xs">
           <div className="pb-4 mb-6 border-b border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
@@ -159,7 +159,7 @@ export const AdvisoryBoardTab: React.FC = () => {
           )}
         </section>
 
-        {/* २. राज्य सल्लागार */}
+        {/* 2. राज्य सल्लागार */}
         <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E7E5E4] shadow-xs">
           <div className="pb-4 mb-6 border-b border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">

@@ -180,7 +180,7 @@ export async function loginWithPresidentQuickPin(pin: string): Promise<{
     ok: false,
     status: 'wrong_pin',
     remainingAttempts: typeof data?.remainingAttempts === 'number' ? data.remainingAttempts : undefined,
-    message: data?.message || 'चुकीचा ४ अंकी पिन!',
+    message: data?.message || 'चुकीचा 4 अंकी पिन!',
   };
 }
 

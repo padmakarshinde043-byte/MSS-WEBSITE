@@ -234,7 +234,7 @@ export async function verifyMemberByPhoneAndEmail(params: {
   const cleanEmail = normalizeVerifyEmail(params.email);
 
   if (cleanPhone.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone)) {
-    throw createServiceError('INVALID_INPUT', 'कृपया वैध १० अंकी मोबाईल नंबर प्रविष्ट करा.');
+    throw createServiceError('INVALID_INPUT', 'कृपया वैध 10 अंकी मोबाईल नंबर प्रविष्ट करा.');
   }
   if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
     throw createServiceError('INVALID_INPUT', 'कृपया वैध व अचूक ई-मेल आयडी प्रविष्ट करा.');
@@ -350,7 +350,7 @@ export async function submitMemberChangeRequest(input: {
 
   const reason = cleanAddress(input.reason, 500);
   if (reason.length < 10) {
-    throw createServiceError('BAD_REQUEST', 'कृपया माहिती बदलण्याचे स्पष्ट कारण (किमान १० अक्षरे) लिहा.');
+    throw createServiceError('BAD_REQUEST', 'कृपया माहिती बदलण्याचे स्पष्ट कारण (किमान 10 अक्षरे) लिहा.');
   }
 
   let currentSnapshot: MemberChangeFields;
@@ -461,7 +461,7 @@ export async function submitMemberChangeRequest(input: {
     const cleanName = cleanStr(raw.fullName, 180);
     if (cleanName && cleanName !== (currentSnapshot.fullName || '')) {
       if (cleanName.length < 3) {
-        throw createServiceError('BAD_REQUEST', 'पूर्ण नाव किमान ३ अक्षरांचे असणे आवश्यक आहे.');
+        throw createServiceError('BAD_REQUEST', 'पूर्ण नाव किमान 3 अक्षरांचे असणे आवश्यक आहे.');
       }
       proposedChanges.fullName = cleanName;
     }
@@ -472,7 +472,7 @@ export async function submitMemberChangeRequest(input: {
     const oldPhone10 = normalizePhone10(currentSnapshot.phone);
     if (String(raw.phone || '').trim() && cleanPhone10 !== oldPhone10) {
       if (cleanPhone10.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone10)) {
-        throw createServiceError('BAD_REQUEST', 'कृपया वैध १० अंकी मोबाईल क्रमांक प्रविष्ट करा.');
+        throw createServiceError('BAD_REQUEST', 'कृपया वैध 10 अंकी मोबाईल क्रमांक प्रविष्ट करा.');
       }
       proposedChanges.phone = cleanPhone10;
     }

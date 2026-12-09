@@ -128,7 +128,7 @@ export const AdminRatingPanel: React.FC<AdminRatingPanelProps> = ({
             <p className="mt-1 text-3xl font-black font-mono tabular-nums text-[#0F254B]">
               {toEnglishDigits(summary.totalResponses)}
             </p>
-            <p className="mt-1 text-xs text-slate-500">सर्व ५ निकषांचे संकलित मत</p>
+            <p className="mt-1 text-xs text-slate-500">सर्व 5 निकषांचे संकलित मत</p>
           </div>
           <div className="text-right space-y-0.5 text-xs font-mono tabular-nums text-slate-600">
             {[5, 4, 3, 2, 1].map((s) => (

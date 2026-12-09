@@ -952,7 +952,7 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
           <div>
             <h4 className="text-base sm:text-lg font-bold text-[#193568] flex items-center gap-2">
               <Award className="w-5 h-5 text-[#b8860b] shrink-0" />
-              <span>३. एकत्रित नियुक्तीपत्र स्टुडिओ (A4 Live Studio)</span>
+              <span>3. एकत्रित नियुक्तीपत्र स्टुडिओ (A4 Live Studio)</span>
             </h4>
             <p className="text-xs text-slate-600 mt-0.5">
               राज्याध्यक्ष अधिकृत डिझाइनवर आधारित एकच टेम्पलेट — सर्व बदल सजीव प्रिव्ह्यू, नमुना PDF, ईमेल PDF व पोर्टल लिंकवर एकसारखे लागू होतात.
@@ -1193,11 +1193,11 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
                         { key: 'showTitle', label: 'नियुक्तीपत्र शीर्षक (चॉकलेटी बॉक्स)' },
                         { key: 'showRecipient', label: 'प्रति (पदाधिकारी तपशील)' },
                         { key: 'showSubject', label: 'विषय ओळ (Subject)' },
-                        { key: 'showBody', label: 'मुख्य मजकूर (परिच्छेद १ व २)' },
+                        { key: 'showBody', label: 'मुख्य मजकूर (परिच्छेद 1 व 2)' },
                         { key: 'showCallout', label: 'बहाल पद चौकट (Callout Box)' },
                         { key: 'showPara3', label: 'समारोप व शुभेच्छा परिच्छेद' },
-                        { key: 'showSign1', label: 'स्वाक्षरी १ (राज्य सरचिटणीस)' },
-                        { key: 'showSign2', label: 'स्वाक्षरी २ (संस्थापक राज्याध्यक्ष)' },
+                        { key: 'showSign1', label: 'स्वाक्षरी 1 (राज्य सरचिटणीस)' },
+                        { key: 'showSign2', label: 'स्वाक्षरी 2 (संस्थापक राज्याध्यक्ष)' },
                       ] as const
                     ).map((item) => (
                       <label
@@ -1298,7 +1298,7 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-2 p-2.5 bg-slate-50 rounded-lg border border-slate-200">
-                        <div className="font-bold text-slate-700 text-[11px]">स्वाक्षरी १ (डावीकडे)</div>
+                        <div className="font-bold text-slate-700 text-[11px]">स्वाक्षरी 1 (डावीकडे)</div>
                         <input
                           type="text"
                           value={template.sign1Name}
@@ -1336,7 +1336,7 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
                       </div>
 
                       <div className="space-y-2 p-2.5 bg-slate-50 rounded-lg border border-slate-200">
-                        <div className="font-bold text-[#851216] text-[11px]">स्वाक्षरी २ (राज्याध्यक्ष)</div>
+                        <div className="font-bold text-[#851216] text-[11px]">स्वाक्षरी 2 (राज्याध्यक्ष)</div>
                         <input
                           type="text"
                           value={template.sign2Name}
@@ -1433,7 +1433,7 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
 
                   <div>
                     <label className="text-[11px] font-semibold text-slate-600 block mb-1">
-                      परिच्छेद १ (संघटना परिचय)
+                      परिच्छेद 1 (संघटना परिचय)
                     </label>
                     <textarea
                       rows={3}
@@ -1445,7 +1445,7 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
 
                   <div>
                     <label className="text-[11px] font-semibold text-slate-600 block mb-1">
-                      परिच्छेद २ (कार्यगौरव व निवड)
+                      परिच्छेद 2 (कार्यगौरव व निवड)
                     </label>
                     <textarea
                       rows={3}
@@ -1486,7 +1486,7 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
 
                   <div>
                     <label className="text-[11px] font-semibold text-slate-600 block mb-1">
-                      परिच्छेद ३ (समारोप व शुभेच्छा)
+                      परिच्छेद 3 (समारोप व शुभेच्छा)
                     </label>
                     <textarea
                       rows={3}
@@ -1559,7 +1559,7 @@ export const AdminAppointmentLetterStudioPanel: React.FC<
           <div>
             <h4 className="text-base sm:text-lg font-bold flex items-center gap-2">
               <Mail className="w-5 h-5 text-[#efb24b] shrink-0" />
-              <span>४. जिल्हानिहाय नियुक्तीपत्र ईमेल वितरण प्रणाली (contact@marathasewasangh.org)</span>
+              <span>4. जिल्हानिहाय नियुक्तीपत्र ईमेल वितरण प्रणाली (contact@marathasewasangh.org)</span>
             </h4>
             <p className="text-xs text-slate-200 mt-0.5">
               जिल्हाध्यक्ष लॉगिनद्वारे नोंदवलेले सर्व जिल्ह्यांतील पदाधिकारी, सदस्य अर्जातून जुळवलेले ईमेल पत्ते आणि अधिकृत PDF + पोर्टल लिंक ईमेल प्रेषण.

@@ -146,7 +146,7 @@ export function enrollTrustedPresidentDevice(
 } {
   const normalizedPin = normalizeQuickPinDigits(params.pin);
   if (!/^\d{4}$/.test(normalizedPin)) {
-    throw new Error('कृपया अचूक ४ अंकी पिन प्रविष्ट करा.');
+    throw new Error('कृपया अचूक 4 अंकी पिन प्रविष्ट करा.');
   }
 
   const nowIso = params.nowIso || new Date().toISOString();
@@ -306,7 +306,7 @@ export function verifyTrustedDeviceQuickPin(
       outcome: 'wrong_pin',
       nextStore: store,
       remainingAttempts: Math.max(1, QUICK_PIN_MAX_ATTEMPTS - (device.failedAttempts || 0)),
-      message: 'कृपया अचूक ४ अंकी पिन प्रविष्ट करा.',
+      message: 'कृपया अचूक 4 अंकी पिन प्रविष्ट करा.',
     };
   }
 
@@ -325,7 +325,7 @@ export function verifyTrustedDeviceQuickPin(
         outcome: 'locked',
         nextStore: { ...store, devices: updatedDevices },
         lockRemainingMinutes: Math.ceil(QUICK_PIN_LOCKOUT_MS / 60000),
-        message: 'सलग ५ वेळा चुकीचा पिन टाकल्यामुळे जलद पिन १५ मिनिटांसाठी लॉक झाला आहे. कृपया संपूर्ण पासवर्डने लॉगिन करा.',
+        message: 'सलग 5 वेळा चुकीचा पिन टाकल्यामुळे जलद पिन 15 मिनिटांसाठी लॉक झाला आहे. कृपया संपूर्ण पासवर्डने लॉगिन करा.',
       };
     }
 
@@ -339,7 +339,7 @@ export function verifyTrustedDeviceQuickPin(
       outcome: 'wrong_pin',
       nextStore: { ...store, devices: updatedDevices },
       remainingAttempts,
-      message: `चुकीचा ४ अंकी पिन! (उर्वरित प्रयत्न: ${remainingAttempts})`,
+      message: `चुकीचा 4 अंकी पिन! (उर्वरित प्रयत्न: ${remainingAttempts})`,
     };
   }
 

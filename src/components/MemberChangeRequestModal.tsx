@@ -161,7 +161,7 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
     const cleanPhone10 = normalizePhone10(phone);
     if (cleanPhone10 !== normalizePhone10(member.phone)) {
       if (cleanPhone10.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone10)) {
-        setErrorMsg('कृपया वैध १० अंकी मोबाईल क्रमांक प्रविष्ट करा.');
+        setErrorMsg('कृपया वैध 10 अंकी मोबाईल क्रमांक प्रविष्ट करा.');
         return;
       }
     }
@@ -174,7 +174,7 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
 
     const cleanReason = reason.trim();
     if (cleanReason.length < 10) {
-      setErrorMsg('कृपया माहिती बदलण्याचे स्पष्ट कारण (किमान १० अक्षरे) लिहा.');
+      setErrorMsg('कृपया माहिती बदलण्याचे स्पष्ट कारण (किमान 10 अक्षरे) लिहा.');
       return;
     }
 
@@ -406,7 +406,7 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
                 </div>
 
                 <div className="sm:col-span-6">
-                  <label className="block text-xs font-bold text-[#334155] mb-1">मोबाईल क्रमांक (१० अंकी)</label>
+                  <label className="block text-xs font-bold text-[#334155] mb-1">मोबाईल क्रमांक (10 अंकी)</label>
                   <input
                     type="tel"
                     value={phone}
@@ -513,7 +513,7 @@ export const MemberChangeRequestModal: React.FC<MemberChangeRequestModalProps> =
                     className="w-full px-3 py-2 text-sm border border-[#E7E5E4] rounded-lg text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#D97706]/30 focus:border-[#D97706]"
                   />
                   <div className="flex items-center justify-between text-[11px] text-[#8B6A4E] mt-1">
-                    <span>किमान १० अक्षरे आवश्यक</span>
+                    <span>किमान 10 अक्षरे आवश्यक</span>
                     <span className="tabular-nums">{reason.trim().length}/500</span>
                   </div>
                 </div>
