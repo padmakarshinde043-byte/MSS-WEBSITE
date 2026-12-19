@@ -10,6 +10,10 @@
 * **Package Name (Application ID):** `org.marathasewasangh.twa`
 * **Hosted Live Website URL:** `https://marathasewasangh.org/`
 * **Privacy Policy URL:** `https://marathasewasangh.org/privacy-policy.html`
+* **Digital Asset Links URL:** `https://marathasewasangh.org/.well-known/assetlinks.json`
+* **SHA-256 (Google Play App Signing Key):** `2B:FC:50:D5:25:F6:51:6F:92:64:8A:D8:68:4F:5E:F8:BE:73:B1:46:9B:98:71:AA:2D:A4:89:1D:D3:98:D5:97`
+* **SHA-256 (Upload Key):** `2B:8C:97:4F:68:70:29:20:43:41:31:0E:CA:F4:0D:20:8C:B1:C9:80:2A:4A:3B:2E:3B:95:1A:64:B3:23:F6:7C`
+* **SHA-1 Fingerprint:** `F6:12:87:E2:C0:9B:D3:B5:5A:87:6B:D9:6D:7B:CB:4C:80:18:C5:AD`
 * **Target Android SDK:** API 35 (Android 15 — Google Play 2025/2026 साठी पूर्णपणे सुसंगत)
 * **Min Android SDK:** API 24 (Android 7.0+)
 * **Category (वर्ग):** Social / News & Magazines
@@ -22,7 +26,7 @@
 > मराठा सेवा संघ महाराष्ट्र राज्य — 34 कक्ष, सदस्यत्व नोंदणी व डिजिटल ओळखपत्र अ‍ॅप.
 
 ### B. Full Description (Max 4000 characters)
-> **मराठा सेवा संघ महाराष्ट्र राज्य** (स्थापना: 22 जुलै 1990, अकोला | नोंदणी क्र. महाराष्ट्र - 3038 - अकोला | एफ-2238, अकोला) यांचे हे अधिकृत डिजिटल माहिती व सेवा अ‍ॅप आहे.
+> **मराठा सेवा संघ महाराष्ट्र राज्य** (स्थापना: 1 सप्टेंबर 1990, अकोला | नोंदणी क्र. महाराष्ट्र - 3038 - अकोला | एफ-2238, अकोला) यांचे हे अधिकृत डिजिटल माहिती व सेवा अ‍ॅप आहे.
 >
 > **अ‍ॅपमधील प्रमुख सुविधा:**
 > 1. **ऑनलाईन सदस्यत्व नोंदणी व डिजिटल ओळखपत्र (Digital ID Card):** नवीन सदस्यत्व अर्ज, अर्जाची लाईव्ह स्थिती तपासणी आणि मंजुरीनंतर अधिकृत PDF ओळखपत्र डाऊनलोड.
@@ -65,5 +69,5 @@
 ## 4. Google Play Console Data Safety Checklist
 * **Permissions:** फक्त `INTERNET` आणि `ACCESS_NETWORK_STATE` (कोणत्याही अनावश्यक Storage/Camera/Location permissions नाहीत).
 * **HTTPS Only:** `usesCleartextTraffic="false"` (सर्व व्यवहार सुरक्षित HTTPS वर).
-* **Privacy Policy URL:** `https://padmakarshinde043-byte.github.io/MSS-WEBSITE/privacy-policy`
-* **Web URL बदलण्यासाठी:** भविष्यात स्वतःचे डोमेन (`https://marathasevasangh.in/`) घेतल्यास फक्त `android-app/app/build.gradle.kts` मधील `websiteUrl` बदलून नवीन `.aab` बिल्ड करा.
+* **Privacy Policy URL:** `https://marathasewasangh.org/privacy-policy.html`
+* **Host:** HostKarle (`https://marathasewasangh.org/`) — `public/.well-known/assetlinks.json` लाईव्ह सर्व्हरवर `public_html/.well-known/assetlinks.json` मध्ये अपलोड करणे आवश्यक आहे.
