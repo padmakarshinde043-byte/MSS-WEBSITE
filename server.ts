@@ -4676,8 +4676,8 @@ app.post('/api/razorpay/admin-config', requireAdminOrSubAdmin('manageRazorpay'),
   });
 });
 
-// 4. Create Razorpay Order (Lifetime ₹100 + Annual ₹120 + Payment Gateway Charge ₹6.00 = ₹226.00)
-const MEMBERSHIP_FEE_PAISE = 22600;
+// 4. Create Razorpay Order (₹5,000.00 — detailed fee breakdown to be updated later)
+const MEMBERSHIP_FEE_PAISE = 500000;
 
 app.post('/api/razorpay/create-order', appSubmitLimiter, async (req, res) => {
   try {

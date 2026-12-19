@@ -221,10 +221,16 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
             <p className="text-slate-200 font-semibold text-center md:text-left">
               © 2026 {ORG_DETAILS.name}. सर्व हक्क राखीव.
             </p>
-            <p className="text-center md:text-right">
-              तांत्रिक सहाय्य व वेब निर्मिती:{' '}
-              <span className="text-white font-semibold">श्री. पदमाकर चंद्रकांत शिंदे</span>
-            </p>
+            <div className="text-center md:text-right space-y-1">
+              <p>
+                संकेतस्थळ माहिती व्यवस्थापक:{' '}
+                <span className="text-white font-semibold">शिवश्री पुरुषोत्तम संदीपान जाधव</span>
+              </p>
+              <p>
+                तांत्रिक सहाय्य व वेब निर्मिती:{' '}
+                <span className="text-white font-semibold">श्री. पदमाकर चंद्रकांत शिंदे</span>
+              </p>
+            </div>
           </div>
           <p className="text-[11px] text-slate-400 leading-relaxed text-center md:text-left">
             <strong className="text-slate-200">Disclaimer:</strong> हे संकेतस्थळ कोणत्याही शासकीय संस्थेचे किंवा महाराष्ट्र शासनाचे प्रतिनिधित्व करत नसून हे नोंदणीकृत सामाजिक संघटनेचे (मराठा सेवा संघ महाराष्ट्र राज्य) अधिकृत माहिती पोर्टल आहे.

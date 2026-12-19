@@ -8411,7 +8411,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({
                           Payment receipt verified <span className="text-rose-600">*</span>
                         </strong>
                         <span className="text-[11px] text-[#607184]">
-                          Confirmed that total membership fee (₹226.00: lifetime ₹100 + annual ₹120 + gateway ₹6.00) was received.
+                          Confirmed that total membership fee (₹5,000) was received.
                         </span>
                       </div>
                     </label>

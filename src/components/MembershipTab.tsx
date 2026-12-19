@@ -311,7 +311,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
     setPaymentStatusNotice('');
 
     initiateRazorpayPayment({
-      amount: 226,
+      amount: 5000,
       applicationId: app.id,
       fullName: app.fullName,
       phone: app.phone,
@@ -626,7 +626,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           // Pending application already exists: block duplicate creation and let user pay for existing app
           setExistingPendingMatch({ app: matchedApp, matchedBy });
           setFormAlert(
-            `${matchLabel} वापरून आपला फॉर्म यापूर्वीच भरलेला आहे (अर्ज संदर्भ क्र.: ${matchedApp.applicationNumber}, नाव: ${matchedApp.fullName}), परंतु ₹226.00 पेमेंट अद्याप पूर्ण झालेले नाही. कृपया नवीन फॉर्म न भरता या अर्जाचे पेमेंट पूर्ण करा.`
+            `${matchLabel} वापरून आपला फॉर्म यापूर्वीच भरलेला आहे (अर्ज संदर्भ क्र.: ${matchedApp.applicationNumber}, नाव: ${matchedApp.fullName}), परंतु ₹5,000 पेमेंट अद्याप पूर्ण झालेले नाही. कृपया नवीन फॉर्म न भरता या अर्जाचे पेमेंट पूर्ण करा.`
           );
           setPendingApp(matchedApp);
           setShowPaymentModal(true);
@@ -1186,7 +1186,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               ) : (
                 <div className="mt-3 space-y-3">
                   <div className="text-sm sm:text-base text-[#0F172A] font-medium bg-white p-3 rounded-md border border-[#E7E5E4] leading-relaxed">
-                    आपला अर्ज जतन आहे, परंतु <strong>₹226.00</strong> सदस्यत्व शुल्क अद्याप प्रलंबित आहे. पेमेंट पूर्ण करताच आपले सदस्यत्व आय-कार्ड उपलब्ध होईल.
+                    आपला अर्ज जतन आहे, परंतु <strong>₹5,000</strong> सदस्यत्व शुल्क अद्याप प्रलंबित आहे. पेमेंट पूर्ण करताच आपले सदस्यत्व आय-कार्ड उपलब्ध होईल.
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
                     <button
@@ -1200,7 +1200,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                       className="bg-[#F97316] hover:bg-[#EA580C] disabled:opacity-60 text-white text-sm font-semibold px-4 py-2.5 rounded-md flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <CreditCard className="w-4 h-4" />
-                      <span>{isRazorpayLoading ? 'पेमेंट खिडकी उघडत आहे...' : 'Razorpay ने ₹226.00 भरा'}</span>
+                      <span>{isRazorpayLoading ? 'पेमेंट खिडकी उघडत आहे...' : 'Razorpay ने ₹5,000 भरा'}</span>
                     </button>
                     <button
                       type="button"
@@ -1912,20 +1912,17 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 </thead>
                 <tbody className="divide-y divide-[#F1EFEA] text-[#0F172A]">
                   <tr>
-                    <td className="py-2.5 px-4">आजीवन सदस्यत्व शुल्क (एकदाच देय)</td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold">₹ 100.00</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4">वार्षिक वर्गणी (दरवर्षी भरायची वर्गणी)</td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold">₹ 120.00</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 px-4">पेमेंट गेटवे चार्ज</td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold">₹ 6.00</td>
+                    <td className="py-2.5 px-4">
+                      सदस्यत्व शुल्क{' '}
+                      <span className="text-xs text-[#64748B] block sm:inline">
+                        (सविस्तर तपशील लवकरच अद्ययावत केला जाईल)
+                      </span>
+                    </td>
+                    <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold">₹ 5,000.00</td>
                   </tr>
                   <tr className="bg-[#FDFBF7] font-bold text-[#0F172A]">
-                    <td className="py-2.5 px-4">एकूण ऑनलाईन देय रक्कम</td>
-                    <td className="py-2.5 px-4 text-right font-mono tabular-nums text-base text-[#B45309]">₹ 226.00</td>
+                    <td className="py-2.5 px-4">एकूण देय रक्कम</td>
+                    <td className="py-2.5 px-4 text-right font-mono tabular-nums text-base text-[#B45309]">₹ 5,000.00</td>
                   </tr>
                 </tbody>
               </table>
@@ -1934,7 +1931,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
             <div className="bg-[#FDFBF7] border border-[#E7E5E4] rounded-md px-4 py-3 text-sm sm:text-base text-[#334155] leading-relaxed flex items-start gap-2.5">
               <ShieldCheck className="w-4 h-4 text-[#B45309] shrink-0 mt-1" />
               <span>
-                अर्ज सबमिट केल्यानंतर सुरक्षित <strong>Razorpay Payment Window</strong> उघडेल. त्याद्वारे UPI (PhonePe / GPay / Paytm) किंवा डेबिट/क्रेडिट कार्डने ₹226.00 शुल्क भरता येईल.
+                अर्ज सबमिट केल्यानंतर सुरक्षित <strong>Razorpay Payment Window</strong> उघडेल. त्याद्वारे UPI (PhonePe / GPay / Paytm) किंवा डेबिट/क्रेडिट कार्डने ₹5,000 शुल्क भरता येईल.
               </span>
             </div>
 
@@ -1968,7 +1965,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 <strong>मंजुरी व रद्द करण्याचे सर्वस्वी अधिकार:</strong> अर्जाची पडताळणी करून सदस्यत्व मंजूर करण्याचा किंवा नाकारण्याचा सर्वस्वी अधिकार मराठा सेवा संघ महाराष्ट्र राज्यकडे राखीव आहे. दिलेली माहिती किंवा कागदपत्रे चुकीची अथवा बनावट आढळल्यास कोणतीही पूर्वसूचना न देता सदस्यत्व व आय-कार्ड तात्काळ रद्द केले जाईल.
               </li>
               <li>
-                <strong>शुल्क व परतावा धोरण:</strong> आजीवन सदस्यत्व (₹100), वार्षिक वर्गणी (₹120) आणि पेमेंट गेटवे चार्ज (₹6.00) असे एकूण ₹226.00/- शुल्क Razorpay द्वारे भरणे आवश्यक आहे. एकदा भरलेले शुल्क कोणत्याही कारणास्तव परत (Non-Refundable) मिळणार नाही.
+                <strong>शुल्क व परतावा धोरण:</strong> एकूण ₹5,000/- सदस्यत्व शुल्क भरणे आवश्यक आहे (शुल्काचा सविस्तर तपशील लवकरच अद्ययावत केला जाईल). एकदा भरलेले शुल्क कोणत्याही कारणास्तव परत (Non-Refundable) मिळणार नाही.
               </li>
               <li>
                 <strong>शिस्त व नियमांतील बदल:</strong> प्रत्येक सदस्याने मराठा सेवा संघाची घटना व कार्यकारिणीचे निर्णय पाळणे बंधनकारक राहील. या नियम व अटींमध्ये बदल करण्याचा अंतिम अधिकार राज्य कार्यकारिणीकडे राखीव असेल.
@@ -2011,7 +2008,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 </div>
                 <p className="leading-relaxed">
                   अर्जदार: <strong>{existingPendingMatch.app.salutation} {existingPendingMatch.app.fullName}</strong> · संदर्भ क्र.:{' '}
-                  <strong className="font-mono">{existingPendingMatch.app.applicationNumber}</strong> · मोबाईल: <strong>{existingPendingMatch.app.phone}</strong>. कृपया या अर्जाचे ₹226.00 पेमेंट पूर्ण करा.
+                  <strong className="font-mono">{existingPendingMatch.app.applicationNumber}</strong> · मोबाईल: <strong>{existingPendingMatch.app.phone}</strong>. कृपया या अर्जाचे ₹5,000 पेमेंट पूर्ण करा.
                 </p>
               </div>
               <button
@@ -2023,7 +2020,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 className="w-full sm:w-auto bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold px-5 py-2.5 rounded-md text-sm sm:text-base flex items-center justify-center gap-2 shrink-0 cursor-pointer"
               >
                 <CreditCard className="w-4 h-4" />
-                <span>या अर्जाचे पेमेंट पूर्ण करा (₹226.00)</span>
+                <span>या अर्जाचे पेमेंट पूर्ण करा (₹5,000)</span>
               </button>
             </div>
           )}
@@ -2047,7 +2044,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               className="w-full sm:w-auto bg-[#F97316] hover:bg-[#EA580C] disabled:opacity-65 text-white font-semibold px-7 py-3 rounded-md text-base transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer shadow-sm"
             >
               <UserCheck className="w-4 h-4" />
-              <span>{isSubmittingForm ? 'अर्ज जतन होत आहे...' : 'अर्ज जतन करा व ₹226.00 पेमेंट करा'}</span>
+              <span>{isSubmittingForm ? 'अर्ज जतन होत आहे...' : 'अर्ज जतन करा व ₹5,000 पेमेंट करा'}</span>
             </button>
           </div>
         </form>
@@ -2144,7 +2141,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               <div className="sticky top-0 z-30 bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between shrink-0 border-b-2 border-[#D97706]">
                 <div>
                   <h3 className="font-serifDevanagari font-bold text-lg sm:text-xl leading-tight text-white">
-                    अधिकृत सदस्यत्व शुल्क पेमेंट — ₹226.00
+                    अधिकृत सदस्यत्व शुल्क पेमेंट — ₹5,000
                   </h3>
                   <p className="text-xs sm:text-sm text-[#F3DFC1] mt-0.5">
                     {ORG_DETAILS.name}
@@ -2187,7 +2184,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
                 {existingPendingMatch && existingPendingMatch.app.id === pendingApp.id && (
                   <div className="p-3 bg-[#FDFBF7] border border-[#D97706]/50 text-[#0F172A] text-sm rounded-md font-medium leading-relaxed">
-                    <strong>टीप:</strong> आपला अर्ज यापूर्वीच जतन केलेला आहे (संदर्भ क्र.: <span className="font-mono font-bold">{pendingApp.applicationNumber}</span>). नवीन फॉर्म न भरता या अर्जाचे ₹226.00 शुल्क पूर्ण करा.
+                    <strong>टीप:</strong> आपला अर्ज यापूर्वीच जतन केलेला आहे (संदर्भ क्र.: <span className="font-mono font-bold">{pendingApp.applicationNumber}</span>). नवीन फॉर्म न भरता या अर्जाचे ₹5,000 शुल्क पूर्ण करा.
                   </div>
                 )}
 
@@ -2206,8 +2203,8 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                       <span className="font-mono font-semibold text-[#0F172A]">{pendingApp.applicationNumber}</span>
                     </div>
                     <div className="px-4 py-2 flex justify-between gap-2">
-                      <span className="text-[#475569]">शुल्क विवरण (आजीवन ₹100 + वार्षिक ₹120 + गेटवे चार्ज ₹6.00)</span>
-                      <span className="font-mono tabular-nums font-bold text-[#B45309] text-base shrink-0">₹ 226.00</span>
+                      <span className="text-[#475569]">सदस्यत्व शुल्क (सविस्तर तपशील लवकरच अद्ययावत)</span>
+                      <span className="font-mono tabular-nums font-bold text-[#B45309] text-base shrink-0">₹ 5,000.00</span>
                     </div>
                   </div>
                 </div>
@@ -2225,7 +2222,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                     className="w-full px-6 py-3 bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold text-base rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
                   >
                     <ShieldCheck className="w-4 h-4 text-[#B45309]" />
-                    <span>{isRazorpayLoading ? 'Razorpay पेमेंट खिडकी उघडत आहे...' : 'Razorpay द्वारे सुरक्षित ₹226.00 भरा'}</span>
+                    <span>{isRazorpayLoading ? 'Razorpay पेमेंट खिडकी उघडत आहे...' : 'Razorpay द्वारे सुरक्षित ₹5,000 भरा'}</span>
                   </button>
 
                   <p className="text-xs sm:text-sm text-[#475569]">
