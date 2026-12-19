@@ -195,7 +195,8 @@ export function App() {
   // News state (Starts from local storage or cached data, always newest first)
   const [newsList, setNewsList] = useState<NewsItem[]>(() => {
     try {
-      const saved = localStorage.getItem('mss_news_cache_v3');
+      localStorage.removeItem('mss_news_cache_v3');
+      const saved = localStorage.getItem('mss_news_cache_v4');
       if (saved) return sortNewsDescending(JSON.parse(saved));
     } catch (e) {
       console.error(e);
@@ -207,7 +208,8 @@ export function App() {
     try {
       localStorage.removeItem('mahasangh_latest_banners_cache_v1');
       localStorage.removeItem('mahasangh_latest_banners_cache_time_v1');
-      const saved = localStorage.getItem('mss_latest_banners_cache_v1');
+      localStorage.removeItem('mss_latest_banners_cache_v1');
+      const saved = localStorage.getItem('mss_latest_banners_cache_v2');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {

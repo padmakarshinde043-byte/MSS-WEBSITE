@@ -91,8 +91,8 @@ export async function testConnectionOncePerSession(): Promise<boolean> {
 // -------------------------------------------------------------
 // Storage Keys
 // -------------------------------------------------------------
-const NEWS_CACHE_KEY = 'mss_news_cache_v3';
-const BANNER_CACHE_KEY = 'mss_latest_banners_cache_v1';
+const NEWS_CACHE_KEY = 'mss_news_cache_v4';
+const BANNER_CACHE_KEY = 'mss_latest_banners_cache_v2';
 const GOV_ORDERS_CACHE_KEY = 'mss_gov_orders_cache_v2';
 const APPLICATIONS_STORAGE_KEY = 'mahasangh_applications';
 const ADMIN_APPS_CACHE_KEY = 'mahasangh_admin_applications_cache_v1';
@@ -192,6 +192,55 @@ export function sortNewsDescending(list: NewsItem[]): NewsItem[] {
 
 const SHORT_SESSION_TTL_MS = 3 * 60 * 1000; // 3 minutes client TTL for instant tab switching
 
+function upgradeLegacyJanmotsavNews(item: NewsItem): NewsItem {
+  if (!item) return item;
+  const isLegacyJanmotsav =
+    item.id === 'jijau-janmotsav-2026' ||
+    (typeof item.title === 'string' &&
+      item.title.includes('जिजाऊ जन्मोत्सव') &&
+      (item.title.includes('2026') || item.title.includes('२०२६')));
+  if (!isLegacyJanmotsav) return item;
+  return {
+    ...item,
+    title: item.title.replace(/2026|२०२६/g, '2027'),
+    date: typeof item.date === 'string' ? item.date.replace(/2026|२०२६/g, '2027') : item.date,
+    publishDate:
+      typeof item.publishDate === 'string'
+        ? item.publishDate.replace(/^2026-01-12/, '2027-01-12')
+        : item.publishDate,
+    summary:
+      typeof item.summary === 'string'
+        ? item.summary.replace(/2026|२०२६/g, '2027')
+        : item.summary,
+    content:
+      typeof item.content === 'string'
+        ? item.content.replace(/2026|२०२६/g, '2027')
+        : item.content,
+    image: '/images/jijau-janmotsav-2027.jpg',
+    imageUrl: '/images/jijau-janmotsav-2027.jpg',
+  };
+}
+
+function upgradeLegacyJanmotsavBanner(item: LatestBannerItem): LatestBannerItem {
+  if (!item) return item;
+  const isLegacyJanmotsav =
+    item.id === 'mss-banner-jijau-2026' ||
+    (typeof item.title === 'string' &&
+      item.title.includes('जिजाऊ जन्मोत्सव') &&
+      (item.title.includes('2026') || item.title.includes('२०२६')));
+  if (!isLegacyJanmotsav) return item;
+  return {
+    ...item,
+    title: item.title.replace(/2026|२०२६/g, '2027'),
+    summary:
+      typeof item.summary === 'string'
+        ? item.summary.replace(/2026|२०२६/g, '2027')
+        : item.summary,
+    date: typeof item.date === 'string' ? item.date.replace(/2026|२०२६/g, '2027') : item.date,
+    imageUrl: '/images/jijau-janmotsav-2027.jpg',
+  };
+}
+
 let newsInFlight: Promise<NewsItem[]> | null = null;
 let newsLastFetchedAt = 0;
 
@@ -201,7 +250,7 @@ export async function fetchNewsCached(forceRefresh = false): Promise<NewsItem[]>
     if (cached) {
       try {
         const parsed = JSON.parse(cached);
-        if (Array.isArray(parsed)) return sortNewsDescending(parsed);
+        if (Array.isArray(parsed)) return sortNewsDescending(parsed.map(upgradeLegacyJanmotsavNews));
       } catch {}
     }
   }
@@ -216,7 +265,7 @@ export async function fetchNewsCached(forceRefresh = false): Promise<NewsItem[]>
           `/api/db/news${forceRefresh ? '?refresh=1' : ''}`
         );
         if (Array.isArray(res?.items)) {
-          const sorted = sortNewsDescending(res.items);
+          const sorted = sortNewsDescending(res.items.map(upgradeLegacyJanmotsavNews));
           newsLastFetchedAt = Date.now();
           safeStorageSet(NEWS_CACHE_KEY, JSON.stringify(sorted));
           return sorted;
@@ -232,7 +281,7 @@ export async function fetchNewsCached(forceRefresh = false): Promise<NewsItem[]>
       try {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return sortNewsDescending(parsed);
+          return sortNewsDescending(parsed.map(upgradeLegacyJanmotsavNews));
         }
       } catch {}
     }
@@ -321,7 +370,7 @@ export async function fetchLatestBannersCached(forceRefresh = false): Promise<La
           `/api/db/latest-banners${forceRefresh ? '?refresh=1' : ''}`
         );
         if (Array.isArray(res?.items)) {
-          const sorted = sortLatestBannersDescending(res.items);
+          const sorted = sortLatestBannersDescending(res.items.map(upgradeLegacyJanmotsavBanner));
           bannersLastFetchedAt = Date.now();
           updateLatestBannersCache(sorted);
           return sorted;
@@ -337,7 +386,7 @@ export async function fetchLatestBannersCached(forceRefresh = false): Promise<La
       try {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return sortLatestBannersDescending(parsed);
+          return sortLatestBannersDescending(parsed.map(upgradeLegacyJanmotsavBanner));
         }
       } catch {}
     }
