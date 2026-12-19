@@ -3728,7 +3728,7 @@ app.post('/api/db/admin-auth', requireSuperAdmin, async (req, res) => {
   }
 });
 
-let mockVisitorState = { total: 5155, today: 0, lastDate: '' };
+let mockVisitorState = { total: 0, today: 0, lastDate: '' };
 
 app.post('/api/db/site-stats/visit', async (req, res) => {
   try {
@@ -3743,7 +3743,7 @@ app.post('/api/db/site-stats/visit', async (req, res) => {
       lastDate: mockVisitorState.lastDate,
       todayDateStr: istDateStr,
       incrementVisit: increment,
-      minBaseline: 5155,
+      minBaseline: 0,
     });
     if (next.shouldPersist) {
       mockVisitorState = { total: next.total, today: next.today, lastDate: istDateStr };

@@ -30,24 +30,25 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
       localStorage.removeItem('mhs_visitor_stats_v1');
       localStorage.removeItem('mhs_visitor_stats');
       localStorage.removeItem('mhs_real_visit_count_v5');
+      localStorage.removeItem('mhs_real_visit_count_v6');
       const todayStr = getTodayISTString();
-      const raw = localStorage.getItem('mhs_real_visit_count_v6');
+      const raw = localStorage.getItem('mhs_real_visit_count_v7');
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (typeof parsed.total === 'number') {
+        if (typeof parsed.total === 'number' && Number.isFinite(parsed.total)) {
           return {
             today:
               parsed.date === todayStr && typeof parsed.today === 'number'
                 ? Math.max(parsed.today, 1)
                 : 1,
-            total: parsed.total,
+            total: Math.max(parsed.total, 1),
           };
         }
       }
     } catch {
       // fallback
     }
-    return { today: 1, total: 5155 };
+    return { today: 1, total: 1 };
   });
 
   useEffect(() => {
@@ -75,6 +76,9 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
         const newDateStr = getTodayISTString();
         if (newDateStr !== activeDateStr) {
           activeDateStr = newDateStr;
+          try {
+            sessionStorage.removeItem('mhs_visit_synced_date_v7');
+          } catch {}
           setVisitorStats((prev) => ({ ...prev, today: 1 }));
           if (document.visibilityState === 'visible') {
             syncStats();
@@ -136,8 +140,8 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
       {/* Royal Saffron Top Line */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#C2410C]" />
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+      <div className="max-w-[1240px] mx-auto px-3 sm:px-6 py-7 sm:py-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 pb-6 sm:pb-8 border-b border-slate-800">
           {/* Organization Identity */}
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-3">
@@ -191,7 +195,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
           {/* Live Visitor Counters */}
           <div className="md:col-span-3 space-y-3">
             <h3 className="text-sm font-bold text-white">पोर्टल आकडेवारी</h3>
-            <div className="bg-[#1E293B] border border-slate-700/80 rounded-xl p-4 space-y-3">
+            <div className="bg-[#1E293B] border border-slate-700/80 rounded-xl p-3 sm:p-4 space-y-2.5 sm:space-y-3">
               <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
                 <span className="flex items-center gap-1.5 text-slate-300 font-medium">
                   <Eye className="w-4 h-4 text-[#F97316] shrink-0" />
@@ -221,16 +225,10 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
             <p className="text-slate-200 font-semibold text-center md:text-left">
               © 2026 {ORG_DETAILS.name}. सर्व हक्क राखीव.
             </p>
-            <div className="text-center md:text-right space-y-1">
-              <p>
-                संकेतस्थळ माहिती व्यवस्थापक:{' '}
-                <span className="text-white font-semibold">शिवश्री पुरुषोत्तम संदीपान जाधव</span>
-              </p>
-              <p>
-                तांत्रिक सहाय्य व वेब निर्मिती:{' '}
-                <span className="text-white font-semibold">श्री. पदमाकर चंद्रकांत शिंदे</span>
-              </p>
-            </div>
+            <p className="text-center md:text-right">
+              तांत्रिक सहाय्य व वेब निर्मिती:{' '}
+              <span className="text-white font-semibold">श्री. पदमाकर चंद्रकांत शिंदे</span>
+            </p>
           </div>
           <p className="text-[11px] text-slate-400 leading-relaxed text-center md:text-left">
             <strong className="text-slate-200">Disclaimer:</strong> हे संकेतस्थळ कोणत्याही शासकीय संस्थेचे किंवा महाराष्ट्र शासनाचे प्रतिनिधित्व करत नसून हे नोंदणीकृत सामाजिक संघटनेचे (मराठा सेवा संघ महाराष्ट्र राज्य) अधिकृत माहिती पोर्टल आहे.

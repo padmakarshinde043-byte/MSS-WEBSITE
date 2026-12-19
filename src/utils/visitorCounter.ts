@@ -20,16 +20,16 @@ export interface VisitorTransitionResult {
  * - Keeps `today` & `total` unchanged when the same browser refreshes on the same IST day.
  */
 export function computeNextVisitorStats(input: VisitorTransitionInput): VisitorTransitionResult {
-  const minBaseline = input.minBaseline ?? 5155;
+  const minBaseline = input.minBaseline ?? 0;
   const safeTotal = Math.max(Number(input.currentTotal) || 0, minBaseline);
   const safeToday = Math.max(Number(input.currentToday) || 0, 0);
   const isSameDay = input.lastDate === input.todayDateStr;
 
   if (!input.incrementVisit) {
-    if (!isSameDay || safeToday < 1) {
+    if (!isSameDay || safeToday < 1 || safeTotal < 1) {
       return {
-        today: 1,
-        total: safeTotal,
+        today: Math.max(isSameDay ? safeToday : 1, 1),
+        total: Math.max(safeTotal, 1),
         shouldPersist: true,
       };
     }

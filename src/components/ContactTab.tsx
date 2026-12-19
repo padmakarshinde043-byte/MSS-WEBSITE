@@ -122,27 +122,27 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
   };
 
   return (
-    <div className="bg-[#FDFBF7] pt-4 pb-10 sm:pt-5 sm:pb-12 text-[#0F172A]">
+    <div className="bg-[#FDFBF7] pt-3 pb-6 sm:pt-5 sm:pb-12 text-[#0F172A]">
       {/* Page Header */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-5">
-        <div className="border-b border-[#E7E5E4] pb-4">
+      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 mb-4 sm:mb-5">
+        <div className="border-b border-[#E7E5E4] pb-3 sm:pb-4">
           <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">
             थेट संवाद व मार्गदर्शन
           </span>
-          <h1 className="font-serifDevanagari text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0F172A] mt-1">
+          <h1 className="font-serifDevanagari text-xl sm:text-3xl md:text-4xl font-extrabold text-[#0F172A] mt-1">
             मराठा सेवा संघ संपर्क व मार्गदर्शन दालन
           </h1>
-          <p className="text-base text-[#475569] mt-2 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-[#475569] mt-1.5 sm:mt-2 max-w-2xl leading-relaxed">
             मराठा सेवा संघ महाराष्ट्र राज्यच्या कार्यकर्त्यांच्या, सदस्यांच्या अडीअडचणी व संघटनात्मक मार्गदर्शनासाठी मध्यवर्ती कार्यालयाशी थेट संपर्क साधा.
           </p>
         </div>
       </div>
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
           {/* Left Column: Official Administrative Headquarters Information */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="mss-theme-hero text-[#0F172A] p-5 sm:p-7 rounded-2xl border border-[#EFE3D2] shadow-2xs space-y-4">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-5">
+            <div className="mss-theme-hero text-[#0F172A] p-3.5 sm:p-7 rounded-2xl border border-[#EFE3D2] shadow-2xs space-y-3.5 sm:space-y-4">
               <span className="text-xs sm:text-sm tracking-wide font-bold text-[#B45309]">
                 मध्यवर्ती प्रशासकीय कार्यालय
               </span>
@@ -196,7 +196,7 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
           </div>
 
           {/* Right Column: Direct Message / Suggestion Form */}
-          <div className="lg:col-span-7 bg-white p-5 sm:p-7 rounded-2xl border border-[#E7E5E4] shadow-xs">
+          <div className="lg:col-span-7 bg-white p-3.5 sm:p-7 rounded-2xl border border-[#E7E5E4] shadow-xs">
             <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0F172A] mb-1.5">
               आपला संदेश किंवा प्रश्न पाठवा
             </h2>
@@ -398,9 +398,9 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
         </div>
 
         {/* Website Information Manager */}
-        <div className="mt-8 pt-6 border-t border-[#E7E5E4]">
-          <div className="mss-theme-hero text-[#0F172A] rounded-2xl p-5 sm:p-7 border border-[#EFE3D2] shadow-2xs relative overflow-hidden">
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-[#E7E5E4]">
+          <div className="mss-theme-hero text-[#0F172A] rounded-2xl p-3.5 sm:p-7 border border-[#EFE3D2] shadow-2xs relative overflow-hidden">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
               <div className="lg:col-span-7 space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-[#B45309] text-xs sm:text-sm font-bold">
                   <Globe className="w-4 h-4 text-[#B45309]" />
@@ -411,19 +411,19 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                   संकेतस्थळ माहिती व्यवस्थापक
                 </h3>
 
-                <p className="text-base text-[#334155] leading-relaxed font-normal">
+                <p className="text-sm sm:text-base text-[#334155] leading-relaxed font-normal">
                   संकेतस्थळावरील सामग्री, दुवे किंवा माहिती अद्ययावत किंवा अचूकतेबाबत काही सूचना अथवा तक्रारी असल्यास खालील तपशीलावर संपर्क साधावा.
                 </p>
               </div>
 
               <div className="lg:col-span-5">
-                <div className="bg-white border border-[#E7E5E4] rounded-xl p-4 sm:p-5 space-y-3 shadow-2xs">
+                <div className="bg-white border border-[#E7E5E4] rounded-xl p-3 sm:p-5 space-y-3 shadow-2xs">
                   <div className="space-y-2 text-sm sm:text-base">
                     <div className="flex items-start gap-2">
                       <span className="text-[#64748B] font-semibold min-w-[70px]">नाव :</span>
                       <div className="flex-1">
-                        <strong className="text-[#0F172A] font-bold text-base sm:text-lg block min-h-[1.5rem]" aria-label="नाव रिकामे">
-                          &nbsp;
+                        <strong className="text-[#0F172A] font-bold text-base sm:text-lg block leading-snug">
+                          शिवश्री पुरुषोत्तम संदीपान जाधव
                         </strong>
                         <span className="text-[#B45309] font-semibold text-sm block mt-0.5 font-sans">
                           मराठा सेवा संघ - माहिती तंत्रज्ञान कक्ष

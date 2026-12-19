@@ -537,14 +537,14 @@ export async function restoreWebsiteAndDatabaseBackup(params: {
     if (ds.siteStats) {
       await pool.execute(
         `INSERT INTO \`site_stats\` (stat_key, total_count, today_count, last_date, last_updated)
-         VALUES ('visits', ?, ?, ?, ?)
+         VALUES ('visits_v2', ?, ?, ?, ?)
          ON DUPLICATE KEY UPDATE
            total_count = VALUES(total_count),
            today_count = VALUES(today_count),
            last_date = VALUES(last_date),
            last_updated = VALUES(last_updated)`,
         [
-          Number(ds.siteStats.total || 5155),
+          Number(ds.siteStats.total || 0),
           Number(ds.siteStats.today || 0),
           String(ds.siteStats.lastDate || ''),
           String(ds.siteStats.lastUpdated || new Date().toISOString()),

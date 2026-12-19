@@ -181,11 +181,11 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
   };
 
   return (
-    <div className="mss-theme-canvas min-h-[75vh] py-8 sm:py-12 px-4 sm:px-6 text-[#0F172A]">
-      <div className="max-w-5xl mx-auto space-y-8">
+    <div className="mss-theme-canvas min-h-[75vh] py-4 sm:py-12 px-2.5 sm:px-6 text-[#0F172A]">
+      <div className="max-w-5xl mx-auto space-y-5 sm:space-y-8">
         {/* Hero Section */}
         <header className="mss-theme-hero rounded-2xl border border-[#EFE3D2] shadow-sm overflow-hidden">
-          <div className="p-6 sm:p-8 lg:p-10">
+          <div className="p-4 sm:p-8 lg:p-10">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-7 lg:gap-10">
               <figure className="shrink-0 flex flex-col items-center">
                 <div className="p-2.5 rounded-full bg-white border-2 border-[#EFE3D2] shadow-md">
@@ -258,7 +258,7 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 1. स्थापना आणि पार्श्वभूमी */}
         <section
           id="sb-history"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
         >
           <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
             <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 01 · इतिहास</p>
@@ -291,7 +291,7 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 2. वैचारिक भूमिका आणि ध्येयधोरणे */}
         <section
           id="sb-ideology"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
         >
           <div className="border-b border-[#EFE3D2] pb-4 space-y-2">
             <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 02 · विचारधारा</p>
@@ -327,7 +327,7 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 3. प्रमुख कार्ये आणि सामाजिक उपक्रम */}
         <section
           id="sb-initiatives"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
         >
           <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
             <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 03 · कार्य विभाग</p>
@@ -368,7 +368,7 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 4. प्रमुख आंदोलने आणि ऐतिहासिक टप्पे */}
         <section
           id="sb-milestones"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
         >
           <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
             <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 04 · ठळक घडामोडी</p>
@@ -406,7 +406,7 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 5. संघटनात्मक रचना */}
         <section
           id="sb-structure"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
         >
           <div className="border-b border-[#EFE3D2] pb-4 space-y-2">
             <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 05 · कार्यकारिणी विभाग</p>
@@ -442,7 +442,7 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 6. वारंवार विचारले जाणारे प्रश्न (FAQs) */}
         <section
           id="sb-faq"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
         >
           <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
             <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 06 · प्रश्नोत्तरे</p>

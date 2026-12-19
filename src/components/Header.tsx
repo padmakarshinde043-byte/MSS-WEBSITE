@@ -87,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
 
       {/* Main Identity Row */}
       <div className="border-b border-slate-200/60">
-        <div className="max-w-[1320px] mx-auto px-2.5 sm:px-5 lg:px-6 py-2 flex items-center justify-between gap-2 sm:gap-3 md:gap-4">
+        <div className="max-w-[1320px] mx-auto px-2 sm:px-5 lg:px-6 py-1.5 sm:py-2 flex items-center justify-between gap-1.5 sm:gap-3 md:gap-4">
           {/* Left: Rajmata Jijau circular golden portrait + Official emblem */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <RoyalMedallionPortrait

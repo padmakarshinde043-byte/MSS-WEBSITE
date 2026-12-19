@@ -65,3 +65,15 @@ test('rolls over at exact 12:00 AM IST boundary (18:29:59Z -> 18:30:00Z)', () =>
   });
   assert.deepEqual(res, { today: 1, total: 6543, shouldPersist: true });
 });
+
+test('starts both today and total at 1 after fresh reset from 0', () => {
+  const res = computeNextVisitorStats({
+    currentTotal: 0,
+    currentToday: 0,
+    lastDate: '',
+    todayDateStr: '2026-12-19',
+    incrementVisit: true,
+    minBaseline: 0,
+  });
+  assert.deepEqual(res, { today: 1, total: 1, shouldPersist: true });
+});

@@ -269,7 +269,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
   }, [founderPhotoSrc]);
 
   return (
-    <div className="mss-theme-canvas min-h-[75vh] py-8 sm:py-12 px-4 sm:px-6 text-[#0F172A]">
+    <div className="mss-theme-canvas min-h-[75vh] py-4 sm:py-12 px-2.5 sm:px-6 text-[#0F172A]">
       <div className="max-w-5xl mx-auto space-y-8">
         {/* Top Breadcrumb Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -295,7 +295,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
         >
           {/* HERO SHOWCASE WITH LARGE PROMINENT PORTRAIT */}
           <header className="mss-theme-hero rounded-2xl border border-[#EFE3D2] shadow-sm overflow-hidden">
-            <div className="p-6 sm:p-8 lg:p-10">
+            <div className="p-4 sm:p-8 lg:p-10">
               <div className="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-10">
                 {/* Large Dignified Founder Portrait */}
                 <figure className="shrink-0 flex flex-col items-center">
@@ -422,7 +422,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 1: वैयक्तिक परिचय, बालपण आणि शिक्षण */}
           <section
             id="founder-bio"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 01</p>
@@ -479,7 +479,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 2: दिनांकवार ऐतिहासिक वाटचाल आणि महत्त्वाचे टप्पे (Timeline) */}
           <section
             id="founder-timeline"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 02 · 1950 ते 2026</p>
@@ -514,7 +514,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 3: वैचारिक भूमिका आणि तत्त्वज्ञान */}
           <section
             id="founder-ideology"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-2">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 03</p>
@@ -582,7 +582,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 4: भाषणे आणि प्रबोधन शैली */}
           <section
             id="founder-speeches"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 04</p>
@@ -615,7 +615,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 5: संबंधित राजकीय व सामाजिक घटना */}
           <section
             id="founder-events"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 05</p>
@@ -650,7 +650,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 6: पुरुषोत्तम खेडेकर यांची ग्रंथसंपदा */}
           <section
             id="founder-books"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 lg:p-10 space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
           >
             <div className="border-b border-[#EFE3D2] pb-4 space-y-2">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 06 · साहित्य व प्रबोधन</p>

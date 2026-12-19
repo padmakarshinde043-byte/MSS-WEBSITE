@@ -93,11 +93,11 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   return (
     <div className="bg-[#FFFBF5] text-[#0F172A]">
       {/* 1. Dynamic Split-Screen Hero Section */}
-      <section className="mss-theme-hero py-8 sm:py-12 lg:py-14 px-4 sm:px-6 border-b border-[#E7DFD4]">
+      <section className="mss-theme-hero py-5 sm:py-12 lg:py-14 px-2.5 sm:px-6 border-b border-[#E7DFD4]">
         <div className="max-w-[1240px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
             {/* Left Column: Registration Badge, Bold Marathi Title, CTAs & Animated Counters */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs sm:text-[13px] font-bold">
                 <ShieldCheck className="w-4 h-4 text-[#EA580C] shrink-0" />
                 <span>नोंदणीकृत सामाजिक संघटना · क्र. {ORG_DETAILS.registrationShort}</span>
@@ -140,8 +140,8 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               </div>
 
               {/* Animated Number Counters Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
-                <div className="bg-white border border-[#E7DFD4] rounded-xl px-3.5 py-3.5 text-center shadow-[0_4px_16px_-10px_rgba(15,23,42,0.12)]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 pt-2 sm:pt-3">
+                <div className="bg-white border border-[#E7DFD4] rounded-xl px-2.5 sm:px-3.5 py-2.5 sm:py-3.5 text-center shadow-[0_4px_16px_-10px_rgba(15,23,42,0.12)]">
                   <strong className="block text-2xl sm:text-[26px] font-extrabold text-[#0F172A] leading-none">
                     <AnimatedCounter target={34} suffix="+" />
                   </strong>
@@ -150,7 +150,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   </span>
                 </div>
 
-                <div className="bg-white border border-[#E7DFD4] rounded-xl px-3.5 py-3.5 text-center shadow-[0_4px_16px_-10px_rgba(15,23,42,0.12)]">
+                <div className="bg-white border border-[#E7DFD4] rounded-xl px-2.5 sm:px-3.5 py-2.5 sm:py-3.5 text-center shadow-[0_4px_16px_-10px_rgba(15,23,42,0.12)]">
                   <strong className="block text-2xl sm:text-[26px] font-extrabold text-[#EA580C] leading-none">
                     <AnimatedCounter target={350} suffix="+" />
                   </strong>
@@ -159,7 +159,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   </span>
                 </div>
 
-                <div className="bg-white border border-[#E7DFD4] rounded-xl px-3.5 py-3.5 text-center shadow-[0_4px_16px_-10px_rgba(15,23,42,0.12)]">
+                <div className="bg-white border border-[#E7DFD4] rounded-xl px-2.5 sm:px-3.5 py-2.5 sm:py-3.5 text-center shadow-[0_4px_16px_-10px_rgba(15,23,42,0.12)]">
                   <strong className="block text-2xl sm:text-[26px] font-extrabold text-[#0F172A] leading-none">
                     <AnimatedCounter target={34} />
                   </strong>
@@ -175,7 +175,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   title="नोंदणीकृत अधिकृत सदस्य यादी पहा"
-                  className="bg-[#0F172A] hover:bg-[#1E293B] text-white rounded-xl px-3.5 py-3.5 text-center shadow-md transition-colors cursor-pointer group"
+                  className="bg-[#0F172A] hover:bg-[#1E293B] text-white rounded-xl px-2.5 sm:px-3.5 py-2.5 sm:py-3.5 text-center shadow-md transition-colors cursor-pointer group"
                 >
                   <strong className="block text-2xl sm:text-[26px] font-extrabold text-[#FDBA74] leading-none group-hover:scale-105 transition-transform">
                     {typeof registeredMembersCount === 'number' ? (
@@ -202,7 +202,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               >
                 <div className="h-1.5 w-full bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#0F172A]" />
 
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <span className="text-xs font-bold text-[#C2410C] tracking-wide">
                       संस्थापक नेतृत्व · मराठा सेवा संघ
@@ -281,7 +281,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       </section>
 
       {/* 2. Quick Actions Ribbon */}
-      <section className="bg-white py-4 sm:py-5 px-4 sm:px-6 border-b border-[#E7DFD4]">
+      <section className="bg-white py-3 sm:py-5 px-2.5 sm:px-6 border-b border-[#E7DFD4]">
         <div className="max-w-[1240px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="text-xs font-semibold text-[#C2410C] block tracking-wide">
@@ -337,13 +337,13 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       <LatestUpdatesCarousel banners={latestBanners || []} setFullScreenPhoto={setFullScreenPhoto} />
 
       {/* 4. Core Interactive Portal Hubs */}
-      <section className="py-10 sm:py-14 max-w-[1240px] mx-auto px-4 sm:px-6">
-        <RevealOnScroll className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-3">
+      <section className="py-6 sm:py-14 max-w-[1240px] mx-auto px-2.5 sm:px-6">
+        <RevealOnScroll className="mb-4 sm:mb-6 flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-3">
           <div>
             <span className="text-xs sm:text-sm tracking-wide font-semibold text-[#C2410C]">
               डिजिटल सेवा केंद्र
             </span>
-            <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-0.5">
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] mt-0.5">
               प्रमुख सेवा व व्यासपीठ दालन
             </h2>
           </div>
@@ -351,16 +351,16 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             महाराष्ट्रातील सर्व 34 जिल्हे, 350+ तालुके व 34 विशेष कक्षांतील सभासद आणि पदाधिकाऱ्यांसाठी सर्व सेवा एकाच छताखाली उपलब्ध आहेत.
           </p>
         </RevealOnScroll>
-        <MarathaSectionDivider className="mb-7" />
+        <MarathaSectionDivider className="mb-5 sm:mb-7" />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           <RevealOnScroll delayMs={0}>
             <div
               onClick={() => {
                 setCurrentTab('membership');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
+              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-4 sm:p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
             >
               <div>
                 <div className="w-11 h-11 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mb-4 group-hover:bg-[#EA580C] group-hover:text-white transition-colors">
@@ -386,7 +386,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 setCurrentTab('office_bearers');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
+              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-4 sm:p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
             >
               <div>
                 <div className="w-11 h-11 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mb-4 group-hover:bg-[#EA580C] group-hover:text-white transition-colors">
@@ -412,7 +412,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 setCurrentTab('about');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
+              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-4 sm:p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
             >
               <div>
                 <div className="w-11 h-11 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mb-4 group-hover:bg-[#EA580C] group-hover:text-white transition-colors">
@@ -438,7 +438,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 setCurrentTab('sambhaji_brigade');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
+              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-4 sm:p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
             >
               <div>
                 <div className="w-11 h-11 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mb-4 group-hover:bg-[#EA580C] group-hover:text-white transition-colors">
@@ -476,9 +476,9 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       <MobileAppSection />
 
       {/* 6. Core Mandate & Panchasutri */}
-      <section className="bg-[#F8F2E8] py-12 sm:py-14 border-t border-[#E7DFD4]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <section className="bg-[#F8F2E8] py-7 sm:py-14 border-t border-[#E7DFD4]">
+        <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
             <RevealOnScroll className="lg:col-span-5 space-y-4">
               <span className="text-xs sm:text-sm tracking-wide font-semibold text-[#C2410C]">
                 आमचे ध्येय, पंचसूत्री व कार्यप्रणाली
@@ -529,7 +529,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 },
               ].map((item, idx) => (
                 <RevealOnScroll key={item.num} delayMs={idx * 60}>
-                  <div className="h-full bg-white border border-[#E7DFD4] p-5 rounded-2xl shadow-[0_4px_16px_-10px_rgba(15,23,42,0.1)] hover:border-[#EA580C]/50 transition-colors">
+                  <div className="h-full bg-white border border-[#E7DFD4] p-3.5 sm:p-5 rounded-2xl shadow-[0_4px_16px_-10px_rgba(15,23,42,0.1)] hover:border-[#EA580C]/50 transition-colors">
                     <div className="w-9 h-9 rounded-lg bg-[#FFF7ED] text-[#EA580C] border border-[#FED7AA] flex items-center justify-center font-bold mb-3 text-sm font-mono">
                       {item.num}
                     </div>
@@ -643,7 +643,7 @@ function LatestUpdatesCarousel({
   );
 
   return (
-    <section className="py-8 sm:py-10 max-w-[1240px] mx-auto px-4 sm:px-6">
+    <section className="py-5 sm:py-10 max-w-[1240px] mx-auto px-2.5 sm:px-6">
       <div className="mb-3 flex items-center justify-between">
         <div>
           <span className="text-xs sm:text-sm tracking-wide font-semibold text-[#C2410C]">
@@ -675,7 +675,7 @@ function LatestUpdatesCarousel({
           else if (distance < -minSwipeDistance) prevBanner();
         }}
       >
-        <div className="px-4 sm:px-6 py-3.5 bg-[#FFFBF5] border-b border-[#E7DFD4] space-y-1">
+        <div className="px-3 sm:px-6 py-2.5 sm:py-3.5 bg-[#FFFBF5] border-b border-[#E7DFD4] space-y-1">
           <span className="text-xs sm:text-sm font-semibold text-[#C2410C]">
             ताज्या घडामोडी · {toEnglishDigits(current.date)}
           </span>
@@ -751,7 +751,7 @@ function LatestUpdatesCarousel({
         </div>
 
         {(hasSummary || activeBanners.length > 1) && (
-          <div className="px-4 sm:px-6 py-3 bg-[#FFFBF5] border-t border-[#E7DFD4] space-y-2.5">
+          <div className="px-3 sm:px-6 py-2.5 sm:py-3 bg-[#FFFBF5] border-t border-[#E7DFD4] space-y-2.5">
             {hasSummary && (
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                 {toEnglishDigits(current.summary)}

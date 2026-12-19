@@ -1670,15 +1670,15 @@ export async function mysqlRecordOrReadVisit(incrementVisit: boolean): Promise<{
 
   return withMysqlTransaction(async (conn) => {
     const [rows] = await conn.query<RowDataPacket[]>(
-      "SELECT * FROM `site_stats` WHERE `stat_key` = 'visits' FOR UPDATE"
+      "SELECT * FROM `site_stats` WHERE `stat_key` = 'visits_v2' FOR UPDATE"
     );
 
-    let dbTotal = 5155;
+    let dbTotal = 0;
     let dbToday = 0;
     let dbDate = '';
 
     if (rows.length) {
-      dbTotal = Math.max(Number(rows[0].total_count || 5155), 5155);
+      dbTotal = Math.max(Number(rows[0].total_count || 0), 0);
       dbToday = Math.max(Number(rows[0].today_count || 0), 0);
       dbDate = String(rows[0].last_date || '');
     }
@@ -1689,13 +1689,13 @@ export async function mysqlRecordOrReadVisit(incrementVisit: boolean): Promise<{
       lastDate: dbDate,
       todayDateStr,
       incrementVisit,
-      minBaseline: 5155,
+      minBaseline: 0,
     });
 
     if (next.shouldPersist) {
       await conn.execute(
         `INSERT INTO \`site_stats\` (stat_key, total_count, today_count, last_date, last_updated)
-         VALUES ('visits', ?, ?, ?, ?)
+         VALUES ('visits_v2', ?, ?, ?, ?)
          ON DUPLICATE KEY UPDATE
            total_count = VALUES(total_count),
            today_count = VALUES(today_count),
@@ -2087,12 +2087,12 @@ export async function mysqlGetSiteStatsRaw(): Promise<Record<string, any> | null
   await ensureMysqlSchema();
   const pool = getMysqlPool();
   const [rows] = await pool.query<RowDataPacket[]>(
-    "SELECT * FROM `site_stats` WHERE `stat_key` = 'visits' LIMIT 1"
+    "SELECT * FROM `site_stats` WHERE `stat_key` = 'visits_v2' LIMIT 1"
   );
   if (!rows.length) return null;
   const r = rows[0];
   return {
-    total: Number(r.total_count || 5155),
+    total: Number(r.total_count || 0),
     today: Number(r.today_count || 0),
     lastDate: String(r.last_date || ''),
     lastUpdated: String(r.last_updated || ''),

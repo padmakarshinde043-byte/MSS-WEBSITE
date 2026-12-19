@@ -25,8 +25,8 @@ export const PageNavigationBar: React.FC<PageNavigationBarProps> = ({
       aria-label="मागील व पुढील पान नेव्हिगेशन"
       className="bg-[#FFFBF5] border-t border-[#E7DFD4] text-[#0F172A]"
     >
-      <div className="max-w-[1240px] mx-auto px-3 sm:px-6 py-4">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 items-stretch">
+      <div className="max-w-[1240px] mx-auto px-2 sm:px-6 py-3 sm:py-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-4 items-stretch">
           <button
             type="button"
             onMouseEnter={() => onPrefetchTab?.(prev.id)}
@@ -34,10 +34,10 @@ export const PageNavigationBar: React.FC<PageNavigationBarProps> = ({
             onTouchStart={() => onPrefetchTab?.(prev.id)}
             onClick={() => handleSelect(prev.id)}
             aria-label={`मागील पान: ${prev.label}`}
-            className="bg-white hover:border-[#EA580C]/60 border border-[#E7DFD4] shadow-2xs hover:shadow-sm group min-h-[54px] w-full flex items-center justify-start gap-2.5 sm:gap-3 px-3 sm:px-4 py-2.5 rounded-xl text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+            className="bg-white hover:border-[#EA580C]/60 border border-[#E7DFD4] shadow-2xs hover:shadow-sm group min-h-[48px] sm:min-h-[54px] w-full flex items-center justify-start gap-2 sm:gap-3 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
           >
             <span
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#FFFBF5] border border-[#E7DFD4] group-hover:bg-[#FFF7ED] group-hover:border-[#FED7AA] flex items-center justify-center shrink-0 transition-colors duration-150"
+              className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg bg-[#FFFBF5] border border-[#E7DFD4] group-hover:bg-[#FFF7ED] group-hover:border-[#FED7AA] flex items-center justify-center shrink-0 transition-colors duration-150"
               aria-hidden="true"
             >
               <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600 group-hover:text-[#EA580C] transition-transform duration-150 group-hover:-translate-x-0.5" />
@@ -59,7 +59,7 @@ export const PageNavigationBar: React.FC<PageNavigationBarProps> = ({
             onTouchStart={() => onPrefetchTab?.(next.id)}
             onClick={() => handleSelect(next.id)}
             aria-label={`पुढील पान: ${next.label}`}
-            className="bg-white hover:border-[#EA580C]/60 border border-[#E7DFD4] shadow-2xs hover:shadow-sm group min-h-[54px] w-full flex items-center justify-end gap-2.5 sm:gap-3 px-3 sm:px-4 py-2.5 rounded-xl text-right transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
+            className="bg-white hover:border-[#EA580C]/60 border border-[#E7DFD4] shadow-2xs hover:shadow-sm group min-h-[48px] sm:min-h-[54px] w-full flex items-center justify-end gap-2 sm:gap-3 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-right transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
           >
             <span className="min-w-0 flex-1 flex flex-col items-end">
               <span className="text-[11px] sm:text-xs font-semibold text-[#C2410C] leading-tight whitespace-nowrap">

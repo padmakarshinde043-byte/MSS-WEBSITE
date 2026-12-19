@@ -113,10 +113,10 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
   };
 
   return (
-    <div className="bg-[#FFFBF5] text-[#0F172A] min-h-[75vh] py-6 sm:py-10 px-4 sm:px-6">
-      <div className="max-w-[1240px] mx-auto space-y-6">
+    <div className="bg-[#FFFBF5] text-[#0F172A] min-h-[75vh] py-4 sm:py-10 px-2.5 sm:px-6">
+      <div className="max-w-[1240px] mx-auto space-y-4 sm:space-y-6">
         {/* Page Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E7DFD4] pb-5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 border-b border-[#E7DFD4] pb-3.5 sm:pb-5">
           <div>
             <span className="text-xs sm:text-sm font-semibold text-[#C2410C] tracking-wide">
               मराठा सेवा संघ · अधिकृत संपर्क निर्देशिका

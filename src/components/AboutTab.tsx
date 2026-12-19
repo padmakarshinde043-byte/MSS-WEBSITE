@@ -57,7 +57,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({ setCurrentTab }) => {
   return (
     <div className="mss-theme-canvas pt-4 pb-10 text-[#0F172A]">
       {/* Page Header */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-5">
+      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 mb-4 sm:mb-5">
         <div className="pb-3">
           <h1 className="font-serifDevanagari text-xl sm:text-2xl md:text-3xl font-extrabold text-[#0F172A]">
             आमच्याबद्दल — मराठा सेवा संघ महाराष्ट्र राज्य
@@ -66,7 +66,7 @@ export const AboutTab: React.FC<AboutTabProps> = ({ setCurrentTab }) => {
         <MarathaSectionDivider />
       </div>
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8 sm:space-y-10">
+      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 space-y-6 sm:space-y-10">
         {/* भाग 1: स्थापना, इतिहास, नोंदणी व पंचसूत्री */}
         <section className="mss-heritage-card rounded-2xl p-5 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

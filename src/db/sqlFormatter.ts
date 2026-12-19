@@ -333,8 +333,8 @@ export function generateFullSqlDump(
         'site_stats',
         ['stat_key', 'total_count', 'today_count', 'last_date', 'last_updated'],
         [
-          'visits',
-          Number(data.siteStats.total || 5155),
+          'visits_v2',
+          Number(data.siteStats.total || 0),
           Number(data.siteStats.today || 0),
           String(data.siteStats.lastDate || ''),
           String(data.siteStats.lastUpdated || exportedAtIso),

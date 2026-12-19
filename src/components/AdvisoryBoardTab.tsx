@@ -115,7 +115,7 @@ export const AdvisoryBoardTab: React.FC = () => {
   return (
     <div className="mss-theme-canvas pt-4 pb-10 text-[#0F172A]">
       {/* Page Header */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-4">
+      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 mb-3 sm:mb-4">
         <div className="border-b border-[#E7E5E4] pb-3">
           <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">
             मार्गदर्शन व कायदेशीर सल्ला
@@ -126,9 +126,9 @@ export const AdvisoryBoardTab: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8">
+      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 space-y-5 sm:space-y-8">
         {/* 1. कायदेविषयक सल्लागार */}
-        <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E7E5E4] shadow-xs">
+        <section className="bg-white p-3.5 sm:p-8 rounded-2xl border border-[#E7E5E4] shadow-xs">
           <div className="pb-4 mb-6 border-b border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-lg bg-[#0F172A] text-[#F5D38E] flex items-center justify-center shrink-0">
@@ -160,7 +160,7 @@ export const AdvisoryBoardTab: React.FC = () => {
         </section>
 
         {/* 2. राज्य सल्लागार */}
-        <section className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E7E5E4] shadow-xs">
+        <section className="bg-white p-3.5 sm:p-8 rounded-2xl border border-[#E7E5E4] shadow-xs">
           <div className="pb-4 mb-6 border-b border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-lg bg-[#FDFBF7] text-[#B45309] flex items-center justify-center shrink-0">

@@ -931,8 +931,8 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
   };
 
   return (
-    <div className="bg-[#FDFBF7] pt-3 pb-10 text-[#0F172A]">
-      <div className="max-w-[1000px] mx-auto px-4">
+    <div className="bg-[#FDFBF7] pt-3 pb-8 text-[#0F172A]">
+      <div className="max-w-[1000px] mx-auto px-2.5 sm:px-4">
         {/* Institutional Page Masthead & Standard Portal Navigation Tabs */}
         <div className="bg-white border border-[#E7E5E4] border-t-4 border-t-[#4A0E0E] rounded-lg mb-4 overflow-hidden shadow-sm">
           <div className="px-4 py-3 sm:px-6 sm:py-3.5">
@@ -1032,7 +1032,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
             </span>
           </div>
 
-          <div className="p-5 sm:p-6 bg-[#FDFBF7]/75">
+          <div className="p-3.5 sm:p-6 bg-[#FDFBF7]/75">
             <div className="flex flex-col gap-3">
               <p className="text-sm sm:text-base text-[#0F172A] font-bold leading-relaxed">
                 आपला 10 अंकी मोबाईल नंबर, सदस्य क्रमांक किंवा अर्ज संदर्भ क्रमांक खालील रकान्यात प्रविष्ट करा:
@@ -1336,7 +1336,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
             </h3>
           </div>
 
-          <div className="p-5 sm:p-6 bg-[#FDFBF7]/75">
+          <div className="p-3.5 sm:p-6 bg-[#FDFBF7]/75">
             <div className="flex flex-col gap-3">
               <p className="text-sm sm:text-base text-[#0F172A] font-bold leading-relaxed">
                 आपला नोंदणीकृत 10 अंकी मोबाईल नंबर आणि अचूक ई-मेल आयडी खालील रकान्यात प्रविष्ट करा:
@@ -1438,7 +1438,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           )}
 
           {/* Section 1: Personal Details & Passport Photo Upload with Live Preview */}
-          <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 space-y-4 shadow-sm">
+          <div className="bg-white rounded-lg border border-[#E7E5E4] p-3.5 sm:p-6 space-y-4 shadow-sm">
             <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A] pb-2.5 border-b border-[#EFE3D4]">
               1. वैयक्तिक माहिती व पासपोर्ट फोटो
             </h2>
@@ -1821,7 +1821,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           </div>
 
           {/* Section 2: Educational & Professional Qualifications */}
-          <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 space-y-4 shadow-sm">
+          <div className="bg-white rounded-lg border border-[#E7E5E4] p-3.5 sm:p-6 space-y-4 shadow-sm">
             <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A] pb-2.5 border-b border-[#EFE3D4]">
               2. शैक्षणिक व व्यावसायिक माहिती
             </h2>
@@ -1896,7 +1896,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           </div>
 
           {/* Section 3: Membership Fee & Consolidated Official Support Notice */}
-          <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 space-y-4 shadow-sm">
+          <div className="bg-white rounded-lg border border-[#E7E5E4] p-3.5 sm:p-6 space-y-4 shadow-sm">
             <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A] pb-2.5 border-b border-[#EFE3D4]">
               3. सदस्यत्व शुल्क तपशील व पेमेंट सूचना
             </h2>
@@ -2026,7 +2026,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           )}
 
           {/* Submit Button Section */}
-          <div className="bg-white rounded-lg border border-[#E7E5E4] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div className="bg-white rounded-lg border border-[#E7E5E4] p-3.5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
             <div className="text-sm sm:text-base text-[#334155] max-w-md space-y-1.5 leading-relaxed">
               {formAlert && (
                 <div className="text-sm font-semibold text-[#B45309] bg-[#FDF2EE] p-2.5 rounded-md border border-[#D97706]/30 flex items-center gap-1.5">
@@ -2162,7 +2162,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               </div>
 
               {/* Checkout Summary & Payment Action */}
-              <div className="p-5 sm:p-6 space-y-4">
+              <div className="p-3.5 sm:p-6 space-y-4">
                 {razorpayError && (
                   <div className="p-3 bg-[#FDF2EE] border border-[#D97706]/30 text-[#B45309] text-sm rounded-md flex items-center justify-between gap-2 font-medium">
                     <span>{razorpayError}</span>

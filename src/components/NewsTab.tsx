@@ -72,7 +72,7 @@ export const NewsTab: React.FC<NewsTabProps> = ({
   return (
     <div className="bg-[#FDFBF7] pt-4 pb-10 sm:pt-5 sm:pb-12 text-[#0F172A]">
       {/* Page Header */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-5">
+      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 mb-4 sm:mb-5">
         <div className="border-b border-[#E7E5E4] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">
@@ -113,7 +113,7 @@ export const NewsTab: React.FC<NewsTabProps> = ({
       </div>
 
       {/* Main Content */}
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-8">
+      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 space-y-5 sm:space-y-8">
         <section className="bg-white p-5 sm:p-7 rounded-2xl border border-[#E7E5E4] shadow-xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E7E5E4]">
             <div>

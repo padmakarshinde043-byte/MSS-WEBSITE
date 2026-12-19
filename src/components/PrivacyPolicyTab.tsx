@@ -3,10 +3,10 @@ import { ShieldCheck, Lock, Copyright, Mail, AlertCircle } from 'lucide-react';
 
 export const PrivacyPolicyTab: React.FC = () => {
   return (
-    <div className="bg-[#FDFBF7] py-6 sm:py-10 text-[#0F172A]">
-      <div className="max-w-[1040px] mx-auto px-4 sm:px-6 space-y-6 animate-fadeIn">
+    <div className="bg-[#FDFBF7] py-4 sm:py-10 text-[#0F172A]">
+      <div className="max-w-[1040px] mx-auto px-2.5 sm:px-6 space-y-4 sm:space-y-6 animate-fadeIn">
         {/* Title Header */}
-        <div className="bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 shadow-xs space-y-3">
+        <div className="bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 shadow-xs space-y-3">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl bg-[#FDFBF7] flex items-center justify-center text-[#B45309] shrink-0">
               <ShieldCheck className="w-7 h-7" />
@@ -25,7 +25,7 @@ export const PrivacyPolicyTab: React.FC = () => {
           </p>
         </div>
 
-        <div className="bg-white border border-[#E7E5E4] rounded-2xl p-6 sm:p-8 shadow-xs space-y-6 text-[#334155] text-sm sm:text-base leading-relaxed">
+        <div className="bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 shadow-xs space-y-5 sm:space-y-6 text-[#334155] text-sm sm:text-base leading-relaxed">
           <p className="font-medium">
             मराठा सेवा संघ महाराष्ट्र राज्य (<a href="https://marathasewasangh.org" className="text-[#B45309] underline font-semibold">https://marathasewasangh.org</a>) या अधिकृत पोर्टल आणि मोबाईल ॲपवर आपले स्वागत आहे. आपल्या वैयक्तिक माहितीच्या सुरक्षिततेचा आणि डिजिटल साहित्याच्या अधिकारांचा आम्ही पूर्ण आदर करतो.
           </p>

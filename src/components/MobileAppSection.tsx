@@ -78,7 +78,7 @@ export const MobileAppSection: React.FC = () => {
   return (
     <section
       id="mobile-app-download"
-      className="py-12 sm:py-16 px-4 sm:px-6 bg-[#0F172A] text-white relative overflow-hidden"
+      className="py-8 sm:py-16 px-2.5 sm:px-6 bg-[#0F172A] text-white relative overflow-hidden"
     >
       {/* Subtle architectural saffron ambient accent */}
       <div
@@ -91,7 +91,7 @@ export const MobileAppSection: React.FC = () => {
       />
 
       <div className="max-w-[1240px] mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
           {/* Left Column: Copy, 4 Key Features, Store Buttons & QR Code */}
           <RevealOnScroll className="lg:col-span-7 space-y-6">
             <div>
@@ -107,11 +107,11 @@ export const MobileAppSection: React.FC = () => {
             </div>
 
             {/* 4 Key App Features */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
               {APP_FEATURES.map(({ Icon, title, description }) => (
                 <div
                   key={title}
-                  className="bg-[#1E293B] border border-slate-700/80 rounded-xl p-4 hover:border-[#EA580C]/60 transition-colors"
+                  className="bg-[#1E293B] border border-slate-700/80 rounded-xl p-3 sm:p-4 hover:border-[#EA580C]/60 transition-colors"
                 >
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 rounded-lg bg-[#EA580C]/15 text-[#FB923C] flex items-center justify-center shrink-0">

@@ -1270,7 +1270,9 @@ export interface VisitorStats {
   lastUpdated?: string;
 }
 
-const VISITOR_STORAGE_KEY = 'mhs_real_visit_count_v6';
+const VISITOR_STORAGE_KEY = 'mhs_real_visit_count_v7';
+const VISITOR_SESSION_SYNC_KEY = 'mhs_visit_synced_date_v7';
+const VISITOR_CACHE_TTL_MS = 10 * 60 * 1000;
 
 export function getTodayISTString(now: Date = new Date()): string {
   const istOffset = 5.5 * 60 * 60 * 1000;
@@ -1299,28 +1301,55 @@ export async function getVisitorCountsOncePerSession(): Promise<VisitorStats> {
 
   visitorStatsInFlightDate = today;
   visitorStatsInFlight = (async (): Promise<VisitorStats> => {
-    let cachedTotal = 5155;
+    let cachedTotal = 0;
     let cachedToday = 0;
     let cachedDate = '';
+    let cachedFetchedAt = 0;
 
     const rawStored = safeStorageGet(VISITOR_STORAGE_KEY);
     if (rawStored) {
       try {
         const p = JSON.parse(rawStored);
         if (p && typeof p.total === 'number' && Number.isFinite(p.total)) {
-          cachedTotal = Math.max(p.total, 5155);
+          cachedTotal = Math.max(p.total, 0);
           cachedToday = typeof p.today === 'number' && Number.isFinite(p.today) ? Math.max(p.today, 0) : 0;
           cachedDate = typeof p.date === 'string' ? p.date : (typeof p.lastDate === 'string' ? p.lastDate : '');
+          cachedFetchedAt = typeof p.fetchedAt === 'number' ? p.fetchedAt : 0;
         }
       } catch {}
     }
 
-    // Remove legacy unused key if present
+    // Remove legacy unused keys if present
     try {
       if (typeof localStorage !== 'undefined') {
         localStorage.removeItem('mahasangh_visitor_stats_v1');
+        localStorage.removeItem('mhs_real_visit_count_v6');
+        localStorage.removeItem('mhs_real_visit_count_v5');
       }
     } catch {}
+
+    let alreadySyncedThisSession = false;
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        alreadySyncedThisSession = sessionStorage.getItem(VISITOR_SESSION_SYNC_KEY) === today;
+      }
+    } catch {}
+
+    // Avoid repeated background fetches on the same IST day within the same session or fresh TTL window
+    const cacheIsFresh =
+      cachedDate === today &&
+      cachedToday >= 1 &&
+      cachedTotal >= 1 &&
+      (alreadySyncedThisSession || (cachedFetchedAt > 0 && Date.now() - cachedFetchedAt < VISITOR_CACHE_TTL_MS));
+
+    if (cacheIsFresh) {
+      return {
+        total: cachedTotal,
+        today: cachedToday,
+        lastDate: today,
+        lastUpdated: new Date(cachedFetchedAt || Date.now()).toISOString(),
+      };
+    }
 
     const shouldIncrementVisit = cachedDate !== today;
 
@@ -1331,11 +1360,12 @@ export async function getVisitorCountsOncePerSession(): Promise<VisitorStats> {
           body: JSON.stringify({ increment: shouldIncrementVisit }),
         });
         if (res && typeof res.total === 'number' && typeof res.today === 'number') {
+          const nowMs = Date.now();
           const syncedStats: VisitorStats = {
-            total: res.total,
+            total: Math.max(res.total, 1),
             today: Math.max(res.today, 1),
             lastDate: today,
-            lastUpdated: new Date().toISOString(),
+            lastUpdated: new Date(nowMs).toISOString(),
           };
           safeStorageSet(
             VISITOR_STORAGE_KEY,
@@ -1343,9 +1373,15 @@ export async function getVisitorCountsOncePerSession(): Promise<VisitorStats> {
               total: syncedStats.total,
               today: syncedStats.today,
               date: today,
+              fetchedAt: nowMs,
               lastUpdated: syncedStats.lastUpdated,
             })
           );
+          try {
+            if (typeof sessionStorage !== 'undefined') {
+              sessionStorage.setItem(VISITOR_SESSION_SYNC_KEY, today);
+            }
+          } catch {}
           return syncedStats;
         }
       } catch (err) {
@@ -1359,14 +1395,15 @@ export async function getVisitorCountsOncePerSession(): Promise<VisitorStats> {
       lastDate: cachedDate,
       todayDateStr: today,
       incrementVisit: shouldIncrementVisit,
-      minBaseline: 5155,
+      minBaseline: 0,
     });
 
+    const nowMs = Date.now();
     const localStats: VisitorStats = {
-      total: next.total,
+      total: Math.max(next.total, 1),
       today: Math.max(next.today, 1),
       lastDate: today,
-      lastUpdated: new Date().toISOString(),
+      lastUpdated: new Date(nowMs).toISOString(),
     };
 
     safeStorageSet(
@@ -1375,9 +1412,15 @@ export async function getVisitorCountsOncePerSession(): Promise<VisitorStats> {
         total: localStats.total,
         today: localStats.today,
         date: today,
+        fetchedAt: nowMs,
         lastUpdated: localStats.lastUpdated,
       })
     );
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.setItem(VISITOR_SESSION_SYNC_KEY, today);
+      }
+    } catch {}
 
     return localStats;
   })().finally(() => {

@@ -147,7 +147,7 @@ async function ensureDefaultSeedRows(pool: Pool): Promise<void> {
     );
     await pool.query(
       `INSERT IGNORE INTO \`site_stats\` (stat_key, total_count, today_count, last_date, last_updated)
-       VALUES ('visits', 5155, 0, '', '')`
+       VALUES ('visits_v2', 0, 0, '', '')`
     );
   } catch (err) {
     console.warn('Default seed row notice:', err);
