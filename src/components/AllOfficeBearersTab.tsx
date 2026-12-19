@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, Suspense, lazy } from 'react';
-import { ArrowRight, Award, Crown, MapPin, Phone, Search, Users, X } from 'lucide-react';
+import { ArrowRight, Award, Crown, MapPin, Search, Users, X } from 'lucide-react';
 import { STATIC_OFFICE_BEARER_GROUPS, DirectoryMember } from '../data/officeBearersDirectory';
 import { DEFAULT_AUTHORITATIVE_LEADERS, Leader } from '../data/mahasanghData';
 import { fetchDynamicLeaders } from '../services/rkFirebaseService';
@@ -93,46 +93,40 @@ const RoyalMemberCard: React.FC<RoyalMemberCardProps> = ({
       <div className={`h-[2.5px] w-full ${theme.accentBar}`} />
 
       <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-2">
-        <div className="space-y-1.5">
-          {/* Compact Serial Medallion + Maximum-Size Name in Existing Space */}
-          <div className="flex items-start gap-2">
-            <span
-              className={`w-6 h-6 sm:w-[26px] sm:h-[26px] rounded-full shrink-0 flex items-center justify-center font-mono tabular-nums text-[10px] sm:text-[11px] font-bold mt-0.5 ${theme.badge}`}
-            >
-              {srNo}
-            </span>
-            <h3 className="flex-1 font-serifDevanagari text-[19px] sm:text-[21px] font-extrabold text-[#1E293B] leading-[1.18] tracking-tight min-w-0 break-words">
-              {name}
-            </h3>
-          </div>
+        <div className="space-y-1.5 w-full">
+          {/* Full-Width Extra-Bold Name */}
+          <h3 className="font-serifDevanagari w-full text-[21px] sm:text-[23px] font-black text-[#0F172A] leading-[1.2] tracking-[-0.015em] break-words">
+            {name}
+          </h3>
 
-          {/* Role & Region */}
+          {/* Full-Width Role & Region (larger and clearer, scaled below Name) */}
           {(role || region) && (
-            <div className="pl-8 sm:pl-[34px] space-y-0.5">
+            <div className="w-full space-y-1">
               {role && (
-                <p className={`flex items-start gap-1 text-[11.5px] sm:text-xs font-bold leading-snug ${theme.roleText}`}>
-                  <Award className="w-3.5 h-3.5 text-[#D4A037] shrink-0 mt-0.5" />
-                  <span>{role}</span>
+                <p className={`flex items-start gap-1.5 text-[15.5px] sm:text-[17px] font-bold leading-snug ${theme.roleText}`}>
+                  <Award className="w-4 h-4 text-[#D4A037] shrink-0 mt-0.5" />
+                  <span className="min-w-0 break-words">{role}</span>
                 </p>
               )}
               {region && (
-                <p className="flex items-start gap-1 text-[11.5px] sm:text-xs font-medium text-slate-600 leading-snug">
-                  <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
-                  <span>{region}</span>
+                <p className="flex items-start gap-1.5 text-[14px] sm:text-[15px] font-semibold text-slate-700 leading-snug">
+                  <MapPin className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                  <span className="min-w-0 break-words">{region}</span>
                 </p>
               )}
             </div>
           )}
         </div>
 
-        {/* Plain-Text Mobile Number Footer (NO tel: link) */}
+        {/* Footer: Compact Serial Number on Left + Plain-Text Digits Only on Right (NO icon, NO label) */}
         <div className={`pt-1.5 border-t ${theme.footerBorder} flex items-center justify-between gap-2`}>
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500">
-            <Phone className="w-3 h-3 text-[#C5922E] shrink-0" />
-            <span>मोबाईल</span>
+          <span
+            className={`w-6 h-6 rounded-full shrink-0 flex items-center justify-center font-mono tabular-nums text-[11px] font-bold ${theme.badge}`}
+          >
+            {srNo}
           </span>
           <span
-            className={`font-mono tabular-nums text-xs sm:text-[13px] font-bold px-2.5 py-0.5 rounded-md border allow-copy select-text ${theme.phoneBg}`}
+            className={`font-mono tabular-nums text-[14px] sm:text-[15px] font-extrabold tracking-wide px-2.5 py-0.5 rounded-md border allow-copy select-text ${theme.phoneBg}`}
           >
             {phone || '-'}
           </span>
