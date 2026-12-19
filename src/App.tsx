@@ -4,7 +4,6 @@ import { Footer } from './components/Footer';
 import { PageNavigationBar } from './components/PageNavigationBar';
 import { HomeTab } from './components/HomeTab';
 import { OfflineIndicator } from './components/PWAInstallButton';
-import { AppAnnouncementBar } from './components/AppAnnouncementBar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 
 const loadAboutTab = () => import('./components/AboutTab');
@@ -795,23 +794,11 @@ export function App() {
             ? 'central'
             : 'national';
 
-  const handleGoToAppDownload = () => {
-    if (currentTab !== 'home') {
-      navigateToTab('home');
-      window.setTimeout(() => {
-        document.getElementById('mobile-app-download')?.scrollIntoView({ behavior: 'smooth' });
-      }, 150);
-    } else {
-      document.getElementById('mobile-app-download')?.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   // =========================================================================
   // Public Website View
   // =========================================================================
   return (
     <div className="min-h-screen flex flex-col mss-theme-canvas text-[#0F172A]">
-      <AppAnnouncementBar onDownloadClick={handleGoToAppDownload} />
       <Header
         currentTab={currentTab}
         setCurrentTab={navigateToTab}
