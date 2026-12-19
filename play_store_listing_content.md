@@ -7,9 +7,9 @@
 ## 1. App Basic Info (अ‍ॅपची मूलभूत माहिती)
 * **App Name (अ‍ॅपचे नाव):** मराठा सेवा संघ महाराष्ट्र राज्य
 * **Short Launcher Label:** मराठा सेवा संघ
-* **Package Name (Application ID):** `in.marathasevasangh.app`
-* **Hosted Live Website URL:** `https://padmakarshinde043-byte.github.io/MSS-WEBSITE/`
-* **Privacy Policy URL:** `https://padmakarshinde043-byte.github.io/MSS-WEBSITE/privacy-policy`
+* **Package Name (Application ID):** `org.marathasewasangh.twa`
+* **Hosted Live Website URL:** `https://marathasewasangh.org/`
+* **Privacy Policy URL:** `https://marathasewasangh.org/privacy-policy.html`
 * **Target Android SDK:** API 35 (Android 15 — Google Play 2025/2026 साठी पूर्णपणे सुसंगत)
 * **Min Android SDK:** API 24 (Android 7.0+)
 * **Category (वर्ग):** Social / News & Magazines

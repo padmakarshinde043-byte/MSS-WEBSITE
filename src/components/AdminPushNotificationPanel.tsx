@@ -167,7 +167,7 @@ export const AdminPushNotificationPanel: React.FC = () => {
             पुश नोटिफिकेशन कक्ष (Push Notifications)
           </h3>
           <p className="text-xs text-[#607184] mt-0.5">
-            वेबसाईट व Play Store (in.mahasangh.twa) ॲपवरील सर्व नोंदणीकृत मोबाईलवर एका क्लिकवर मोफत नोटिफिकेशन पाठवा.
+            वेबसाईट व Play Store (org.marathasewasangh.twa) ॲपवरील सर्व नोंदणीकृत मोबाईलवर एका क्लिकवर मोफत नोटिफिकेशन पाठवा.
           </p>
         </div>
 

@@ -5,9 +5,9 @@
     ],
     "target": {
       "namespace": "android_app",
-      "package_name": "in.marathasevasangh.app",
+      "package_name": "org.marathasewasangh.twa",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_PLAY_CONSOLE_APP_SIGNING_SHA256_FINGERPRINT"
+        "2B:8C:97:4F:68:70:29:20:43:41:31:0E:CA:F4:0D:20:8C:B1:C9:80:2A:4A:3B:2E:3B:95:1A:64:B3:23:F6:7C"
       ]
     }
   }
