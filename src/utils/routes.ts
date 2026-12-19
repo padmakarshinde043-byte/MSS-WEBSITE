@@ -53,6 +53,14 @@ export const APP_ROUTES: RouteMeta[] = [
     aliases: ['/objectives'],
   },
   {
+    tabId: 'office_bearers',
+    path: '/office-bearers',
+    title: `सर्व पदाधिकारी — ${BASE_TITLE}`,
+    description:
+      'मराठा सेवा संघ राष्ट्रीय, केंद्रीय, राज्यांचे प्रदेशाध्यक्ष, विभागीय अध्यक्ष, जिल्हाध्यक्ष, संभाजी ब्रिगेड, वीर भगतसिंग विद्यार्थी परिषद, डॉ. पंजाबराव देशमुख शिक्षक परिषद व जिजाऊ ब्रिगेड पदाधिकाऱ्यांची अधिकृत निर्देशिका.',
+    aliases: ['/sarva-padadhikari'],
+  },
+  {
     tabId: 'leadership',
     path: '/leadership',
     title: `राज्य कार्यकारिणी — ${BASE_TITLE}`,
@@ -98,7 +106,6 @@ export const APP_ROUTES: RouteMeta[] = [
     title: `जिल्हा पदाधिकारी — ${BASE_TITLE}`,
     description:
       'जिल्हा व तालुका कार्यकारिणी पदाधिकारी यादी आणि मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत स्वाक्षरीयुक्त नियुक्ती पत्रे प्रणाली.',
-    aliases: ['/office-bearers'],
   },
   {
     tabId: 'advisory',

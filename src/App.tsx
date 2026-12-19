@@ -4,16 +4,16 @@ import { Footer } from './components/Footer';
 import { PageNavigationBar } from './components/PageNavigationBar';
 import { HomeTab } from './components/HomeTab';
 import { OfflineIndicator } from './components/PWAInstallButton';
+import { AppAnnouncementBar } from './components/AppAnnouncementBar';
+import { MobileBottomNav } from './components/MobileBottomNav';
 
 const loadAboutTab = () => import('./components/AboutTab');
-const loadLeadershipTab = () => import('./components/LeadershipTab');
-const loadDistrictLeadershipTab = () => import('./components/DistrictLeadershipTab');
+const loadAllOfficeBearersTab = () => import('./components/AllOfficeBearersTab');
 const loadAdvisoryBoardTab = () => import('./components/AdvisoryBoardTab');
 const loadNewsTab = () => import('./components/NewsTab');
 const loadMembershipTab = () => import('./components/MembershipTab');
 const loadContactTab = () => import('./components/ContactTab');
 const loadAdminTab = () => import('./components/AdminTab');
-const loadAppointmentsTab = () => import('./components/AppointmentsTab');
 const loadPrivacyPolicyTab = () => import('./components/PrivacyPolicyTab');
 const loadCenterUpdatePage = () => import('./components/CenterUpdatePage');
 const loadFounderProfileTab = () => import('./components/FounderProfileTab');
@@ -22,14 +22,14 @@ const loadSambhajiBrigadeTab = () => import('./components/SambhajiBrigadeTab');
 const loadJijauBrigadeTab = () => import('./components/JijauBrigadeTab');
 
 const AboutTab = lazy(() => loadAboutTab().then((m) => ({ default: m.AboutTab })));
-const LeadershipTab = lazy(() => loadLeadershipTab().then((m) => ({ default: m.LeadershipTab })));
-const DistrictLeadershipTab = lazy(() => loadDistrictLeadershipTab().then((m) => ({ default: m.DistrictLeadershipTab })));
+const AllOfficeBearersTab = lazy(() =>
+  loadAllOfficeBearersTab().then((m) => ({ default: m.AllOfficeBearersTab }))
+);
 const AdvisoryBoardTab = lazy(() => loadAdvisoryBoardTab().then((m) => ({ default: m.AdvisoryBoardTab })));
 const NewsTab = lazy(() => loadNewsTab().then((m) => ({ default: m.NewsTab })));
 const MembershipTab = lazy(() => loadMembershipTab().then((m) => ({ default: m.MembershipTab })));
 const ContactTab = lazy(() => loadContactTab().then((m) => ({ default: m.ContactTab })));
 const AdminTab = lazy(() => loadAdminTab().then((m) => ({ default: m.AdminTab })));
-const AppointmentsTab = lazy(() => loadAppointmentsTab().then((m) => ({ default: m.AppointmentsTab })));
 const PrivacyPolicyTab = lazy(() => loadPrivacyPolicyTab().then((m) => ({ default: m.PrivacyPolicyTab })));
 const CenterUpdatePage = lazy(() => loadCenterUpdatePage().then((m) => ({ default: m.CenterUpdatePage })));
 const FounderProfileTab = lazy(() => loadFounderProfileTab().then((m) => ({ default: m.FounderProfileTab })));
@@ -45,9 +45,12 @@ const prefetchTabChunk = (tabId: string) => {
     case 'objectives':
       loadAboutTab();
       break;
+    case 'office_bearers':
     case 'leadership':
     case 'division_leadership':
-      loadLeadershipTab();
+    case 'district_leadership':
+    case 'appointments':
+      loadAllOfficeBearersTab();
       break;
     case 'sambhaji_brigade':
       loadSambhajiBrigadeTab();
@@ -55,14 +58,8 @@ const prefetchTabChunk = (tabId: string) => {
     case 'women_leadership':
       loadJijauBrigadeTab();
       break;
-    case 'district_leadership':
-      loadDistrictLeadershipTab();
-      break;
     case 'advisory':
       loadAdvisoryBoardTab();
-      break;
-    case 'appointments':
-      loadAppointmentsTab();
       break;
     case 'news':
       loadNewsTab();
@@ -780,11 +777,41 @@ export function App() {
     );
   }
 
+  const isOfficeBearersView =
+    currentTab === 'office_bearers' ||
+    currentTab === 'leadership' ||
+    currentTab === 'division_leadership' ||
+    currentTab === 'district_leadership' ||
+    currentTab === 'appointments';
+
+  const officeBearersInitialSection =
+    currentTab === 'division_leadership'
+      ? 'divisional'
+      : currentTab === 'district_leadership'
+        ? 'district_presidents'
+        : currentTab === 'appointments'
+          ? 'district_officials'
+          : currentTab === 'leadership'
+            ? 'central'
+            : 'national';
+
+  const handleGoToAppDownload = () => {
+    if (currentTab !== 'home') {
+      navigateToTab('home');
+      window.setTimeout(() => {
+        document.getElementById('mobile-app-download')?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    } else {
+      document.getElementById('mobile-app-download')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   // =========================================================================
-  // Public Website View (Header without Admin link, Footer without Admin link)
+  // Public Website View
   // =========================================================================
   return (
-    <div className="min-h-screen flex flex-col mss-theme-canvas text-[#351410]">
+    <div className="min-h-screen flex flex-col mss-theme-canvas text-[#0F172A]">
+      <AppAnnouncementBar onDownloadClick={handleGoToAppDownload} />
       <Header
         currentTab={currentTab}
         setCurrentTab={navigateToTab}
@@ -810,9 +837,17 @@ export function App() {
               <AboutTab setCurrentTab={navigateToTab} />
             </div>
           )}
-          {(visitedTabs.leadership || currentTab === 'leadership') && (
-            <div className={currentTab === 'leadership' ? 'block mhs-tab-enter' : 'hidden'}>
-              <LeadershipTab mode="state" setCurrentTab={navigateToTab} />
+          {(visitedTabs.office_bearers ||
+            visitedTabs.leadership ||
+            visitedTabs.division_leadership ||
+            visitedTabs.district_leadership ||
+            visitedTabs.appointments ||
+            isOfficeBearersView) && (
+            <div className={isOfficeBearersView ? 'block mhs-tab-enter' : 'hidden'}>
+              <AllOfficeBearersTab
+                initialSection={officeBearersInitialSection}
+                setCurrentTab={navigateToTab}
+              />
             </div>
           )}
           {(visitedTabs.sambhaji_brigade || currentTab === 'sambhaji_brigade') && (
@@ -825,24 +860,9 @@ export function App() {
               <JijauBrigadeTab setCurrentTab={navigateToTab} />
             </div>
           )}
-          {(visitedTabs.division_leadership || currentTab === 'division_leadership') && (
-            <div className={currentTab === 'division_leadership' ? 'block mhs-tab-enter' : 'hidden'}>
-              <LeadershipTab mode="division" setCurrentTab={navigateToTab} />
-            </div>
-          )}
-          {(visitedTabs.district_leadership || currentTab === 'district_leadership') && (
-            <div className={currentTab === 'district_leadership' ? 'block mhs-tab-enter' : 'hidden'}>
-              <DistrictLeadershipTab setCurrentTab={navigateToTab} />
-            </div>
-          )}
           {(visitedTabs.advisory || currentTab === 'advisory') && (
             <div className={currentTab === 'advisory' ? 'block mhs-tab-enter' : 'hidden'}>
               <AdvisoryBoardTab />
-            </div>
-          )}
-          {(visitedTabs.appointments || currentTab === 'appointments') && (
-            <div className={currentTab === 'appointments' ? 'block mhs-tab-enter' : 'hidden'}>
-              <AppointmentsTab />
             </div>
           )}
           {(visitedTabs.news || currentTab === 'news') && (
@@ -902,6 +922,11 @@ export function App() {
         onPrefetchTab={prefetchTabChunk}
       />
       <Footer setCurrentTab={navigateToTab} />
+      <MobileBottomNav
+        currentTab={currentTab}
+        onNavigate={navigateToTab}
+        onPrefetchTab={prefetchTabChunk}
+      />
       <OfflineIndicator />
     </div>
   );

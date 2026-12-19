@@ -1,11 +1,28 @@
 import React, { useState, useEffect } from 'react';
-import { Eye, Users } from 'lucide-react';
+import { Eye, MapPin, ShieldCheck, Users } from 'lucide-react';
 import { ORG_DETAILS } from '../data/mahasanghData';
-import { getVisitorCountsOncePerSession, getTodayISTString, getMsUntilNextISTMidnight, VisitorStats } from '../firebase';
+import {
+  getVisitorCountsOncePerSession,
+  getTodayISTString,
+  getMsUntilNextISTMidnight,
+  VisitorStats,
+} from '../firebase';
+import { resolvePublicUrl } from '../utils/publicUrl';
 
 interface FooterProps {
   setCurrentTab?: (tab: string) => void;
 }
+
+const FOOTER_LINKS = [
+  { id: 'home', label: 'मुख्यपृष्ठ' },
+  { id: 'about', label: 'आमच्याबद्दल' },
+  { id: 'founder_profile', label: 'संस्थापक' },
+  { id: 'office_bearers', label: 'सर्व पदाधिकारी' },
+  { id: 'news', label: 'बातम्या' },
+  { id: 'membership', label: 'सदस्यत्व नोंदणी' },
+  { id: 'contact', label: 'संपर्क' },
+  { id: 'privacy', label: 'Privacy Policy' },
+] as const;
 
 export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
   const [visitorStats, setVisitorStats] = useState<VisitorStats>(() => {
@@ -19,7 +36,10 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
         const parsed = JSON.parse(raw);
         if (typeof parsed.total === 'number') {
           return {
-            today: parsed.date === todayStr && typeof parsed.today === 'number' ? Math.max(parsed.today, 1) : 1,
+            today:
+              parsed.date === todayStr && typeof parsed.today === 'number'
+                ? Math.max(parsed.today, 1)
+                : 1,
             total: parsed.total,
           };
         }
@@ -104,65 +124,111 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
     };
   }, []);
 
+  const navigate = (tabId: string) => {
+    if (setCurrentTab) {
+      setCurrentTab(tabId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <footer className="bg-white border-t border-[#E7E5E4] text-[#0F172A] text-xs">
-      {/* Subtle Top Warm Saffron Hairline */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#D97706]/25 via-[#D97706] to-[#F97316]/40" />
+    <footer className="bg-[#0F172A] text-slate-200 border-t border-slate-800 pb-20 lg:pb-0">
+      {/* Royal Saffron Top Line */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#C2410C]" />
 
-      <div className="py-5">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-3">
-          {/* Authorized Copyright Line */}
-          <div className="text-center md:text-left text-[#0F172A] text-xs sm:text-sm font-bold">
-            © 2026 {ORG_DETAILS.name}. सर्व हक्क राखीव.
-          </div>
-
-          {/* Technical Assistance & Web Creation Credit */}
-          <div className="text-center text-[#475569] text-[11px] sm:text-xs font-medium">
-            तांत्रिक सहाय्य व वेब निर्मिती:{' '}
-            <span className="text-[#0F172A] font-bold">
-              श्री. पदमाकर चंद्रकांत शिंदे
-            </span>
-          </div>
-
-          {/* Clean Light-Mode Visitor Counter */}
-          <div className="flex items-center gap-2.5 bg-[#FDFBF7] px-3 py-1.5 rounded-lg border border-[#E7E5E4] text-[11px] sm:text-xs">
-            <div className="flex items-center gap-1.5 text-[#475569] font-semibold">
-              <Eye className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-              <span>आजच्या भेटी:</span>
-              <span className="font-mono tabular-nums text-[#0F172A] font-bold">
-                {visitorStats.today.toLocaleString('en-IN')}
-              </span>
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+          {/* Organization Identity */}
+          <div className="md:col-span-5 space-y-3">
+            <div className="flex items-center gap-3">
+              <img
+                src={resolvePublicUrl('/mss-logo.svg')}
+                alt="मराठा सेवा संघ अधिकृत मानचिन्ह"
+                width="44"
+                height="44"
+                className="w-11 h-11 rounded-xl bg-[#F8D200] border border-[#EA580C] object-contain shrink-0"
+              />
+              <div>
+                <p className="font-serifDevanagari text-lg font-extrabold text-white leading-tight">
+                  {ORG_DETAILS.name}
+                </p>
+                <p className="text-xs text-[#FDBA74] font-semibold mt-0.5">
+                  स्थापना 1 सप्टेंबर 1990 · अकोला
+                </p>
+              </div>
             </div>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
+              शिक्षण सत्ता, अर्थसत्ता, धर्मसत्ता, राजसत्ता व प्रचार-प्रसार माध्यम सत्ता या पंचसूत्रीद्वारे व 34 कक्षांच्या माध्यमातून बहुजन हिताय - बहुजन सुखाय कार्य करणारी नोंदणीकृत सामाजिक संघटना.
+            </p>
+            <div className="flex items-start gap-2 text-xs text-slate-300 pt-1">
+              <ShieldCheck className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+              <span>नोंदणी क्र. {ORG_DETAILS.registrationShort}</span>
+            </div>
+            <div className="flex items-start gap-2 text-xs text-slate-300">
+              <MapPin className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+              <span>सिव्हिल लाईन्स परिसर, मुख्यालय अकोला, महाराष्ट्र - 444001</span>
+            </div>
+          </div>
 
-            <span className="text-[#CBD5E1]">|</span>
+          {/* Quick Navigation */}
+          <div className="md:col-span-4">
+            <h3 className="text-sm font-bold text-white mb-3">महत्त्वाची पाने</h3>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm">
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.id}>
+                  <button
+                    type="button"
+                    onClick={() => navigate(link.id)}
+                    className="text-slate-300 hover:text-[#FDBA74] transition-colors cursor-pointer text-left"
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div className="flex items-center gap-1.5 text-[#475569] font-semibold">
-              <Users className="w-3.5 h-3.5 text-[#B45309] shrink-0" />
-              <span>एकूण भेटी:</span>
-              <span className="font-mono tabular-nums text-[#B45309] font-bold">
-                {visitorStats.total.toLocaleString('en-IN')}
-              </span>
+          {/* Live Visitor Counters */}
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="text-sm font-bold text-white">पोर्टल आकडेवारी</h3>
+            <div className="bg-[#1E293B] border border-slate-700/80 rounded-xl p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                <span className="flex items-center gap-1.5 text-slate-300 font-medium">
+                  <Eye className="w-4 h-4 text-[#F97316] shrink-0" />
+                  आजच्या भेटी
+                </span>
+                <span className="font-mono tabular-nums font-bold text-white">
+                  {visitorStats.today.toLocaleString('en-IN')}
+                </span>
+              </div>
+              <div className="h-px bg-slate-700" />
+              <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                <span className="flex items-center gap-1.5 text-slate-300 font-medium">
+                  <Users className="w-4 h-4 text-[#F97316] shrink-0" />
+                  एकूण भेटी
+                </span>
+                <span className="font-mono tabular-nums font-bold text-[#FDBA74]">
+                  {visitorStats.total.toLocaleString('en-IN')}
+                </span>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Non-Government Entity Disclaimer & Privacy Policy Link */}
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mt-3 pt-3 border-t border-[#F1EFEA] text-[11px] text-[#64748B] leading-snug flex flex-col md:flex-row items-center justify-between gap-2">
-          <p className="text-center md:text-left font-normal">
-            <strong className="text-[#334155]">Disclaimer:</strong> हे संकेतस्थळ कोणत्याही शासकीय संस्थेचे किंवा महाराष्ट्र शासनाचे प्रतिनिधित्व करत नसून हे नोंदणीकृत सामाजिक संघटनेचे (मराठा सेवा संघ महाराष्ट्र राज्य) माहिती पोर्टल आहे.
+        {/* Bottom Copyright & Disclaimer */}
+        <div className="pt-6 space-y-2.5 text-xs text-slate-400">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-2">
+            <p className="text-slate-200 font-semibold text-center md:text-left">
+              © 2026 {ORG_DETAILS.name}. सर्व हक्क राखीव.
+            </p>
+            <p className="text-center md:text-right">
+              तांत्रिक सहाय्य व वेब निर्मिती:{' '}
+              <span className="text-white font-semibold">श्री. पदमाकर चंद्रकांत शिंदे</span>
+            </p>
+          </div>
+          <p className="text-[11px] text-slate-400 leading-relaxed text-center md:text-left">
+            <strong className="text-slate-200">Disclaimer:</strong> हे संकेतस्थळ कोणत्याही शासकीय संस्थेचे किंवा महाराष्ट्र शासनाचे प्रतिनिधित्व करत नसून हे नोंदणीकृत सामाजिक संघटनेचे (मराठा सेवा संघ महाराष्ट्र राज्य) अधिकृत माहिती पोर्टल आहे.
           </p>
-          {setCurrentTab && (
-            <button
-              type="button"
-              onClick={() => {
-                setCurrentTab('privacy');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="text-[#B45309] hover:text-[#D97706] underline font-semibold cursor-pointer shrink-0 transition-colors"
-            >
-              Privacy &amp; Disclaimer Policy
-            </button>
-          )}
         </div>
       </div>
     </footer>

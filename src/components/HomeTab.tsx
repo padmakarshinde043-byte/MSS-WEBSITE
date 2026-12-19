@@ -1,15 +1,22 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  ArrowRight, ShieldCheck, Users, School, Award,
-  Layers, Phone, X
+  ArrowRight,
+  ShieldCheck,
+  Users,
+  School,
+  Award,
+  Layers,
+  Smartphone,
+  X,
 } from 'lucide-react';
 import { ORG_DETAILS, NewsItem, LatestBannerItem } from '../data/mahasanghData';
 import { toEnglishDigits } from '../utils/formatters';
-import { AnimatedCounter } from '../utils/animations';
+import { AnimatedCounter, RevealOnScroll, triggerButtonRipple } from '../utils/animations';
 import { optimizeCloudinaryImageUrl } from '../utils/imageOptimize';
 import { useFounderPhoto } from '../utils/founderPhoto';
 import { MarathaSectionDivider } from './MarathaHeritageMotifs';
+import { MobileAppSection } from './MobileAppSection';
 
 interface HomeTabProps {
   setCurrentTab: (tab: string) => void;
@@ -19,9 +26,44 @@ interface HomeTabProps {
   registeredMembersCount?: number | null;
 }
 
-export const HomeTab: React.FC<HomeTabProps> = ({ setCurrentTab, latestBanners, registeredMembersCount }) => {
+export const HomeTab: React.FC<HomeTabProps> = ({
+  setCurrentTab,
+  latestBanners,
+  registeredMembersCount,
+}) => {
   const [fullScreenPhoto, setFullScreenPhoto] = useState<string | null>(null);
   const { photoSrc: founderPhotoSrc } = useFounderPhoto();
+
+  // Interactive subtle 3D tilt state for Founder Profile Card
+  const founderCardRef = useRef<HTMLDivElement | null>(null);
+  const [tiltStyle, setTiltStyle] = useState<React.CSSProperties>({});
+
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = founderCardRef.current;
+    if (!el) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotateY = (x - 0.5) * 7;
+    const rotateX = (0.5 - y) * 7;
+    setTiltStyle({
+      transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(0)`,
+      transition: 'transform 120ms ease-out',
+    });
+  };
+
+  const handleCardMouseLeave = () => {
+    setTiltStyle({
+      transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0)',
+      transition: 'transform 360ms cubic-bezier(0.16, 1, 0.3, 1)',
+    });
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -40,56 +82,90 @@ export const HomeTab: React.FC<HomeTabProps> = ({ setCurrentTab, latestBanners, 
     }
   }, [fullScreenPhoto]);
 
+  const scrollToAppSection = (e: React.MouseEvent<HTMLButtonElement>) => {
+    triggerButtonRipple(e);
+    const el = document.getElementById('mobile-app-download');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
-    <div className="bg-[#FDFBF7] text-[#0F172A]">
-      {/* Hero Section: Soft, Modern Warm Cream/Peach Light Gradient with Bold Slate Typography & Coral-Orange CTA */}
-      <section className="mss-theme-hero py-7 sm:py-10 lg:py-12 px-4 sm:px-6 border-b border-[#EFE3D2]">
+    <div className="bg-[#FFFBF5] text-[#0F172A]">
+      {/* 1. Dynamic Split-Screen Hero Section */}
+      <section className="mss-theme-hero py-8 sm:py-12 lg:py-14 px-4 sm:px-6 border-b border-[#E7DFD4]">
         <div className="max-w-[1240px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-            {/* Left Column: Clean Mission Statement, White Stat Cards & Vibrant Coral-Orange CTA */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Column: Registration Badge, Bold Marathi Title, CTAs & Animated Counters */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-[#B45309] text-xs sm:text-sm font-semibold tracking-wide">
-                <ShieldCheck className="w-4 h-4 text-[#B45309] shrink-0" />
-                <span>नोंदणीकृत सामाजिक संघटना · नोंदणी क्र. {ORG_DETAILS.registrationShort}</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FFF7ED] border border-[#FED7AA] text-[#C2410C] text-xs sm:text-[13px] font-bold">
+                <ShieldCheck className="w-4 h-4 text-[#EA580C] shrink-0" />
+                <span>नोंदणीकृत सामाजिक संघटना · क्र. {ORG_DETAILS.registrationShort}</span>
               </div>
 
-              <h1 className="font-serifDevanagari text-3xl sm:text-4xl md:text-5xl font-extrabold leading-[1.18] tracking-tight text-[#0F172A]">
+              <h1 className="font-serifDevanagari text-[clamp(2.25rem,4.5vw,3.65rem)] font-extrabold leading-[1.15] tracking-tight text-[#0F172A] [text-wrap:balance]">
                 मराठा सेवा संघ
+                <span className="block text-[#EA580C] text-[clamp(1.25rem,2.3vw,1.9rem)] font-bold mt-1">
+                  महाराष्ट्र राज्य · बहुजन हिताय - बहुजन सुखाय
+                </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#334155] leading-relaxed max-w-2xl font-normal">
-                दि. 1 सप्टेंबर 1990 रोजी अकोला येथे स्थापित — शिक्षण सत्ता, अर्थसत्ता, धर्मसत्ता, राजसत्ता व प्रचार-प्रसार माध्यम सत्ता या पंचसूत्रीद्वारे व 34 विशेष कक्षांच्या माध्यमातून बहुजन हिताय - बहुजन सुखाय कार्यरत असलेले राज्यस्तरीय व्यासपीठ.
+              <p className="text-[15px] sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
+                दि. 1 सप्टेंबर 1990 रोजी अकोला येथे स्थापित — शिक्षण सत्ता, अर्थसत्ता, धर्मसत्ता, राजसत्ता व प्रचार-प्रसार माध्यम सत्ता या पंचसूत्रीद्वारे व 34 विशेष कक्षांच्या माध्यमातून कार्यरत राज्यस्तरीय सामाजिक व्यासपीठ.
               </p>
 
-              {/* Clean White Stat Cards + Vibrant Coral-Orange Primary CTA (#F97316) */}
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1 items-stretch">
-                <div className="sm:col-span-7 grid grid-cols-3 gap-2.5">
-                  <div className="bg-white border border-[#EFE3D2] rounded-xl px-2.5 py-3 text-center flex flex-col justify-center shadow-2xs">
-                    <strong className="block text-xl sm:text-2xl md:text-[26px] font-extrabold font-mono tabular-nums text-[#0F172A] leading-none">
-                      <AnimatedCounter target={34} />
-                    </strong>
-                    <span className="text-[11px] sm:text-xs text-[#64748B] font-semibold mt-1.5 leading-tight">
-                      जिल्हा शाखा
-                    </span>
-                  </div>
+              {/* Primary Saffron & Secondary Navy CTAs */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    triggerButtonRipple(e);
+                    setCurrentTab('membership');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="mss-btn-saffron font-bold px-6 py-3 rounded-xl text-sm sm:text-[15px] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                >
+                  <span>सदस्यत्व नोंदणी करा</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
 
-                  <div className="bg-white border border-[#EFE3D2] rounded-xl px-2.5 py-3 text-center flex flex-col justify-center shadow-2xs">
-                    <strong className="block text-xl sm:text-2xl md:text-[26px] font-extrabold font-mono tabular-nums text-[#B45309] leading-none">
-                      <AnimatedCounter target={350} suffix="+" />
-                    </strong>
-                    <span className="text-[11px] sm:text-xs text-[#64748B] font-semibold mt-1.5 leading-tight">
-                      तालुका कार्यकारिणी
-                    </span>
-                  </div>
+                <button
+                  type="button"
+                  onClick={scrollToAppSection}
+                  className="mss-btn-navy font-bold px-5 py-3 rounded-xl text-sm sm:text-[15px] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                >
+                  <Smartphone className="w-4 h-4 text-[#FDBA74]" />
+                  <span>मोबाईल ॲप डाउनलोड करा</span>
+                </button>
+              </div>
 
-                  <div className="bg-white border border-[#EFE3D2] rounded-xl px-2.5 py-3 text-center flex flex-col justify-center shadow-2xs">
-                    <strong className="block text-xl sm:text-2xl md:text-[26px] font-extrabold font-mono tabular-nums text-[#0F172A] leading-none">
-                      <AnimatedCounter target={34} />
-                    </strong>
-                    <span className="text-[11px] sm:text-xs text-[#64748B] font-semibold mt-1.5 leading-tight">
-                      विशेष कक्ष
-                    </span>
-                  </div>
+              {/* Animated Number Counters Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+                <div className="bg-white border border-[#E7DFD4] rounded-xl px-3.5 py-3.5 text-center shadow-[0_4px_16px_-10px_rgba(15,23,42,0.12)]">
+                  <strong className="block text-2xl sm:text-[26px] font-extrabold text-[#0F172A] leading-none">
+                    <AnimatedCounter target={34} suffix="+" />
+                  </strong>
+                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold mt-1.5 block leading-tight">
+                    जिल्हा शाखा
+                  </span>
+                </div>
+
+                <div className="bg-white border border-[#E7DFD4] rounded-xl px-3.5 py-3.5 text-center shadow-[0_4px_16px_-10px_rgba(15,23,42,0.12)]">
+                  <strong className="block text-2xl sm:text-[26px] font-extrabold text-[#EA580C] leading-none">
+                    <AnimatedCounter target={350} suffix="+" />
+                  </strong>
+                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold mt-1.5 block leading-tight">
+                    तालुका कार्यकारिणी
+                  </span>
+                </div>
+
+                <div className="bg-white border border-[#E7DFD4] rounded-xl px-3.5 py-3.5 text-center shadow-[0_4px_16px_-10px_rgba(15,23,42,0.12)]">
+                  <strong className="block text-2xl sm:text-[26px] font-extrabold text-[#0F172A] leading-none">
+                    <AnimatedCounter target={34} />
+                  </strong>
+                  <span className="text-[11px] sm:text-xs text-slate-600 font-semibold mt-1.5 block leading-tight">
+                    विशेष कक्ष
+                  </span>
                 </div>
 
                 <button
@@ -99,55 +175,62 @@ export const HomeTab: React.FC<HomeTabProps> = ({ setCurrentTab, latestBanners, 
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   title="नोंदणीकृत अधिकृत सदस्य यादी पहा"
-                  className="bg-[#F97316] hover:bg-[#EA580C] text-white sm:col-span-5 group px-4 py-3 rounded-xl cursor-pointer flex flex-col items-center justify-center shrink-0 shadow-sm hover:shadow-md transition-all"
+                  className="bg-[#0F172A] hover:bg-[#1E293B] text-white rounded-xl px-3.5 py-3.5 text-center shadow-md transition-colors cursor-pointer group"
                 >
-                  <span className="flex items-center justify-center gap-1.5 text-white/95 text-xs sm:text-[13px] font-bold leading-tight whitespace-nowrap">
-                    <Users className="w-4 h-4 text-white shrink-0" />
-                    <span>नोंदणीकृत अधिकृत सदस्य यादी</span>
-                  </span>
-                  <strong className="block text-2xl sm:text-[28px] font-black font-mono tabular-nums text-white leading-none mt-1.5 group-hover:scale-105 transition-transform">
+                  <strong className="block text-2xl sm:text-[26px] font-extrabold text-[#FDBA74] leading-none group-hover:scale-105 transition-transform">
                     {typeof registeredMembersCount === 'number' ? (
                       <AnimatedCounter target={registeredMembersCount} />
                     ) : (
                       '...'
                     )}
                   </strong>
+                  <span className="text-[11px] sm:text-xs text-slate-200 font-semibold mt-1.5 block leading-tight">
+                    अधिकृत सदस्य
+                  </span>
                 </button>
               </div>
             </div>
 
-            {/* Right Column: Clean Pure White Founder Profile Card */}
+            {/* Right Column: Interactive Hover-Tilt Founder Profile Card */}
             <div className="lg:col-span-5">
-              <div className="bg-white text-[#0F172A] rounded-2xl border border-[#EFE3D2] shadow-[0_10px_28px_-12px_rgba(15,23,42,0.1)] overflow-hidden">
-                {/* Sleek Top Warm Saffron Accent */}
-                <div className="h-1 w-full bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#F97316]" />
+              <div
+                ref={founderCardRef}
+                onMouseMove={handleCardMouseMove}
+                onMouseLeave={handleCardMouseLeave}
+                style={tiltStyle}
+                className="bg-white text-[#0F172A] rounded-2xl border border-[#E7DFD4] shadow-[0_18px_42px_-18px_rgba(15,23,42,0.22)] overflow-hidden will-change-transform"
+              >
+                <div className="h-1.5 w-full bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#0F172A]" />
 
-                <div className="p-5 sm:p-6">
-                  <div className="mb-3.5">
-                    <span className="text-xs font-bold text-[#B45309] tracking-wide">
+                <div className="p-6">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-xs font-bold text-[#C2410C] tracking-wide">
                       संस्थापक नेतृत्व · मराठा सेवा संघ
+                    </span>
+                    <span className="text-[11px] font-mono font-semibold text-slate-500">
+                      EST. 1990
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3.5 mb-4">
-                    <div className="p-[2px] rounded-2xl bg-gradient-to-br from-[#F59E0B] to-[#D97706] shrink-0 shadow-xs">
+                  <div className="flex items-center gap-4 mb-5">
+                    <div className="p-[2.5px] rounded-2xl bg-gradient-to-br from-[#F59E0B] via-[#EA580C] to-[#C2410C] shrink-0 shadow-sm">
                       <img
                         src={founderPhotoSrc}
                         alt={`${ORG_DETAILS.founderPresident.name} — ${ORG_DETAILS.founderPresident.role}, ${ORG_DETAILS.name}`}
                         title={`${ORG_DETAILS.founderPresident.name} — ${ORG_DETAILS.founderPresident.role}, ${ORG_DETAILS.name}`}
-                        width="84"
-                        height="84"
+                        width="88"
+                        height="88"
                         loading="eager"
                         decoding="async"
                         referrerPolicy="no-referrer"
                         {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
                         onClick={() => setFullScreenPhoto(founderPhotoSrc)}
-                        className="w-20 h-20 sm:w-[84px] sm:h-[84px] rounded-[14px] object-cover object-top bg-[#FDFBF7] cursor-pointer hover:scale-[1.03] transition-transform block"
+                        className="w-20 h-20 sm:w-[88px] sm:h-[88px] rounded-[13px] object-cover object-top bg-[#FFFBF5] cursor-pointer hover:scale-[1.03] transition-transform block"
                       />
                     </div>
 
                     <div className="min-w-0">
-                      <span className="text-xs sm:text-sm font-semibold text-[#B45309] block">
+                      <span className="text-xs font-semibold text-[#C2410C] block">
                         {ORG_DETAILS.founderPresident.role}
                       </span>
                       <h2 className="font-serifDevanagari text-lg sm:text-xl font-extrabold text-[#0F172A] leading-tight mt-0.5">
@@ -158,41 +241,37 @@ export const HomeTab: React.FC<HomeTabProps> = ({ setCurrentTab, latestBanners, 
                             setCurrentTab('founder_profile');
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="hover:text-[#D97706] transition-colors"
+                          className="hover:text-[#EA580C] transition-colors"
                         >
                           {ORG_DETAILS.founderPresident.name}
                         </a>
                       </h2>
-                      <p className="text-xs sm:text-sm text-[#64748B] mt-0.5 font-medium">
+                      <p className="text-xs sm:text-sm text-slate-600 mt-0.5 font-medium">
                         {ORG_DETAILS.founderPresident.education}
                       </p>
                     </div>
                   </div>
 
-                  <blockquote className="text-sm sm:text-[15px] text-[#334155] leading-relaxed italic bg-[#FDFBF7] border border-[#F1E8DC] px-4 py-3 rounded-xl mb-4">
+                  {/* Styled Blockquote (clean hairline surface, zero thick left bar) */}
+                  <blockquote className="text-sm sm:text-[15px] text-slate-700 leading-relaxed italic bg-[#FFFBF5] border border-[#E7DFD4] px-4 py-3.5 rounded-xl mb-5">
                     "{ORG_DETAILS.founderPresident.message}"
                   </blockquote>
 
-                  <div className="pt-3 border-t border-[#F1EFEA] flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <a
-                      href={`tel:${ORG_DETAILS.founderPresident.phone}`}
-                      className="bg-[#0F172A] hover:bg-[#1E293B] text-white font-semibold px-3.5 py-2 rounded-lg flex items-center gap-1.5 text-xs sm:text-sm transition-colors"
-                    >
-                      <Phone className="w-3.5 h-3.5 text-[#F59E0B]" />
-                      <span>कार्यालय संपर्क: {ORG_DETAILS.founderPresident.phone}</span>
-                    </a>
-                    <a
-                      href="/founder"
-                      onClick={(e) => {
-                        e.preventDefault();
+                  <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5 text-sm">
+                    <span className="bg-[#0F172A] text-white font-semibold px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-mono tabular-nums allow-copy select-text">
+                      कार्यालय: {ORG_DETAILS.founderPresident.phone}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
                         setCurrentTab('founder_profile');
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="text-[#B45309] hover:text-[#D97706] font-bold text-xs sm:text-sm inline-flex items-center gap-1 transition-colors"
+                      className="text-[#EA580C] hover:text-[#C2410C] font-bold text-xs sm:text-sm inline-flex items-center gap-1 transition-colors cursor-pointer"
                     >
-                      <span>अधिकृत परिचय पहा</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
+                      <span>संपूर्ण परिचय पहा</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
               </div>
@@ -201,11 +280,11 @@ export const HomeTab: React.FC<HomeTabProps> = ({ setCurrentTab, latestBanners, 
         </div>
       </section>
 
-      {/* Quick Action CTAs Bar: Clean Pure White Strip */}
-      <section className="bg-white py-4 sm:py-5 px-4 sm:px-6 border-b border-[#E7E5E4]">
+      {/* 2. Quick Actions Ribbon */}
+      <section className="bg-white py-4 sm:py-5 px-4 sm:px-6 border-b border-[#E7DFD4]">
         <div className="max-w-[1240px] mx-auto flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-semibold text-[#B45309] block tracking-wide">
+            <span className="text-xs font-semibold text-[#C2410C] block tracking-wide">
               मराठा सेवा संघ महाराष्ट्र राज्य सेवा
             </span>
             <span className="text-sm sm:text-base font-serifDevanagari font-bold text-[#0F172A]">
@@ -214,299 +293,307 @@ export const HomeTab: React.FC<HomeTabProps> = ({ setCurrentTab, latestBanners, 
           </div>
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <button
+              type="button"
+              onClick={(e) => {
+                triggerButtonRipple(e);
+                setCurrentTab('office_bearers');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="bg-[#FFF7ED] hover:bg-[#EA580C] text-[#C2410C] hover:text-white font-bold px-4 py-2.5 rounded-xl text-sm border border-[#FED7AA] hover:border-[#EA580C] transition-colors flex items-center gap-2 cursor-pointer"
+            >
+              <Award className="w-4 h-4" />
+              <span>सर्व पदाधिकारी</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                triggerButtonRipple(e);
+                setCurrentTab('news');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="bg-white hover:bg-slate-50 text-[#0F172A] font-semibold px-4 py-2.5 rounded-xl text-sm border border-slate-200 hover:border-slate-300 transition-colors flex items-center gap-2 cursor-pointer"
+            >
+              <span>बातम्या पहा</span>
+              <ArrowRight className="w-4 h-4 text-[#EA580C]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                triggerButtonRipple(e);
+                setCurrentTab('contact');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="bg-white hover:bg-slate-50 text-[#0F172A] font-semibold px-4 py-2.5 rounded-xl text-sm border border-slate-200 hover:border-slate-300 transition-colors cursor-pointer"
+            >
+              संपर्क साधा
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. ताज्या घडामोडी (Latest Updates Banner Carousel) */}
+      <LatestUpdatesCarousel banners={latestBanners || []} setFullScreenPhoto={setFullScreenPhoto} />
+
+      {/* 4. Core Interactive Portal Hubs */}
+      <section className="py-10 sm:py-14 max-w-[1240px] mx-auto px-4 sm:px-6">
+        <RevealOnScroll className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-3">
+          <div>
+            <span className="text-xs sm:text-sm tracking-wide font-semibold text-[#C2410C]">
+              डिजिटल सेवा केंद्र
+            </span>
+            <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] mt-0.5">
+              प्रमुख सेवा व व्यासपीठ दालन
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed">
+            महाराष्ट्रातील सर्व 34 जिल्हे, 350+ तालुके व 34 विशेष कक्षांतील सभासद आणि पदाधिकाऱ्यांसाठी सर्व सेवा एकाच छताखाली उपलब्ध आहेत.
+          </p>
+        </RevealOnScroll>
+        <MarathaSectionDivider className="mb-7" />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <RevealOnScroll delayMs={0}>
+            <div
               onClick={() => {
                 setCurrentTab('membership');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="bg-[#F97316] hover:bg-[#EA580C] text-white font-bold px-5 py-2.5 rounded-xl text-sm sm:text-base flex items-center gap-2 cursor-pointer shadow-xs hover:shadow-sm transition-all"
+              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
             >
-              <span>सदस्यत्व अर्ज करा</span>
-              <ArrowRight className="w-4 h-4 text-white" />
-            </button>
+              <div>
+                <div className="w-11 h-11 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mb-4 group-hover:bg-[#EA580C] group-hover:text-white transition-colors">
+                  <Users className="w-5 h-5" />
+                </div>
+                <h3 className="font-serifDevanagari text-lg font-bold text-[#0F172A] group-hover:text-[#EA580C] transition-colors">
+                  डिजिटल सदस्यत्व नोंदणी
+                </h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                  ऑनलाईन सदस्यत्व अर्ज, लाईव्ह स्थिती तपासणी, अधिकृत सभासद यादी व QR डिजिटल ओळखपत्र (PDF) डाऊनलोड सुविधा.
+                </p>
+              </div>
+              <div className="pt-3 mt-5 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-[#C2410C] group-hover:text-[#EA580C]">
+                <span>ऑनलाईन अर्ज करा</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+          </RevealOnScroll>
 
-            <button
+          <RevealOnScroll delayMs={60}>
+            <div
               onClick={() => {
-                setCurrentTab('appointments');
+                setCurrentTab('office_bearers');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="bg-[#FDFBF7] hover:bg-[#FEF3C7]/60 text-[#0F172A] font-semibold px-4 py-2.5 rounded-xl text-sm sm:text-base border border-[#E7E5E4] hover:border-[#D97706]/50 transition-colors flex items-center gap-2 cursor-pointer"
+              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
             >
-              <Award className="w-4 h-4 text-[#B45309]" />
-              <span>पदाधिकारी</span>
-            </button>
+              <div>
+                <div className="w-11 h-11 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mb-4 group-hover:bg-[#EA580C] group-hover:text-white transition-colors">
+                  <Award className="w-5 h-5" />
+                </div>
+                <h3 className="font-serifDevanagari text-lg font-bold text-[#0F172A] group-hover:text-[#EA580C] transition-colors">
+                  सर्व पदाधिकारी निर्देशिका
+                </h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                  राष्ट्रीय, केंद्रीय, प्रदेशाध्यक्ष, विभागीय अध्यक्ष, जिल्हाध्यक्ष, संभाजी ब्रिगेड, वीर भगतसिंग व शिक्षक परिषद यादी एकाच पानावर.
+                </p>
+              </div>
+              <div className="pt-3 mt-5 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-[#C2410C] group-hover:text-[#EA580C]">
+                <span>यादी पहा</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+          </RevealOnScroll>
 
-            <button
+          <RevealOnScroll delayMs={120}>
+            <div
               onClick={() => {
-                setCurrentTab('news');
+                setCurrentTab('about');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="bg-[#FDFBF7] hover:bg-[#FEF3C7]/60 text-[#0F172A] font-semibold px-4 py-2.5 rounded-xl text-sm sm:text-base border border-[#E7E5E4] hover:border-[#D97706]/50 transition-colors flex items-center gap-2 cursor-pointer"
+              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
             >
-              <span>बातम्या पहा</span>
-              <ArrowRight className="w-4 h-4 text-[#B45309]" />
-            </button>
-          </div>
+              <div>
+                <div className="w-11 h-11 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mb-4 group-hover:bg-[#EA580C] group-hover:text-white transition-colors">
+                  <Layers className="w-5 h-5" />
+                </div>
+                <h3 className="font-serifDevanagari text-lg font-bold text-[#0F172A] group-hover:text-[#EA580C] transition-colors">
+                  34 कक्ष, पंचसूत्री व उद्दिष्टे
+                </h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                  स्थापना इतिहास, पंचसूत्री संकल्पना, घटनेतील 20 अधिकृत उद्दिष्टे आणि सर्व 34 प्रणित कक्षांची सविस्तर माहिती.
+                </p>
+              </div>
+              <div className="pt-3 mt-5 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-[#C2410C] group-hover:text-[#EA580C]">
+                <span>सर्व 34 कक्ष पहा</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+          </RevealOnScroll>
+
+          <RevealOnScroll delayMs={180}>
+            <div
+              onClick={() => {
+                setCurrentTab('sambhaji_brigade');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="mhs-card-interactive h-full bg-white border border-[#E7DFD4] hover:border-[#EA580C]/60 shadow-[0_6px_22px_-12px_rgba(15,23,42,0.1)] hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.18)] group p-6 rounded-2xl cursor-pointer flex flex-col justify-between"
+            >
+              <div>
+                <div className="w-11 h-11 rounded-xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mb-4 group-hover:bg-[#EA580C] group-hover:text-white transition-colors">
+                  <School className="w-5 h-5" />
+                </div>
+                <h3 className="font-serifDevanagari text-lg font-bold text-[#0F172A] group-hover:text-[#EA580C] transition-colors">
+                  संभाजी व जिजाऊ ब्रिगेड
+                </h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
+                  युवा व स्त्री सक्षमीकरण, प्रबोधन चळवळ, इतिहास, प्रमुख उपक्रम आणि संघटनात्मक रचनेची अधिकृत माहिती.
+                </p>
+              </div>
+              <div className="pt-3 mt-5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                <span className="text-[#0F172A] group-hover:text-[#EA580C] inline-flex items-center gap-1">
+                  संभाजी ब्रिगेड
+                </span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setCurrentTab('women_leadership');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="text-[#C2410C] hover:text-white bg-[#FFF7ED] hover:bg-[#EA580C] px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                >
+                  जिजाऊ ब्रिगेड
+                </button>
+              </div>
+            </div>
+          </RevealOnScroll>
         </div>
       </section>
 
-      {/* Section 1.5: ताज्या घडामोडी (Latest Updates Banner Carousel) */}
-      <LatestUpdatesCarousel banners={latestBanners || []} setFullScreenPhoto={setFullScreenPhoto} />
+      {/* 5. Dedicated Mobile App Showcase Section (3D Mockup + Features + Store Buttons + QR Code) */}
+      <MobileAppSection />
 
-      {/* Section 2: Four Core Interactive Portal Hubs (Pure White Cards on Warm Ivory) */}
-      <section className="py-8 sm:py-11 max-w-[1240px] mx-auto px-4 sm:px-6">
-        <div className="mb-5 flex flex-col md:flex-row md:items-end justify-between gap-3">
-          <div>
-            <span className="text-xs sm:text-sm tracking-wide font-semibold text-[#B45309]">
-              मराठा सेवा संघ डिजिटल सेवा केंद्र
-            </span>
-            <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">
-              प्रमुख सेवा व व्यासपीठ दालन
-            </h2>
-          </div>
-          <p className="text-sm sm:text-base text-[#475569] max-w-xl leading-relaxed">
-            महाराष्ट्रातील सर्व 34 जिल्हे, 350+ तालुके व 34 विशेष कक्षांतील सभासद आणि पदाधिकाऱ्यांसाठी मराठा सेवा संघ महाराष्ट्र राज्य यांचे हे संपूर्ण डिजिटल पोर्टल आहे. सदस्यत्व नोंदणी, डिजिटल ओळखपत्र, नियुक्ती पत्रे, पदाधिकारी याद्या व ताज्या घडामोडी एकाच छताखाली उपलब्ध आहेत.
-          </p>
-        </div>
-        <MarathaSectionDivider className="mb-6" />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Hub 1: Membership Registration */}
-          <div
-            onClick={() => {
-              setCurrentTab('membership');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="mhs-card-interactive mhs-stagger-1 bg-white border border-[#E7E5E4] hover:border-[#D97706]/60 shadow-2xs hover:shadow-md group p-5 rounded-xl cursor-pointer flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center mb-3.5 group-hover:bg-[#F97316] group-hover:text-white transition-colors">
-                <Users className="w-5 h-5" />
-              </div>
-              <h3 className="font-serifDevanagari text-lg font-bold text-[#0F172A] group-hover:text-[#D97706] transition-colors">
-                डिजिटल सदस्यत्व नोंदणी
-              </h3>
-              <p className="text-sm sm:text-[15px] text-[#475569] mt-2 leading-relaxed">
-                मराठा सेवा संघ महाराष्ट्र राज्य व 34 कक्षांसाठी सुरक्षित ऑनलाईन सदस्यत्व नोंदणी सुविधा. अर्जाची लाईव्ह स्थिती तपासा, जिल्हा व तालुकानिहाय नोंदणीकृत अधिकृत सभासद यादी पहा आणि मंजुरीनंतर अधिकृत डिजिटल ओळखपत्र (PDF) डाऊनलोड करा.
-              </p>
-            </div>
-            <div className="pt-3 mt-4 border-t border-[#F1EFEA] flex items-center justify-between text-sm font-bold text-[#B45309] group-hover:text-[#F97316]">
-              <span>ऑनलाईन अर्ज करा</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-
-          {/* Hub 2: Official Appointments & Letters */}
-          <div
-            onClick={() => {
-              setCurrentTab('appointments');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="mhs-card-interactive mhs-stagger-2 bg-white border border-[#E7E5E4] hover:border-[#D97706]/60 shadow-2xs hover:shadow-md group p-5 rounded-xl cursor-pointer flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center mb-3.5 group-hover:bg-[#F97316] group-hover:text-white transition-colors">
-                <Award className="w-5 h-5" />
-              </div>
-              <h3 className="font-serifDevanagari text-lg font-bold text-[#0F172A] group-hover:text-[#D97706] transition-colors">
-                पदाधिकारी व नियुक्ती पत्रे
-              </h3>
-              <p className="text-sm sm:text-[15px] text-[#475569] mt-2 leading-relaxed">
-                महाराष्ट्रातील सर्व 34 जिल्हे व 350+ तालुक्यांतील अधिकृत कार्यकारिणी निर्देशिका एका क्लिकवर पहा. कार्यकारिणी संपादन, A4 स्वाक्षरीयुक्त अधिकृत नियुक्ती पत्रे तयार करणे, तसेच लेटरहेड PDF व Excel याद्या डाऊनलोड करण्याची संपूर्ण प्रणाली.
-              </p>
-            </div>
-            <div className="pt-3 mt-4 border-t border-[#F1EFEA] flex items-center justify-between text-sm font-bold text-[#B45309] group-hover:text-[#F97316]">
-              <span>नियुक्ती पत्रे पहा</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-
-          {/* Hub 3: 34 Cells, Panchasutri & Objectives */}
-          <div
-            onClick={() => {
-              setCurrentTab('about');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="mhs-card-interactive mhs-stagger-3 bg-white border border-[#E7E5E4] hover:border-[#D97706]/60 shadow-2xs hover:shadow-md group p-5 rounded-xl cursor-pointer flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center mb-3.5 group-hover:bg-[#F97316] group-hover:text-white transition-colors">
-                <Layers className="w-5 h-5" />
-              </div>
-              <h3 className="font-serifDevanagari text-lg font-bold text-[#0F172A] group-hover:text-[#D97706] transition-colors">
-                34 कक्ष, पंचसूत्री व उद्दिष्टे
-              </h3>
-              <p className="text-sm sm:text-[15px] text-[#475569] mt-2 leading-relaxed">
-                मराठा सेवा संघाचा स्थापना इतिहास, पंचसूत्री व पंचदान संकल्पना, घटनेतील 20 अधिकृत उद्दिष्टे आणि जिजाऊ ब्रिगेड, संभाजी ब्रिगेडसह सर्व 34 प्रणित कक्ष व उपक्रमांची संपूर्ण माहिती एकाच ठिकाणी उपलब्ध आहे.
-              </p>
-            </div>
-            <div className="pt-3 mt-4 border-t border-[#F1EFEA] flex items-center justify-between text-sm font-bold text-[#B45309] group-hover:text-[#F97316]">
-              <span>सर्व 34 कक्ष पहा</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </div>
-
-          {/* Hub 4: State & District Executive Directory */}
-          <div
-            onClick={() => {
-              setCurrentTab('leadership');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="mhs-card-interactive mhs-stagger-4 bg-white border border-[#E7E5E4] hover:border-[#D97706]/60 shadow-2xs hover:shadow-md group p-5 rounded-xl cursor-pointer flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center mb-3.5 group-hover:bg-[#F97316] group-hover:text-white transition-colors">
-                <School className="w-5 h-5" />
-              </div>
-              <h3 className="font-serifDevanagari text-lg font-bold text-[#0F172A] group-hover:text-[#D97706] transition-colors">
-                राज्य व जिल्हा पदाधिकारी
-              </h3>
-              <p className="text-sm sm:text-[15px] text-[#475569] mt-2 leading-relaxed">
-                मराठा सेवा संघ राज्य कार्यकारिणी, महिला आघाडी (जिजाऊ ब्रिगेड), विभागीय कार्यकारिणी, राज्य सल्लागार मंडळ, न्यायदान कक्ष सल्लागार तसेच सर्व 34 जिल्ह्यांचे जिल्हाध्यक्ष व जिल्हा सरचिटणीस यांची संपूर्ण संपर्क निर्देशिका.
-              </p>
-            </div>
-            <div className="pt-3 mt-4 border-t border-[#F1EFEA] flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
-              <span className="text-[#0F172A] group-hover:text-[#D97706] inline-flex items-center gap-1">
-                <span>राज्य पदाधिकारी</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </span>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setCurrentTab('district_leadership');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="text-[#B45309] hover:text-white bg-[#FEF3C7] hover:bg-[#F97316] px-2.5 py-1 rounded-lg inline-flex items-center gap-1 transition-colors cursor-pointer"
-              >
-                <span>जिल्हा पदाधिकारी</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3: Core Mandate & Panchasutri */}
-      <section className="bg-[#F8F4EC] py-9 sm:py-12 border-y border-[#ECE4D6]">
+      {/* 6. Core Mandate & Panchasutri */}
+      <section className="bg-[#F8F2E8] py-12 sm:py-14 border-t border-[#E7DFD4]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
-            <div className="lg:col-span-5 space-y-3.5">
-              <span className="text-xs sm:text-sm tracking-wide font-semibold text-[#B45309]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <RevealOnScroll className="lg:col-span-5 space-y-4">
+              <span className="text-xs sm:text-sm tracking-wide font-semibold text-[#C2410C]">
                 आमचे ध्येय, पंचसूत्री व कार्यप्रणाली
               </span>
-              <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-tight">
+              <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight">
                 बहुजन हिताय - बहुजन सुखाय या तत्त्वावर आधारित वैचारिक लोकचळवळ.
               </h2>
-              <p className="text-sm sm:text-base text-[#334155] leading-relaxed font-normal">
-                दि. 1 सप्टेंबर 1990 रोजी अकोला येथे स्थापन झालेल्या मराठा सेवा संघाने कुणबी, मराठा, पाटील, देशमुख, राजपूत व सर्व बहुजन घटकांच्या सर्वांगीण उन्नतीसाठी व्यापक व दूरदृष्टीचे नियोजन केले आहे. शिक्षण सत्ता, अर्थसत्ता, धर्मसत्ता, राजसत्ता व प्रचार-प्रसार माध्यम सत्ता या पंचसूत्रीच्या पूर्ततेसाठी 34 कक्ष, जिजाऊ जन्मोत्सव, अधिवेशने व प्रबोधन उपक्रमांद्वारे संघटना अविरत कार्यरत आहे.
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                दि. 1 सप्टेंबर 1990 रोजी अकोला येथे स्थापन झालेल्या मराठा सेवा संघाने कुणबी, मराठा, पाटील, देशमुख, राजपूत व सर्व बहुजन घटकांच्या सर्वांगीण उन्नतीसाठी व्यापक व दूरदृष्टीचे नियोजन केले आहे.
               </p>
               <div className="pt-2">
                 <button
-                  onClick={() => {
+                  type="button"
+                  onClick={(e) => {
+                    triggerButtonRipple(e);
                     setCurrentTab('about');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm sm:text-base px-5 py-2.5 rounded-xl inline-flex items-center gap-2 cursor-pointer shadow-xs transition-colors"
+                  className="mss-btn-saffron font-bold text-sm sm:text-base px-5 py-2.5 rounded-xl inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>34 कक्ष, पंचसूत्री व 20 उद्दिष्टे वाचा</span>
                   <ArrowRight className="w-4 h-4 text-white" />
                 </button>
               </div>
-            </div>
+            </RevealOnScroll>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-white border border-[#E7E5E4] p-5 rounded-xl shadow-2xs">
-                <div className="w-9 h-9 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center font-bold mb-3 text-sm font-mono">
-                  01
-                </div>
-                <h3 className="font-serifDevanagari font-bold text-lg text-[#0F172A]">
-                  शिक्षण सत्ता व विद्यार्थी विकास
-                </h3>
-                <p className="text-sm sm:text-[15px] text-[#475569] mt-1.5 leading-relaxed">
-                  राजर्षी शाहू महाराज शिक्षण परिषद, कर्मवीर भाऊराव पाटील वसतिगृह कक्ष, वीर भगतसिंग विद्यार्थी परिषद व स्पर्धा परीक्षा केंद्रांच्या माध्यमातून उच्चशिक्षित युवा पिढी घडविणे.
-                </p>
-              </div>
-
-              <div className="bg-white border border-[#E7E5E4] p-5 rounded-xl shadow-2xs">
-                <div className="w-9 h-9 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center font-bold mb-3 text-sm font-mono">
-                  02
-                </div>
-                <h3 className="font-serifDevanagari font-bold text-lg text-[#0F172A]">
-                  अर्थसत्ता, उद्योग व सहकार
-                </h3>
-                <p className="text-sm sm:text-[15px] text-[#475569] mt-1.5 leading-relaxed">
-                  पद्मश्री डॉ. बी. जी. शिर्के उद्योजक कक्ष, अहिल्यादेवी होळकर अर्थकोष कक्ष, कृषी परिषद व सहकार कक्षाच्या माध्यमातून व्यापार, उद्योग व शेतीपूरक व्यवसायात स्वावलंबी समाज निर्माण करणे.
-                </p>
-              </div>
-
-              <div className="bg-white border border-[#E7E5E4] p-5 rounded-xl shadow-2xs">
-                <div className="w-9 h-9 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center font-bold mb-3 text-sm font-mono">
-                  03
-                </div>
-                <h3 className="font-serifDevanagari font-bold text-lg text-[#0F172A]">
-                  34 कक्ष व सामाजिक सेवा
-                </h3>
-                <p className="text-sm sm:text-[15px] text-[#475569] mt-1.5 leading-relaxed">
-                  जिजाऊ ब्रिगेड, संभाजी ब्रिगेड, न्यायदान कक्ष, वधू-वर सूचक व सामूहिक विवाह कक्ष, व्यसनमुक्ती, आरोग्य कक्ष व संशोधन संस्थांद्वारे सर्वसमावेशक समाजकार्य.
-                </p>
-              </div>
-
-              <div className="bg-white border border-[#E7E5E4] p-5 rounded-xl shadow-2xs">
-                <div className="w-9 h-9 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center font-bold mb-3 text-sm font-mono">
-                  04
-                </div>
-                <h3 className="font-serifDevanagari font-bold text-lg text-[#0F172A]">
-                  साहित्य, प्रबोधन व डिजिटल संघटन
-                </h3>
-                <p className="text-sm sm:text-[15px] text-[#475569] mt-1.5 leading-relaxed">
-                  मराठा मार्ग मुखपत्र, जिजाई प्रकाशन, शिवधर्म दिनदर्शिका, आंतरराष्ट्रीय जिजाऊ जन्मोत्सव सोहळा तसेच ऑनलाईन सदस्यत्व, डिजिटल ओळखपत्रे व नियुक्तीपत्र प्रणालीद्वारे पारदर्शक कारभार.
-                </p>
-              </div>
+              {[
+                {
+                  num: '01',
+                  title: 'शिक्षण सत्ता व विद्यार्थी विकास',
+                  desc: 'राजर्षी शाहू महाराज शिक्षण परिषद, वसतिगृह कक्ष, वीर भगतसिंग विद्यार्थी परिषद व स्पर्धा परीक्षा केंद्रांच्या माध्यमातून उच्चशिक्षित युवा पिढी घडविणे.',
+                },
+                {
+                  num: '02',
+                  title: 'अर्थसत्ता, उद्योग व सहकार',
+                  desc: 'उद्योजक कक्ष, अर्थकोष कक्ष, कृषी परिषद व सहकार कक्षाच्या माध्यमातून व्यापार, उद्योग व शेतीपूरक व्यवसायात स्वावलंबी समाज निर्माण करणे.',
+                },
+                {
+                  num: '03',
+                  title: '34 कक्ष व सामाजिक सेवा',
+                  desc: 'जिजाऊ ब्रिगेड, संभाजी ब्रिगेड, न्यायदान कक्ष, वधू-वर सूचक कक्ष, व्यसनमुक्ती व आरोग्य कक्षांमार्फत सर्वसमावेशक समाजकार्य.',
+                },
+                {
+                  num: '04',
+                  title: 'साहित्य, प्रबोधन व डिजिटल संघटन',
+                  desc: 'मराठा मार्ग मुखपत्र, जिजाई प्रकाशन, आंतरराष्ट्रीय जिजाऊ जन्मोत्सव तसेच ऑनलाईन सदस्यत्व व डिजिटल ओळखपत्रांमार्फत पारदर्शक कारभार.',
+                },
+              ].map((item, idx) => (
+                <RevealOnScroll key={item.num} delayMs={idx * 60}>
+                  <div className="h-full bg-white border border-[#E7DFD4] p-5 rounded-2xl shadow-[0_4px_16px_-10px_rgba(15,23,42,0.1)] hover:border-[#EA580C]/50 transition-colors">
+                    <div className="w-9 h-9 rounded-lg bg-[#FFF7ED] text-[#EA580C] border border-[#FED7AA] flex items-center justify-center font-bold mb-3 text-sm font-mono">
+                      {item.num}
+                    </div>
+                    <h3 className="font-serifDevanagari font-bold text-lg text-[#0F172A]">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </RevealOnScroll>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* Full-Screen Original Size Photo Lightbox Modal */}
-      {fullScreenPhoto && typeof document !== 'undefined' && createPortal(
-        <div
-          className="mhs-modal-enter fixed inset-0 z-[130] bg-slate-950/90 flex items-center justify-center p-2 sm:p-4 select-none"
-          onClick={() => setFullScreenPhoto(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setFullScreenPhoto(null)}
-            className="bg-[#F97316] hover:bg-[#EA580C] text-white fixed top-3 right-3 sm:top-5 sm:right-5 z-[140] flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-xs sm:text-sm cursor-pointer shadow-lg transition-colors"
-            title="CLOSE"
-          >
-            <X className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span>CLOSE</span>
-          </button>
-
+      {fullScreenPhoto && typeof document !== 'undefined' &&
+        createPortal(
           <div
-            className="w-full h-full flex items-center justify-center overflow-auto p-1 sm:p-4"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) {
-                setFullScreenPhoto(null);
-              }
-            }}
+            className="mhs-modal-enter fixed inset-0 z-[130] bg-slate-950/90 flex items-center justify-center p-2 sm:p-4 select-none"
+            onClick={() => setFullScreenPhoto(null)}
           >
-            <img
-              src={fullScreenPhoto}
-              alt="Full Size View"
-              referrerPolicy="no-referrer"
-              className="max-w-[96vw] max-h-[92vh] w-auto h-auto object-contain rounded-lg shadow-2xl mx-auto"
-              onClick={(e) => e.stopPropagation()}
-            />
-          </div>
-        </div>,
-        document.body
-      )}
+            <button
+              type="button"
+              onClick={() => setFullScreenPhoto(null)}
+              className="bg-[#EA580C] hover:bg-[#C2410C] text-white fixed top-3 right-3 sm:top-5 sm:right-5 z-[140] flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-xs sm:text-sm cursor-pointer shadow-lg transition-colors"
+              title="CLOSE"
+            >
+              <X className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span>CLOSE</span>
+            </button>
+
+            <div
+              className="w-full h-full flex items-center justify-center overflow-auto p-1 sm:p-4"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  setFullScreenPhoto(null);
+                }
+              }}
+            >
+              <img
+                src={fullScreenPhoto}
+                alt="Full Size View"
+                referrerPolicy="no-referrer"
+                className="max-w-[96vw] max-h-[92vh] w-auto h-auto object-contain rounded-lg shadow-2xl mx-auto"
+                onClick={(e) => e.stopPropagation()}
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
 
-function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: LatestBannerItem[]; setFullScreenPhoto: (url: string) => void }) {
+function LatestUpdatesCarousel({
+  banners,
+  setFullScreenPhoto,
+}: {
+  banners: LatestBannerItem[];
+  setFullScreenPhoto: (url: string) => void;
+}) {
   const activeBanners = useMemo(() => {
     const parseTime = (item: LatestBannerItem): number => {
       if (item.createdAt) {
@@ -536,29 +623,7 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
 
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
-
   const minSwipeDistance = 50;
-
-  const onTouchStart = (e: React.TouchEvent) => {
-    setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
-  };
-
-  const onTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-    if (isLeftSwipe) {
-      nextBanner();
-    } else if (isRightSwipe) {
-      prevBanner();
-    }
-  };
 
   const nextBanner = () => {
     setCurrentIndex((prev) => (prev + 1) % activeBanners.length);
@@ -573,13 +638,15 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
   const safeIndex = currentIndex < activeBanners.length ? currentIndex : 0;
   const current = activeBanners[safeIndex];
   const imgUrl = current.imageUrl;
-  const hasSummary = Boolean(current.summary && current.summary.trim() && current.summary.trim() !== current.title?.trim());
+  const hasSummary = Boolean(
+    current.summary && current.summary.trim() && current.summary.trim() !== current.title?.trim()
+  );
 
   return (
-    <section className="py-6 sm:py-8 max-w-[1240px] mx-auto px-4 sm:px-6">
+    <section className="py-8 sm:py-10 max-w-[1240px] mx-auto px-4 sm:px-6">
       <div className="mb-3 flex items-center justify-between">
         <div>
-          <span className="text-xs sm:text-sm tracking-wide font-semibold text-[#B45309]">
+          <span className="text-xs sm:text-sm tracking-wide font-semibold text-[#C2410C]">
             अधिकृत प्रसिद्धी व बॅनर्स
           </span>
           <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">
@@ -587,7 +654,7 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
           </h2>
         </div>
         {activeBanners.length > 1 && (
-          <span className="text-xs sm:text-sm font-mono tabular-nums font-bold text-[#475569]">
+          <span className="text-xs sm:text-sm font-mono tabular-nums font-bold text-slate-600">
             {safeIndex + 1} / {activeBanners.length}
           </span>
         )}
@@ -595,17 +662,23 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
       <MarathaSectionDivider className="mb-4" />
 
       <div
-        className="w-full bg-white border border-[#E7E5E4] shadow-2xs rounded-2xl overflow-hidden select-none"
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
+        className="w-full bg-white border border-[#E7DFD4] shadow-[0_8px_24px_-14px_rgba(15,23,42,0.12)] rounded-2xl overflow-hidden select-none"
+        onTouchStart={(e) => {
+          setTouchEnd(null);
+          setTouchStart(e.targetTouches[0].clientX);
+        }}
+        onTouchMove={(e) => setTouchEnd(e.targetTouches[0].clientX)}
+        onTouchEnd={() => {
+          if (!touchStart || !touchEnd) return;
+          const distance = touchStart - touchEnd;
+          if (distance > minSwipeDistance) nextBanner();
+          else if (distance < -minSwipeDistance) prevBanner();
+        }}
       >
-        <div className="px-4 sm:px-6 py-3 sm:py-3.5 bg-[#FDFBF7] border-b border-[#E7E5E4] space-y-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs sm:text-sm font-semibold text-[#B45309]">
-              ताज्या घडामोडी · {toEnglishDigits(current.date)}
-            </span>
-          </div>
+        <div className="px-4 sm:px-6 py-3.5 bg-[#FFFBF5] border-b border-[#E7DFD4] space-y-1">
+          <span className="text-xs sm:text-sm font-semibold text-[#C2410C]">
+            ताज्या घडामोडी · {toEnglishDigits(current.date)}
+          </span>
           {current.title && (
             <h3 className="font-serifDevanagari text-[#0F172A] text-base sm:text-xl font-bold leading-snug">
               {toEnglishDigits(current.title)}
@@ -651,8 +724,11 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
             <>
               <button
                 type="button"
-                onClick={(e) => { e.stopPropagation(); prevBanner(); }}
-                className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 bg-white/95 hover:bg-[#F97316] text-[#0F172A] hover:text-white w-9 h-11 sm:w-10 sm:h-12 rounded-xl flex items-center justify-center shadow-md transition-colors cursor-pointer border border-[#E7E5E4] z-10 font-bold text-xl"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  prevBanner();
+                }}
+                className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 bg-white/95 hover:bg-[#EA580C] text-[#0F172A] hover:text-white w-9 h-11 sm:w-10 sm:h-12 rounded-xl flex items-center justify-center shadow-md transition-colors cursor-pointer border border-slate-200 z-10 font-bold text-xl"
                 aria-label="मागील फोटो"
                 title="मागील फोटो"
               >
@@ -660,8 +736,11 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
               </button>
               <button
                 type="button"
-                onClick={(e) => { e.stopPropagation(); nextBanner(); }}
-                className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 bg-white/95 hover:bg-[#F97316] text-[#0F172A] hover:text-white w-9 h-11 sm:w-10 sm:h-12 rounded-xl flex items-center justify-center shadow-md transition-colors cursor-pointer border border-[#E7E5E4] z-10 font-bold text-xl"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  nextBanner();
+                }}
+                className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 bg-white/95 hover:bg-[#EA580C] text-[#0F172A] hover:text-white w-9 h-11 sm:w-10 sm:h-12 rounded-xl flex items-center justify-center shadow-md transition-colors cursor-pointer border border-slate-200 z-10 font-bold text-xl"
                 aria-label="पुढील फोटो"
                 title="पुढील फोटो"
               >
@@ -672,9 +751,9 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
         </div>
 
         {(hasSummary || activeBanners.length > 1) && (
-          <div className="px-4 sm:px-6 py-3 bg-[#FDFBF7] border-t border-[#E7E5E4] space-y-2.5">
+          <div className="px-4 sm:px-6 py-3 bg-[#FFFBF5] border-t border-[#E7DFD4] space-y-2.5">
             {hasSummary && (
-              <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                 {toEnglishDigits(current.summary)}
               </p>
             )}
@@ -684,7 +763,7 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
                 <button
                   type="button"
                   onClick={prevBanner}
-                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#FEF3C7]/60 border border-[#E7E5E4] text-xs sm:text-sm font-semibold text-[#0F172A] cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#FFF7ED] border border-slate-200 text-xs sm:text-sm font-semibold text-[#0F172A] cursor-pointer transition-colors"
                 >
                   ‹ मागील
                 </button>
@@ -695,12 +774,16 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
                       key={idx}
                       type="button"
                       onClick={() => setCurrentIndex(idx)}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${idx === safeIndex ? 'bg-[#D97706] w-5' : 'bg-[#CBD5E1] hover:bg-[#F59E0B] w-2'}`}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        idx === safeIndex
+                          ? 'bg-[#EA580C] w-5'
+                          : 'bg-slate-300 hover:bg-[#F97316] w-2'
+                      }`}
                       aria-label={`Slide ${idx + 1}`}
                     />
                   ))}
                   {activeBanners.length > 12 && (
-                    <span className="text-xs font-mono text-[#64748B] ml-1">
+                    <span className="text-xs font-mono text-slate-500 ml-1">
                       ({safeIndex + 1}/{activeBanners.length})
                     </span>
                   )}
@@ -709,7 +792,7 @@ function LatestUpdatesCarousel({ banners, setFullScreenPhoto }: { banners: Lates
                 <button
                   type="button"
                   onClick={nextBanner}
-                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#FEF3C7]/60 border border-[#E7E5E4] text-xs sm:text-sm font-semibold text-[#0F172A] cursor-pointer transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-[#FFF7ED] border border-slate-200 text-xs sm:text-sm font-semibold text-[#0F172A] cursor-pointer transition-colors"
                 >
                   पुढील ›
                 </button>

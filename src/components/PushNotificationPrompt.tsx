@@ -233,22 +233,28 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
             ? `नोटिफिकेशन पहा — ${unreadCount} न उघडलेले`
             : 'सर्व नोटिफिकेशन पहा'
         }
-        className={`relative flex items-center justify-center w-8 h-8 min-[390px]:w-9 min-[390px]:h-9 sm:w-10 sm:h-10 rounded-full border transition-all cursor-pointer ${
+        className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
           isOpen
-            ? 'bg-[#FEF3C7] border-[#D97706] text-[#B45309] shadow-xs'
+            ? 'bg-[#FFF7ED] border-[#EA580C] text-[#C2410C] shadow-xs'
             : unreadCount > 0
-              ? 'bg-[#FEF3C7]/70 border-[#F59E0B]/50 text-[#B45309] hover:bg-[#FEF3C7]'
-              : 'bg-[#FDFBF7] border-[#E7E5E4] text-[#334155] hover:border-[#D97706]/50 hover:text-[#0F172A]'
+              ? 'bg-[#FFF7ED] border-[#FDBA74] text-[#EA580C] hover:bg-[#FFEDD5]'
+              : 'bg-white border-slate-200 text-[#1E293B] hover:border-[#EA580C]/50 hover:text-[#EA580C]'
         }`}
       >
+        {unreadCount > 0 && (
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full border-2 border-[#EA580C]/50 animate-ping pointer-events-none"
+          />
+        )}
         {unreadCount > 0 ? (
-          <BellRing className="w-4 h-4 sm:w-5 sm:h-5" />
+          <BellRing className="w-4 h-4 sm:w-5 sm:h-5 mss-bell-active" />
         ) : (
           <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
         )}
 
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F97316] text-white text-[10px] font-black leading-none flex items-center justify-center border-2 border-white shadow-xs">
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#EA580C] text-white text-[10px] font-black leading-none flex items-center justify-center border-2 border-white shadow-xs">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}

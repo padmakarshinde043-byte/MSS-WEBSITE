@@ -1,11 +1,9 @@
-const CACHE_NAME = 'mss-pwa-cache-v6';
+const CACHE_NAME = 'mss-pwa-cache-v7';
 const STATIC_ASSETS = [
-  './',
-  './index.html',
   './mss-logo.svg',
   './mss-letterhead.svg',
-  './images/rajmata-jijau.jpg',
-  './images/chhatrapati-shivaji.jpg',
+  './images/rajmata-jijau-opt.webp',
+  './images/chhatrapati-shivaji-opt.webp',
   './assets/aistudio/images__5__c6222ddd.jpeg',
   './mss-sign.svg',
   './favicon.ico'
@@ -13,86 +11,134 @@ const STATIC_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return Promise.allSettled(STATIC_ASSETS.map((asset) => cache.add(asset)));
-    }).then(() => self.skipWaiting())
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => Promise.allSettled(STATIC_ASSETS.map((asset) => cache.add(asset))))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys.map((key) => {
+            if (key !== CACHE_NAME) {
+              return caches.delete(key);
+            }
+            return Promise.resolve(false);
+          })
+        )
+      )
+      .then(() => self.clients.claim())
   );
 });
 
+function isHtmlResponse(response) {
+  const ct = (response.headers.get('content-type') || '').toLowerCase();
+  return ct.includes('text/html');
+}
+
+function isScriptOrStyleAsset(pathname) {
+  return /\.(js|mjs|css)(\?|$)/i.test(pathname);
+}
+
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
+  const request = event.request;
+  if (request.method !== 'GET') return;
 
-  // Never intercept non-GET requests or non-media backend API routes
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch {
+    return;
+  }
+
+  // Only handle same-origin HTTP(S) requests (plus fonts.gstatic.com)
+  const isSameOrigin = url.origin === self.location.origin;
+  const isGoogleFont = url.origin.includes('fonts.gstatic.com');
+  if (!isSameOrigin && !isGoogleFont) {
+    return;
+  }
+
+  // Never intercept API routes (except immutable media files), manifest, or sw.js itself
   const isImmutableMediaRoute =
-    url.pathname.startsWith('/api/media/file/') && !event.request.headers.get('range');
-  if (event.request.method !== 'GET' || (url.pathname.startsWith('/api/') && !isImmutableMediaRoute)) {
-    return;
-  }
-
-  // Never cache manifest requests
-  if (url.pathname.includes('manifest')) {
-    return;
-  }
-
-  // For images, immutable MySQL media files, and fonts: Cache First
+    url.pathname.startsWith('/api/media/file/') && !request.headers.get('range');
   if (
-    isImmutableMediaRoute ||
-    url.pathname.match(/\.(png|jpg|jpeg|webp|svg|ico|woff|woff2|ttf)$/i) ||
-    url.origin.includes('fonts.gstatic.com')
+    (url.pathname.startsWith('/api/') && !isImmutableMediaRoute) ||
+    url.pathname.includes('manifest') ||
+    url.pathname.endsWith('/sw.js') ||
+    url.pathname === '/sw.js'
   ) {
+    return;
+  }
+
+  // 1. HTML Navigation requests: NETWORK-FIRST so users ALWAYS get the latest index.html
+  // (prevents stale HTML referencing deleted old hashed JS chunks -> infinite spinner!)
+  const isNavigation =
+    request.mode === 'navigate' ||
+    (request.headers.get('accept') || '').includes('text/html');
+
+  if (isSameOrigin && isNavigation) {
     event.respondWith(
-      caches.match(event.request).then((cachedResponse) => {
-        if (cachedResponse) {
-          return cachedResponse;
-        }
-        return fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseClone);
-            });
+      fetch(request, { cache: 'no-store' })
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok && isHtmlResponse(networkResponse)) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone)).catch(() => {});
           }
           return networkResponse;
-        }).catch(() => {
-          return new Response('', { status: 404, statusText: 'Offline Image' });
-        });
-      })
+        })
+        .catch(() =>
+          caches.match('./index.html').then((cached) => cached || caches.match('/'))
+        )
     );
     return;
   }
 
-  // For navigation and App shell: Stale-while-revalidate with offline fallback
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-        }
-        return networkResponse;
-      }).catch(() => {
-        return cachedResponse || caches.match('/');
-      });
+  // 2. Hashed JS/CSS bundles: NEVER return cached HTML fallback for a script/stylesheet.
+  // Use network-first/pass-through and only cache if the Content-Type is genuinely JS/CSS.
+  if (isSameOrigin && isScriptOrStyleAsset(url.pathname)) {
+    event.respondWith(
+      fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok && !isHtmlResponse(networkResponse)) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(request).then((cached) => (cached && !isHtmlResponse(cached) ? cached : Response.error())))
+    );
+    return;
+  }
 
-      return cachedResponse || fetchPromise;
-    })
-  );
+  // 3. Images, immutable media files, and fonts: Cache First (rejecting HTML error responses)
+  if (
+    isImmutableMediaRoute ||
+    url.pathname.match(/\.(png|jpg|jpeg|webp|svg|ico|woff|woff2|ttf)$/i) ||
+    isGoogleFont
+  ) {
+    event.respondWith(
+      caches.match(request).then((cachedResponse) => {
+        if (cachedResponse && !isHtmlResponse(cachedResponse)) {
+          return cachedResponse;
+        }
+        return fetch(request)
+          .then((networkResponse) => {
+            if (networkResponse && networkResponse.ok && !isHtmlResponse(networkResponse)) {
+              const clone = networkResponse.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+            }
+            return networkResponse;
+          })
+          .catch(() => new Response('', { status: 404, statusText: 'Offline Image' }));
+      })
+    );
+    return;
+  }
 });
 
 // =========================================================================

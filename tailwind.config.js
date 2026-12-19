@@ -7,35 +7,46 @@ export default {
   theme: {
     extend: {
       colors: {
+        saffron: {
+          50: '#fff7ed',
+          100: '#ffedd5',
+          200: '#fed7aa',
+          500: '#f97316',
+          600: '#ea580c',
+          700: '#c2410c',
+          800: '#9a3412',
+        },
         navy: {
-          DEFAULT: '#09243f',
-          deep: '#072038',
-          light: '#17366d',
-          soft: '#193568',
+          DEFAULT: '#0f172a',
+          deep: '#0b1220',
+          slate: '#1e293b',
+          light: '#334155',
+          soft: '#1e293b',
         },
         orange: {
-          DEFAULT: '#df6b16',
-          brand: '#ff6b00',
-          vivid: '#ff9f1c',
-          light: '#fff0df',
+          DEFAULT: '#ea580c',
+          brand: '#ea580c',
+          vivid: '#f97316',
+          light: '#fff7ed',
         },
         gold: {
-          DEFAULT: '#efb24b',
-          light: '#f8d39b',
+          DEFAULT: '#d97706',
+          light: '#f59e0b',
         },
         paper: {
-          DEFAULT: '#fbf8f2',
-          alt: '#f0e9de',
-          card: '#f7f9fc',
+          DEFAULT: '#fffbf5',
+          alt: '#f8f2e8',
+          card: '#ffffff',
         },
-        ink: '#102a43',
-        line: '#e7ded1',
+        ink: '#0f172a',
+        line: '#e8dfd3',
       },
       fontFamily: {
-        devanagari: ['"Noto Sans Devanagari"', 'sans-serif'],
-        serifDevanagari: ['"Noto Serif Devanagari"', 'serif'],
-      }
+        devanagari: ['"Noto Sans Devanagari"', '"Poppins"', 'sans-serif'],
+        serifDevanagari: ['"Noto Serif Devanagari"', '"Noto Sans Devanagari"', 'serif'],
+        poppins: ['"Poppins"', '"Noto Sans Devanagari"', 'sans-serif'],
+      },
     },
   },
   plugins: [],
-}
+};

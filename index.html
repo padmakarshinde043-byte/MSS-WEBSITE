@@ -11,7 +11,7 @@
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="मराठा सेवा संघ महाराष्ट्र राज्य" />
-    <meta name="theme-color" content="#FDFBF7" />
+    <meta name="theme-color" content="#0F172A" />
 
     <!-- Open Graph / Social Sharing Metadata -->
     <meta property="og:type" content="website" />
@@ -130,13 +130,13 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Noto+Serif+Devanagari:wght@600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Noto+Serif+Devanagari:wght@600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap"
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Noto+Serif+Devanagari:wght@600;700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Noto+Serif+Devanagari:wght@600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap"
       />
     </noscript>
     <style>
@@ -146,24 +146,24 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        background: #fdfbf7;
+        background: #fffbf5;
         color: #0f172a;
         padding: 24px;
         text-align: center;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: 'Noto Sans Devanagari', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       }
       #mhs-boot-logo {
         width: 72px;
         height: 72px;
-        border-radius: 14px;
-        border: 2px solid #d97706;
+        border-radius: 16px;
+        border: 2px solid #ea580c;
         background: #f8d200;
         object-fit: contain;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
       }
       #mhs-boot-title {
         margin: 14px 0 4px;
-        font-size: 18px;
+        font-size: 19px;
         font-weight: 800;
         color: #0f172a;
       }
@@ -171,12 +171,12 @@
         margin: 0 0 16px;
         font-size: 13px;
         font-weight: 700;
-        color: #b45309;
+        color: #c2410c;
       }
       #mhs-boot-bar {
-        width: 140px;
+        width: 148px;
         height: 4px;
-        background: #f3e8d8;
+        background: #fed7aa;
         border-radius: 9999px;
         overflow: hidden;
       }
@@ -184,9 +184,30 @@
         display: block;
         width: 48%;
         height: 100%;
-        background: linear-gradient(90deg, #d97706, #f97316);
+        background: linear-gradient(90deg, #ea580c, #c2410c);
         border-radius: 9999px;
         animation: mhsBootSlide 0.9s ease-in-out infinite alternate;
+      }
+      #mhs-boot-recover {
+        display: none;
+        margin-top: 18px;
+        max-width: 320px;
+      }
+      #mhs-boot-recover p {
+        margin: 0 0 10px;
+        font-size: 13px;
+        color: #475569;
+        line-height: 1.5;
+      }
+      #mhs-boot-recover button {
+        border: 0;
+        background: #ea580c;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        cursor: pointer;
       }
       .mhs-seo-sr {
         position: absolute;
@@ -205,14 +226,80 @@
       }
     </style>
   </head>
-  <body class="bg-[#FDFBF7] text-[#0F172A] font-devanagari antialiased selection:bg-[#FEF3C7]" oncontextmenu="return false;">
+  <body class="bg-[#FFFBF5] text-[#0F172A] font-devanagari antialiased selection:bg-[#FFEDD5]" oncontextmenu="return false;">
     <div id="root">
       <div id="mhs-boot-shell" aria-label="वेबसाईट लोड होत आहे">
         <img id="mhs-boot-logo" src="%BASE_URL%mss-logo.svg" alt="मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत मानचिन्ह" width="72" height="72" />
         <p id="mhs-boot-title">मराठा सेवा संघ</p>
         <p id="mhs-boot-sub">महाराष्ट्र राज्य</p>
         <div id="mhs-boot-bar"><span></span></div>
+        <div id="mhs-boot-recover">
+          <p>पेज लोड होण्यास विलंब होत आहे. कृपया खालील बटणावर क्लिक करून पुन्हा सुरू करा.</p>
+          <button type="button" id="mhs-boot-retry-btn">पुन्हा लोड करा</button>
+        </div>
       </div>
+      <script>
+        (function () {
+          var KEY = 'mss_boot_auto_retry_v1';
+          function clearSwAndReload(forceReload) {
+            try {
+              var tasks = [];
+              if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+                tasks.push(
+                  navigator.serviceWorker.getRegistrations().then(function (regs) {
+                    return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                  })
+                );
+              }
+              if (window.caches && window.caches.keys) {
+                tasks.push(
+                  window.caches.keys().then(function (keys) {
+                    return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+                  })
+                );
+              }
+              Promise.allSettled(tasks).finally(function () {
+                if (forceReload) {
+                  var sep = location.search ? '&' : '?';
+                  location.replace(location.pathname + location.search + sep + 'refresh=' + Date.now() + location.hash);
+                }
+              });
+            } catch (e) {
+              if (forceReload) location.reload();
+            }
+          }
+          function showRecoverOrAutoRetry() {
+            var shell = document.getElementById('mhs-boot-shell');
+            if (!shell) return;
+            var rec = document.getElementById('mhs-boot-recover');
+            if (rec) rec.style.display = 'block';
+            var btn = document.getElementById('mhs-boot-retry-btn');
+            if (btn) {
+              btn.onclick = function () { clearSwAndReload(true); };
+            }
+            try {
+              if (!window.__MSS_BOOT_STARTED__ && sessionStorage.getItem(KEY) !== '1') {
+                sessionStorage.setItem(KEY, '1');
+                clearSwAndReload(true);
+              }
+            } catch (e) {}
+          }
+          window.addEventListener('error', function (ev) {
+            var msg = String((ev && ev.message) || '');
+            var src = String((ev && ev.target && ev.target.src) || '');
+            if (msg.indexOf('Failed to fetch dynamically imported module') !== -1 || src.indexOf('/assets/') !== -1) {
+              showRecoverOrAutoRetry();
+            }
+          }, true);
+          window.setTimeout(function () {
+            if (document.getElementById('mhs-boot-shell')) {
+              showRecoverOrAutoRetry();
+            } else {
+              try { sessionStorage.removeItem(KEY); } catch (e) {}
+            }
+          }, 6000);
+        })();
+      </script>
       <!-- Pre-hydration semantic overview & crawlable links -->
       <main class="mhs-seo-sr">
         <h1>मराठा सेवा संघ महाराष्ट्र राज्य (Maratha Seva Sangh Maharashtra Rajya)</h1>
@@ -224,6 +311,7 @@
             <li><a href="/">मुख्य पान — मराठा सेवा संघ महाराष्ट्र राज्य</a></li>
             <li><a href="/founder">संस्थापक — युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर</a></li>
             <li><a href="/about">आमच्याबद्दल — स्थापना, पंचसूत्री, 34 कक्ष व 20 उद्दिष्टे</a></li>
+            <li><a href="/office-bearers">सर्व पदाधिकारी — राष्ट्रीय, केंद्रीय, विभागीय व जिल्हा कार्यकारिणी</a></li>
             <li><a href="/leadership">राज्य कार्यकारिणी — मराठा सेवा संघ महाराष्ट्र राज्य</a></li>
             <li><a href="/sambhaji-brigade">संभाजी ब्रिगेड — परिचय, इतिहास आणि कार्यप्रणाली</a></li>
             <li><a href="/women-leadership">जिजाऊ ब्रिगेड — स्त्री सक्षमीकरण, प्रबोधन आणि राज्य कार्यकारिणी</a></li>

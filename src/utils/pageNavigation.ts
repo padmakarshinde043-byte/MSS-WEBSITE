@@ -9,12 +9,9 @@ export const MAIN_NAV_PAGES: readonly NavPageItem[] = [
   { id: 'home', label: 'मुख्यपृष्ठ' },
   { id: 'about', label: 'आमच्याबद्दल' },
   { id: 'founder_profile', label: 'संस्थापक' },
-  { id: 'leadership', label: 'राज्य कार्यकारिणी' },
+  { id: 'office_bearers', label: 'सर्व पदाधिकारी' },
   { id: 'sambhaji_brigade', label: 'संभाजी ब्रिगेड' },
   { id: 'women_leadership', label: 'जिजाऊ ब्रिगेड' },
-  { id: 'division_leadership', label: 'विभाग नेतृत्व' },
-  { id: 'district_leadership', label: 'जिल्हा नेतृत्व' },
-  { id: 'appointments', label: 'जिल्हा पदाधिकारी' },
   { id: 'advisory', label: 'राज्य सल्लागार मंडळ' },
   { id: 'news', label: 'बातम्या' },
   { id: 'membership', label: 'सदस्यत्व नोंदणी' },
@@ -32,17 +29,19 @@ const HOME_PAGE = MAIN_NAV_PAGES[0];
 const ABOUT_PAGE = MAIN_NAV_PAGES[1];
 const CONTACT_PAGE = MAIN_NAV_PAGES[MAIN_NAV_PAGES.length - 1];
 
-/**
- * Resolves the previous and next public navigation pages for any active tab.
- * Uses circular sequence across the 12 main portal pages and sensible neighbors
- * for auxiliary public views (privacy) so users at the bottom of every page
- * can always move directly backward or forward.
- */
 export function getAdjacentPages(currentTab: string): AdjacentPagesResult {
   const normalized = normalizeTabId(currentTab);
+  const effectiveTab =
+    normalized === 'leadership' ||
+    normalized === 'division_leadership' ||
+    normalized === 'district_leadership' ||
+    normalized === 'appointments'
+      ? 'office_bearers'
+      : normalized;
+
   const totalPages = MAIN_NAV_PAGES.length;
 
-  if (normalized === 'privacy') {
+  if (effectiveTab === 'privacy') {
     return {
       prev: CONTACT_PAGE,
       next: HOME_PAGE,
@@ -51,7 +50,7 @@ export function getAdjacentPages(currentTab: string): AdjacentPagesResult {
     };
   }
 
-  const idx = MAIN_NAV_PAGES.findIndex((item) => item.id === normalized);
+  const idx = MAIN_NAV_PAGES.findIndex((item) => item.id === effectiveTab);
   if (idx === -1) {
     return {
       prev: CONTACT_PAGE,

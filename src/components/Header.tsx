@@ -12,6 +12,14 @@ interface HeaderProps {
   onPrefetchTab?: (tabId: string) => void;
 }
 
+const OFFICE_BEARER_ALIAS_TABS = new Set([
+  'office_bearers',
+  'leadership',
+  'division_leadership',
+  'district_leadership',
+  'appointments',
+]);
+
 export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPrefetchTab }) => {
   const scrollNavRef = useRef<HTMLDivElement | null>(null);
   const logoTapCountRef = useRef<number>(0);
@@ -73,14 +81,14 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
   }, [currentTab]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-[#E7E5E4] shadow-[0_2px_10px_-4px_rgba(15,23,42,0.06)]">
-      {/* Sleek Modern Warm Saffron/Amber Top Accent Bar (#D97706) */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#F97316]" />
+    <header className="sticky top-0 z-50 mss-glass-header border-b border-slate-200/80 shadow-[0_4px_20px_-10px_rgba(15,23,42,0.12)]">
+      {/* Royal Saffron to Deep Navy Brand Accent Strip */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#0F172A]" />
 
-      {/* 1. Clean White Header Strip with Subtle Cultural Warmth & Dark Slate Text (#0F172A) */}
-      <div className="bg-white border-b border-[#F1EFEA]">
-        <div className="max-w-[1320px] mx-auto px-2.5 sm:px-5 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3 md:gap-4">
-          {/* Left Side: Rajmata Jijau Portrait + Official Organization Emblem */}
+      {/* Main Identity Row */}
+      <div className="border-b border-slate-200/60">
+        <div className="max-w-[1320px] mx-auto px-2.5 sm:px-5 lg:px-6 py-2 flex items-center justify-between gap-2 sm:gap-3 md:gap-4">
+          {/* Left: Rajmata Jijau circular golden portrait + Official emblem */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <RoyalMedallionPortrait
               src={resolvePublicUrl('/images/rajmata-jijau-opt.webp')}
@@ -96,42 +104,42 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
               className="flex items-center group focus:outline-none shrink-0 touch-manipulation select-none cursor-pointer"
               aria-label="मराठा सेवा संघ महाराष्ट्र राज्य मुख्यपृष्ठ"
             >
-              <div className="p-[2px] rounded-xl bg-[#FEF3C7] border border-[#D97706]/40 shadow-2xs group-hover:scale-[1.03] transition-transform">
+              <div className="p-[2px] rounded-xl bg-[#FFF7ED] border border-[#EA580C]/40 shadow-xs group-hover:scale-[1.04] transition-transform">
                 <img
                   src={resolvePublicUrl('/mss-logo.svg')}
                   alt="मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत मानचिन्ह"
-                  width="56"
-                  height="56"
+                  width="52"
+                  height="52"
                   loading="eager"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
-                  className="w-9 h-9 min-[390px]:w-11 min-[390px]:h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 object-contain rounded-[9px] bg-[#F8D200]"
+                  className="w-9 h-9 min-[390px]:w-10 min-[390px]:h-10 sm:w-12 sm:h-12 object-contain rounded-[9px] bg-[#F8D200]"
                 />
               </div>
             </button>
           </div>
 
-          {/* Center: Crisp Dark Slate Organization Title Lockup */}
+          {/* Center: Bold Trustworthy Organization Lockup */}
           <button
             type="button"
             onClick={() => handleNavClick('home')}
             className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-1 focus:outline-none group cursor-pointer"
           >
-            <span className="text-[10px] min-[390px]:text-xs font-semibold text-[#B45309] tracking-wide leading-tight">
+            <span className="hidden min-[400px]:block text-[10px] sm:text-[11px] font-semibold text-[#C2410C] tracking-wide leading-tight">
               महाराष्ट्र राज्य · स्थापना 1 सप्टेंबर 1990
             </span>
 
-            <span className="block font-serifDevanagari font-extrabold text-[15px] min-[370px]:text-[17px] min-[420px]:text-xl sm:text-2xl md:text-[26px] lg:text-[30px] text-[#0F172A] group-hover:text-[#D97706] transition-colors tracking-tight leading-tight my-0.5">
+            <span className="block font-serifDevanagari font-extrabold text-[15px] min-[370px]:text-[17px] min-[420px]:text-xl sm:text-2xl md:text-[26px] lg:text-[29px] text-[#0F172A] group-hover:text-[#EA580C] transition-colors tracking-tight leading-tight">
               मराठा सेवा संघ महाराष्ट्र राज्य
             </span>
 
-            <span className="hidden min-[390px]:block text-[10px] sm:text-xs text-[#64748B] font-medium tracking-wide leading-tight truncate max-w-full">
+            <span className="hidden sm:block text-[11px] text-slate-600 font-medium tracking-wide leading-tight truncate max-w-full">
               नोंदणी क्र. {ORG_DETAILS.registrationShort} · मुख्यालय: अकोला
             </span>
           </button>
 
-          {/* Right Side: Notification Center + Chhatrapati Shivaji Maharaj Portrait */}
+          {/* Right: Notification Bell + Chhatrapati Shivaji Maharaj Portrait */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <HeaderPushBellButton
               onNavigatePath={(path) => {
@@ -151,60 +159,69 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
         </div>
       </div>
 
-      {/* 2. Clean White Navigation Bar with Dark Slate Links & Warm Saffron Active Accent */}
-      <div className="bg-white">
-        <div className="max-w-[1320px] mx-auto px-2 sm:px-4">
-          {/* Desktop Nav Items */}
-          <nav
-            className="hidden lg:flex flex-nowrap items-center overflow-x-auto no-scrollbar justify-start xl:justify-center gap-1 py-1.5"
-            aria-label="मुख्य नेव्हिगेशन"
+      {/* Navigation Bar: Clean Single-Line Typography on Desktop */}
+      <div className="max-w-[1320px] mx-auto px-2 sm:px-4">
+        <nav
+          className="hidden lg:flex flex-nowrap items-center justify-center gap-1 xl:gap-2 py-1.5 overflow-x-auto no-scrollbar"
+          aria-label="मुख्य नेव्हिगेशन"
+        >
+          {navItems.map((item) => {
+            const isActive =
+              item.id === 'office_bearers'
+                ? OFFICE_BEARER_ALIAS_TABS.has(currentTab)
+                : currentTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onMouseEnter={() => onPrefetchTab?.(item.id)}
+                onFocus={() => onPrefetchTab?.(item.id)}
+                onClick={() => handleNavClick(item.id)}
+                className={`mhs-btn-press relative whitespace-nowrap shrink-0 text-[13px] px-2.5 xl:px-3 py-1.5 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
+                  isActive
+                    ? 'bg-[#FFF7ED] text-[#C2410C] font-bold'
+                    : 'text-[#1E293B] hover:text-[#EA580C] hover:bg-slate-50/80 font-semibold'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0.5 left-2.5 right-2.5 h-[2px] rounded-full bg-[#EA580C]"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Mobile Scrolling Sub-Nav */}
+        <div className="lg:hidden py-1.5">
+          <div
+            ref={scrollNavRef}
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth px-1"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {navItems.map((item) => {
-              const isActive = currentTab === item.id;
+              const isActive =
+                item.id === 'office_bearers'
+                  ? OFFICE_BEARER_ALIAS_TABS.has(currentTab)
+                  : currentTab === item.id;
               return (
                 <button
                   key={item.id}
-                  onMouseEnter={() => onPrefetchTab?.(item.id)}
-                  onFocus={() => onPrefetchTab?.(item.id)}
+                  data-active={isActive ? 'true' : 'false'}
+                  onTouchStart={() => onPrefetchTab?.(item.id)}
                   onClick={() => handleNavClick(item.id)}
-                  className={`mhs-btn-press whitespace-nowrap shrink-0 text-[12.5px] xl:text-[13px] px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
+                  className={`mhs-btn-press shrink-0 text-[13px] px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap border ${
                     isActive
-                      ? 'bg-[#FEF3C7] text-[#B45309] font-bold border border-[#F59E0B]/40'
-                      : 'text-[#334155] hover:text-[#0F172A] hover:bg-[#FDFBF7] font-semibold border border-transparent'
+                      ? 'bg-[#EA580C] text-white font-bold border-[#C2410C]'
+                      : 'text-[#1E293B] bg-white/80 border-slate-200 font-semibold'
                   }`}
                 >
                   {item.label}
                 </button>
               );
             })}
-          </nav>
-
-          {/* Mobile Submenu Scrolling Ribbon */}
-          <div className="lg:hidden py-1.5">
-            <div
-              ref={scrollNavRef}
-              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth px-1"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              {navItems.map((item) => {
-                const isActive = currentTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    data-active={isActive ? 'true' : 'false'}
-                    onTouchStart={() => onPrefetchTab?.(item.id)}
-                    onClick={() => handleNavClick(item.id)}
-                    className={`mhs-btn-press shrink-0 text-sm px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap ${
-                      isActive
-                        ? 'bg-[#FEF3C7] text-[#B45309] font-bold border border-[#F59E0B]/45'
-                        : 'text-[#334155] hover:text-[#0F172A] bg-[#FDFBF7] border border-[#E7E5E4] font-semibold'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
       </div>
