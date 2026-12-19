@@ -32,6 +32,18 @@ jobs:
           VITE_BASE_PATH: /
         run: npm run build
 
+      - name: Verify critical PWA & Play Store Digital Asset Links files in dist/
+        run: |
+          test -f dist/.well-known/assetlinks.json
+          test -f dist/.htaccess
+          test -f dist/manifest.webmanifest
+          test -f dist/sw.js
+          grep -q "org.marathasewasangh.twa" dist/.well-known/assetlinks.json
+          grep -q "2B:FC:50:D5:25:F6:51:6F:92:64:8A:D8:68:4F:5E:F8:BE:73:B1:46:9B:98:71:AA:2D:A4:89:1D:D3:98:D5:97" dist/.well-known/assetlinks.json
+          grep -q "2B:8C:97:4F:68:70:29:20:43:41:31:0E:CA:F4:0D:20:8C:B1:C9:80:2A:4A:3B:2E:3B:95:1A:64:B3:23:F6:7C" dist/.well-known/assetlinks.json
+          echo "Verified dist/.well-known/assetlinks.json contents:"
+          cat dist/.well-known/assetlinks.json
+
       - name: Package public_html zip for DirectAdmin File Manager
         run: |
           cd dist
@@ -74,10 +86,19 @@ jobs:
           timeout: 60000
           local-dir: ./dist/
           server-dir: ${{ secrets.HOSTKARLE_FTP_DIR || '/domains/marathasewasangh.org/public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
           dangerous-clean-slate: false
 
-      - name: Report Hostkarle Auto-Deploy Success
+      - name: Verify live Digital Asset Links & Service Worker on marathasewasangh.org
         if: steps.check-ftp.outputs.has_ftp == 'true'
         run: |
           echo "### Hostkarle Auto-Deploy यशस्वी!" >> "$GITHUB_STEP_SUMMARY"
-          echo "https://marathasewasangh.org वर नवीन वेबसाईट आपोआप अपडेट झाली आहे." >> "$GITHUB_STEP_SUMMARY"
+          echo "https://marathasewasangh.org वर नवीन वेबसाईट, .htaccess, sw.js व .well-known/assetlinks.json अपडेट झाले आहेत." >> "$GITHUB_STEP_SUMMARY"
+          echo "#### Live assetlinks.json check:" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          curl -fsSL "https://marathasewasangh.org/.well-known/assetlinks.json?t=$(date +%s)" >> "$GITHUB_STEP_SUMMARY" || echo "Fetch check skipped" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

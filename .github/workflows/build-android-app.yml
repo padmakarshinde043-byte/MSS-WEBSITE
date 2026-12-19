@@ -6,7 +6,7 @@ on:
       site_url:
         description: 'Live Website URL to load inside the Android App'
         required: false
-        default: 'https://padmakarshinde043-byte.github.io/MSS-WEBSITE/'
+        default: 'https://marathasewasangh.org/'
 
 jobs:
   build-android:
@@ -44,7 +44,7 @@ jobs:
 
       - name: Build Play Store Bundle (.aab) and APK (.apk)
         env:
-          MSS_SITE_URL: ${{ github.event.inputs.site_url || 'https://padmakarshinde043-byte.github.io/MSS-WEBSITE/' }}
+          MSS_SITE_URL: ${{ github.event.inputs.site_url || 'https://marathasewasangh.org/' }}
           SIGNING_STORE_FILE: ${{ steps.keystore.outputs.signed == 'true' && 'release-keystore.jks' || '' }}
           SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           SIGNING_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
