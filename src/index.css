@@ -46,9 +46,15 @@ body {
     linear-gradient(180deg, #ffffff 0%, #fffbf5 65%, #fff6ea 100%);
 }
 
-/* Glassmorphism Sticky Header */
+/* Warm Saffron-Amber Tinted Header for Clear Separation from Body Canvas */
 .mss-glass-header {
-  background-color: rgba(255, 255, 255, 0.88);
+  background-color: #fde8c8;
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 232, 198, 0.97) 0%,
+    rgba(254, 241, 214, 0.96) 50%,
+    rgba(253, 224, 180, 0.97) 100%
+  );
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }

@@ -25,14 +25,14 @@ export const RoyalMedallionPortrait: React.FC<RoyalMedallionPortraitProps> = ({
       className="flex flex-col items-center shrink-0 select-none group"
       title={title}
     >
-      <div className="relative w-11 h-[55px] min-[390px]:w-12 min-[390px]:h-[60px] sm:w-14 sm:h-[70px] md:w-[64px] md:h-[80px] rounded-xl p-[2px] bg-gradient-to-br from-[#FCD34D] via-[#D97706] to-[#B45309] shadow-[0_4px_12px_-3px_rgba(180,83,9,0.34)] transition-transform duration-200 group-hover:scale-[1.03]">
+      <div className="relative w-12 h-[60px] min-[390px]:w-[54px] min-[390px]:h-[66px] sm:w-16 sm:h-[78px] md:w-[72px] md:h-[88px] rounded-xl p-[2px] bg-gradient-to-br from-[#FCD34D] via-[#D97706] to-[#B45309] shadow-[0_4px_12px_-3px_rgba(180,83,9,0.34)] transition-transform duration-200 group-hover:scale-[1.03]">
         <div className="w-full h-full rounded-[10px] overflow-hidden bg-[#FFFBF5] ring-1 ring-white">
           {!imgFailed ? (
             <img
               src={src}
               alt={alt}
-              width="64"
-              height="80"
+              width="72"
+              height="88"
               loading="eager"
               decoding="async"
               referrerPolicy="no-referrer"
@@ -47,7 +47,7 @@ export const RoyalMedallionPortrait: React.FC<RoyalMedallionPortraitProps> = ({
         </div>
       </div>
 
-      <span className="hidden md:block mt-1 text-[11px] font-bold text-slate-700 leading-none whitespace-nowrap">
+      <span className="hidden md:block mt-1 text-[11px] font-bold text-[#0F172A] leading-none whitespace-nowrap">
         {caption}
       </span>
     </div>
