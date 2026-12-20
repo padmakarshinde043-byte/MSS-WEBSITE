@@ -13,18 +13,7 @@ interface FooterProps {
   setCurrentTab?: (tab: string) => void;
 }
 
-const FOOTER_LINKS = [
-  { id: 'home', label: 'मुख्यपृष्ठ' },
-  { id: 'about', label: 'आमच्याबद्दल' },
-  { id: 'founder_profile', label: 'संस्थापक' },
-  { id: 'office_bearers', label: 'सर्व पदाधिकारी' },
-  { id: 'news', label: 'बातम्या' },
-  { id: 'membership', label: 'सदस्यत्व नोंदणी' },
-  { id: 'contact', label: 'संपर्क' },
-  { id: 'privacy', label: 'Privacy Policy' },
-] as const;
-
-export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
+export const Footer: React.FC<FooterProps> = () => {
   const [visitorStats, setVisitorStats] = useState<VisitorStats>(() => {
     try {
       localStorage.removeItem('mhs_visitor_stats_v1');
@@ -128,22 +117,15 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
     };
   }, []);
 
-  const navigate = (tabId: string) => {
-    if (setCurrentTab) {
-      setCurrentTab(tabId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
   return (
-    <footer className="bg-[#0F172A] text-slate-200 border-t border-slate-800 pb-20 lg:pb-0">
+    <footer className="bg-[#0F172A] text-slate-200 border-t border-slate-800">
       {/* Royal Saffron Top Line */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#C2410C]" />
 
       <div className="max-w-[1240px] mx-auto px-3 sm:px-6 py-7 sm:py-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 pb-6 sm:pb-8 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 pb-6 sm:pb-8 border-b border-slate-800 items-start">
           {/* Organization Identity */}
-          <div className="md:col-span-5 space-y-3">
+          <div className="md:col-span-8 space-y-3">
             <div className="flex items-center gap-3">
               <img
                 src={resolvePublicUrl('/mss-logo.svg')}
@@ -161,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
                 </p>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
               शिक्षण सत्ता, अर्थसत्ता, धर्मसत्ता, राजसत्ता व प्रचार-प्रसार माध्यम सत्ता या पंचसूत्रीद्वारे व 34 कक्षांच्या माध्यमातून बहुजन हिताय - बहुजन सुखाय कार्य करणारी नोंदणीकृत सामाजिक संघटना.
             </p>
             <div className="flex items-start gap-2 text-xs text-slate-300 pt-1">
@@ -174,26 +156,8 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentTab }) => {
             </div>
           </div>
 
-          {/* Quick Navigation */}
-          <div className="md:col-span-4">
-            <h3 className="text-sm font-bold text-white mb-3">महत्त्वाची पाने</h3>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm">
-              {FOOTER_LINKS.map((link) => (
-                <li key={link.id}>
-                  <button
-                    type="button"
-                    onClick={() => navigate(link.id)}
-                    className="text-slate-300 hover:text-[#FDBA74] transition-colors cursor-pointer text-left"
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {/* Live Visitor Counters */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="md:col-span-4 space-y-3">
             <h3 className="text-sm font-bold text-white">पोर्टल आकडेवारी</h3>
             <div className="bg-[#1E293B] border border-slate-700/80 rounded-xl p-3 sm:p-4 space-y-2.5 sm:space-y-3">
               <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">

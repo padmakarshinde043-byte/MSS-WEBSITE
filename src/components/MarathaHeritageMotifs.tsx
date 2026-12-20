@@ -25,14 +25,14 @@ export const RoyalMedallionPortrait: React.FC<RoyalMedallionPortraitProps> = ({
       className="flex flex-col items-center shrink-0 select-none group"
       title={title}
     >
-      <div className="relative w-10 h-10 min-[390px]:w-11 min-[390px]:h-11 sm:w-13 sm:h-13 md:w-14 md:h-14 rounded-full p-[2.5px] bg-gradient-to-br from-[#FCD34D] via-[#D97706] to-[#B45309] shadow-[0_4px_12px_-3px_rgba(180,83,9,0.35)] transition-transform duration-200 group-hover:scale-105">
+      <div className="relative w-12 h-12 min-[390px]:w-[52px] min-[390px]:h-[52px] sm:w-16 sm:h-16 md:w-[70px] md:h-[70px] rounded-full p-[2.5px] bg-gradient-to-br from-[#FCD34D] via-[#D97706] to-[#B45309] shadow-[0_4px_14px_-3px_rgba(180,83,9,0.38)] transition-transform duration-200 group-hover:scale-105">
         <div className="w-full h-full rounded-full overflow-hidden bg-[#FFFBF5] ring-2 ring-white">
           {!imgFailed ? (
             <img
               src={src}
               alt={alt}
-              width="56"
-              height="56"
+              width="70"
+              height="70"
               loading="eager"
               decoding="async"
               referrerPolicy="no-referrer"
@@ -40,14 +40,14 @@ export const RoyalMedallionPortrait: React.FC<RoyalMedallionPortraitProps> = ({
               className={`w-full h-full object-cover ${objectPositionClass}`}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-[9px] font-serifDevanagari font-bold text-[#B45309] text-center px-1 leading-tight">
+            <div className="w-full h-full flex items-center justify-center text-[10px] font-serifDevanagari font-bold text-[#B45309] text-center px-1 leading-tight">
               {caption}
             </div>
           )}
         </div>
       </div>
 
-      <span className="hidden md:block mt-0.5 text-[10px] font-semibold text-slate-600 leading-none whitespace-nowrap">
+      <span className="hidden md:block mt-1 text-[11px] font-bold text-slate-700 leading-none whitespace-nowrap">
         {caption}
       </span>
     </div>

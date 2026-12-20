@@ -288,6 +288,42 @@ h1, h2, h3, .serif-marathi {
   animation: mhsFadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes mhsPageTurnNext {
+  0% {
+    opacity: 0.72;
+    transform: perspective(1200px) translate3d(26%, 0, 0) rotateY(-5deg);
+    transform-origin: left center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
+    transform-origin: left center;
+  }
+}
+
+@keyframes mhsPageTurnPrev {
+  0% {
+    opacity: 0.72;
+    transform: perspective(1200px) translate3d(-26%, 0, 0) rotateY(5deg);
+    transform-origin: right center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
+    transform-origin: right center;
+  }
+}
+
+.mhs-page-turn-next {
+  animation: mhsPageTurnNext 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.mhs-page-turn-prev {
+  animation: mhsPageTurnPrev 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
 .mhs-modal-enter {
   animation: mhsFadeIn 0.16s ease-out both;
 }
@@ -330,6 +366,8 @@ h1, h2, h3, .serif-marathi {
 
 @media (prefers-reduced-motion: reduce) {
   .mhs-tab-enter,
+  .mhs-page-turn-next,
+  .mhs-page-turn-prev,
   .mhs-modal-enter,
   .mhs-stagger-1,
   .mhs-stagger-2,

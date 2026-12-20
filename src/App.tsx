@@ -4,7 +4,8 @@ import { Footer } from './components/Footer';
 import { PageNavigationBar } from './components/PageNavigationBar';
 import { HomeTab } from './components/HomeTab';
 import { OfflineIndicator } from './components/PWAInstallButton';
-import { MobileBottomNav } from './components/MobileBottomNav';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useBookPageSwipe } from './hooks/useBookPageSwipe';
 
 const loadAboutTab = () => import('./components/AboutTab');
 const loadAllOfficeBearersTab = () => import('./components/AllOfficeBearersTab');
@@ -157,6 +158,18 @@ export function App() {
     setCurrentTabState(normalized);
     syncBrowserUrlForTab(normalized, 'push');
   }, []);
+
+  const mainSwipeRef = useRef<HTMLElement | null>(null);
+  const isPublicPage =
+    currentTab !== 'admin' &&
+    currentTab !== 'center_update' &&
+    currentTab !== 'appointment_letter';
+  const bookSwipe = useBookPageSwipe(mainSwipeRef, {
+    currentTab,
+    onNavigate: navigateToTab,
+    onPrefetchTab: prefetchTabChunk,
+    enabled: isPublicPage,
+  });
 
   // Track visited tabs, keep document <title> + canonical link synced, and normalize legacy hash routes
   useEffect(() => {
@@ -800,14 +813,43 @@ export function App() {
   // Public Website View
   // =========================================================================
   return (
-    <div className="min-h-screen flex flex-col mss-theme-canvas text-[#0F172A]">
+    <div className="min-h-screen flex flex-col mss-theme-canvas text-[#0F172A] overflow-x-clip">
       <Header
         currentTab={currentTab}
         setCurrentTab={navigateToTab}
         onPrefetchTab={prefetchTabChunk}
       />
 
-      <main className="flex-1">
+      {/* Transient book-page swipe indicator (visible only while actively dragging sideways) */}
+      {bookSwipe.previewPage && bookSwipe.direction && (
+        <div
+          aria-hidden="true"
+          className={`fixed top-1/2 -translate-y-1/2 z-40 pointer-events-none flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#0F172A]/90 text-white shadow-lg border border-[#F59E0B]/60 text-xs font-bold ${
+            bookSwipe.direction === 'next' ? 'right-2.5' : 'left-2.5'
+          }`}
+        >
+          {bookSwipe.direction === 'prev' && <ChevronLeft className="w-4 h-4 text-[#FCD34D] shrink-0" />}
+          <span className="whitespace-nowrap">
+            {bookSwipe.direction === 'next' ? 'पुढील पान: ' : 'मागील पान: '}
+            {bookSwipe.previewPage.label}
+          </span>
+          {bookSwipe.direction === 'next' && <ChevronRight className="w-4 h-4 text-[#FCD34D] shrink-0" />}
+        </div>
+      )}
+
+      <main
+        ref={mainSwipeRef}
+        className={`flex-1 touch-pan-y ${bookSwipe.turnAnimClass}`}
+        style={
+          bookSwipe.dragX !== 0
+            ? {
+                transform: `perspective(1200px) translate3d(${bookSwipe.dragX}px, 0, 0) rotateY(${(-bookSwipe.dragX / 120) * 3.5}deg)`,
+                transition: bookSwipe.isDragging ? 'none' : 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
+                willChange: 'transform',
+              }
+            : undefined
+        }
+      >
         {(visitedTabs.home || currentTab === 'home') && (
           <div className={currentTab === 'home' ? 'block mhs-tab-enter' : 'hidden'}>
             <HomeTab
@@ -910,12 +952,7 @@ export function App() {
         onNavigate={navigateToTab}
         onPrefetchTab={prefetchTabChunk}
       />
-      <Footer setCurrentTab={navigateToTab} />
-      <MobileBottomNav
-        currentTab={currentTab}
-        onNavigate={navigateToTab}
-        onPrefetchTab={prefetchTabChunk}
-      />
+      <Footer />
       <OfflineIndicator />
     </div>
   );
