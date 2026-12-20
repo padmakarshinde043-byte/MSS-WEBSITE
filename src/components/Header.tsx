@@ -46,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
 
       {/* Main Identity Row */}
       <div className="border-b border-slate-200/60">
-        <div className="max-w-[1320px] mx-auto px-2 sm:px-5 lg:px-6 py-2 sm:py-3 md:py-3.5 flex items-center justify-between gap-1.5 sm:gap-3.5 md:gap-5">
+        <div className="max-w-[1320px] mx-auto px-1.5 sm:px-5 lg:px-6 py-1.5 sm:py-3 md:py-3.5 flex items-center justify-between gap-1.5 sm:gap-3.5 md:gap-5">
           {/* Left: Rajmata Jijau rectangular rounded portrait */}
           <div className="flex items-center shrink-0">
             <RoyalMedallionPortrait
@@ -62,9 +62,9 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
           <button
             type="button"
             onClick={() => handleNavClick('home')}
-            className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-1 focus:outline-none group cursor-pointer"
+            className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-0.5 focus:outline-none group cursor-pointer"
           >
-            <span className="block font-serifDevanagari font-extrabold text-[18px] min-[370px]:text-[20px] min-[420px]:text-[23px] sm:text-[29px] md:text-[34px] lg:text-[38px] text-[#0F172A] group-hover:text-[#EA580C] transition-colors tracking-tight leading-[1.18]">
+            <span className="block font-serifDevanagari font-extrabold text-[18px] min-[370px]:text-[20px] min-[420px]:text-[23px] sm:text-[29px] md:text-[34px] lg:text-[38px] text-[#0F172A] group-hover:text-[#EA580C] transition-colors tracking-tight leading-[1.15]">
               मराठा सेवा संघ महाराष्ट्र राज्य
             </span>
 
@@ -74,7 +74,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
           </button>
 
           {/* Right: Notification Bell + Chhatrapati Shivaji Maharaj rectangular rounded portrait */}
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             <HeaderPushBellButton
               onNavigatePath={(path) => {
                 const targetTab = resolveTabFromLocation(path, '');
@@ -94,7 +94,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
       </div>
 
       {/* Navigation Bar: Clean Single-Line Typography on Desktop */}
-      <div className="max-w-[1320px] mx-auto px-2 sm:px-4">
+      <div className="max-w-[1320px] mx-auto px-1.5 sm:px-4">
         <nav
           className="hidden lg:flex flex-nowrap items-center justify-center gap-1.5 xl:gap-2.5 py-2 overflow-x-auto no-scrollbar"
           aria-label="मुख्य नेव्हिगेशन"
@@ -129,10 +129,10 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
         </nav>
 
         {/* Mobile Scrolling Sub-Nav */}
-        <div className="lg:hidden py-2">
+        <div className="lg:hidden py-1">
           <div
             ref={scrollNavRef}
-            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth px-1"
+            className="flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth px-0.5"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {navItems.map((item) => {
@@ -146,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                   data-active={isActive ? 'true' : 'false'}
                   onTouchStart={() => onPrefetchTab?.(item.id)}
                   onClick={() => handleNavClick(item.id)}
-                  className={`mhs-btn-press shrink-0 text-[13.5px] px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap border ${
+                  className={`mhs-btn-press shrink-0 text-[13px] px-3 py-1 rounded-lg transition-colors whitespace-nowrap border ${
                     isActive
                       ? 'bg-[#EA580C] text-white font-bold border-[#C2410C]'
                       : 'text-[#1E293B] bg-white/80 border-slate-200 font-semibold'

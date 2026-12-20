@@ -122,20 +122,20 @@ export const Footer: React.FC<FooterProps> = () => {
       {/* Royal Saffron Top Line */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#C2410C]" />
 
-      <div className="max-w-[1240px] mx-auto px-3 sm:px-6 py-7 sm:py-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 pb-6 sm:pb-8 border-b border-slate-800 items-start">
+      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 py-4 sm:py-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-8 pb-4 sm:pb-7 border-b border-slate-800 items-start">
           {/* Organization Identity */}
-          <div className="md:col-span-8 space-y-3">
-            <div className="flex items-center gap-3">
+          <div className="md:col-span-8 space-y-2">
+            <div className="flex items-center gap-2.5">
               <img
                 src={resolvePublicUrl('/mss-logo.svg')}
                 alt="मराठा सेवा संघ अधिकृत मानचिन्ह"
-                width="44"
-                height="44"
-                className="w-11 h-11 rounded-xl bg-[#F8D200] border border-[#EA580C] object-contain shrink-0"
+                width="40"
+                height="40"
+                className="w-10 h-10 rounded-xl bg-[#F8D200] border border-[#EA580C] object-contain shrink-0"
               />
               <div>
-                <p className="font-serifDevanagari text-lg font-extrabold text-white leading-tight">
+                <p className="font-serifDevanagari text-base sm:text-lg font-extrabold text-white leading-tight">
                   {ORG_DETAILS.name}
                 </p>
                 <p className="text-xs text-[#FDBA74] font-semibold mt-0.5">
@@ -143,10 +143,10 @@ export const Footer: React.FC<FooterProps> = () => {
                 </p>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+            <p className="text-xs sm:text-sm text-slate-300 leading-snug sm:leading-relaxed max-w-2xl">
               शिक्षण सत्ता, अर्थसत्ता, धर्मसत्ता, राजसत्ता व प्रचार-प्रसार माध्यम सत्ता या पंचसूत्रीद्वारे व 34 कक्षांच्या माध्यमातून बहुजन हिताय - बहुजन सुखाय कार्य करणारी नोंदणीकृत सामाजिक संघटना.
             </p>
-            <div className="flex items-start gap-2 text-xs text-slate-300 pt-1">
+            <div className="flex items-start gap-2 text-xs text-slate-300 pt-0.5">
               <ShieldCheck className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
               <span>नोंदणी क्र. {ORG_DETAILS.registrationShort}</span>
             </div>
@@ -157,9 +157,9 @@ export const Footer: React.FC<FooterProps> = () => {
           </div>
 
           {/* Live Visitor Counters */}
-          <div className="md:col-span-4 space-y-3">
-            <h3 className="text-sm font-bold text-white">पोर्टल आकडेवारी</h3>
-            <div className="bg-[#1E293B] border border-slate-700/80 rounded-xl p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+          <div className="md:col-span-4 space-y-2">
+            <h3 className="text-xs sm:text-sm font-bold text-white">पोर्टल आकडेवारी</h3>
+            <div className="bg-[#1E293B] border border-slate-700/80 rounded-xl p-2.5 sm:p-4 space-y-2 sm:space-y-3">
               <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
                 <span className="flex items-center gap-1.5 text-slate-300 font-medium">
                   <Eye className="w-4 h-4 text-[#F97316] shrink-0" />
@@ -184,7 +184,7 @@ export const Footer: React.FC<FooterProps> = () => {
         </div>
 
         {/* Bottom Copyright & Disclaimer */}
-        <div className="pt-6 space-y-2.5 text-xs text-slate-400">
+        <div className="pt-3.5 sm:pt-5 space-y-1.5 sm:space-y-2.5 text-xs text-slate-400">
           <div className="flex flex-col md:flex-row items-center justify-between gap-2">
             <p className="text-slate-200 font-semibold text-center md:text-left">
               © 2026 {ORG_DETAILS.name}. सर्व हक्क राखीव.

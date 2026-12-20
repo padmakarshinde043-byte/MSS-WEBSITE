@@ -77,9 +77,9 @@ export const AdvisoryBoardTab: React.FC = () => {
     return (
       <div
         key={(leader.id || leader.name) + (leader.region || '')}
-        className="bg-white rounded-xl border border-[#E7E5E4] hover:border-[#D97706] shadow-2xs hover:shadow-md transition-all flex flex-col items-center p-3.5 text-center group overflow-hidden"
+        className="bg-white rounded-xl border border-[#E7E5E4] hover:border-[#D97706] shadow-2xs hover:shadow-md transition-all flex flex-col items-center p-2 sm:p-3.5 text-center group overflow-hidden"
       >
-        <div className="w-full h-48 sm:h-60 lg:h-64 bg-[#FDFBF7] flex items-center justify-center mb-3 rounded-lg overflow-hidden border border-[#E7E5E4] group-hover:border-[#D97706] transition-colors relative shrink-0">
+        <div className="w-full h-36 sm:h-60 lg:h-64 bg-[#FDFBF7] flex items-center justify-center mb-1.5 sm:mb-3 rounded-lg overflow-hidden border border-[#E7E5E4] group-hover:border-[#D97706] transition-colors relative shrink-0">
           {resolvedPhoto ? (
             <img
               src={resolvedPhoto}
@@ -89,21 +89,21 @@ export const AdvisoryBoardTab: React.FC = () => {
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center text-[#64748B] bg-[#FDFBF7]">
-              <ImageIcon className="w-9 h-9 opacity-45" />
-              <span className="text-xs font-semibold mt-1.5 text-[#475569]">फोटो उपलब्ध नाही</span>
+              <ImageIcon className="w-8 h-8 sm:w-9 sm:h-9 opacity-45" />
+              <span className="text-[11px] sm:text-xs font-semibold mt-1 text-[#475569]">फोटो उपलब्ध नाही</span>
             </div>
           )}
         </div>
 
-        <div className="flex-1 w-full space-y-1 flex flex-col justify-center">
-          <h3 className="font-serifDevanagari text-base sm:text-lg font-bold text-[#0F172A] leading-snug group-hover:text-[#B45309] transition-colors">
+        <div className="flex-1 w-full space-y-0.5 flex flex-col justify-center">
+          <h3 className="font-serifDevanagari text-[14px] sm:text-lg font-bold text-[#0F172A] leading-tight group-hover:text-[#B45309] transition-colors">
             {leader.name}
           </h3>
-          <p className="text-sm sm:text-base font-bold text-[#B45309] tracking-wide">
+          <p className="text-xs sm:text-base font-bold text-[#B45309] tracking-wide leading-tight">
             {leader.role}
           </p>
           {leader.region && leader.region !== '.' && (
-            <p className="text-sm font-medium text-[#475569]">
+            <p className="text-[11.5px] sm:text-sm font-medium text-[#475569] leading-tight">
               {leader.region}
             </p>
           )}
@@ -113,74 +113,74 @@ export const AdvisoryBoardTab: React.FC = () => {
   };
 
   return (
-    <div className="mss-theme-canvas pt-4 pb-10 text-[#0F172A]">
+    <div className="mss-theme-canvas pt-2 pb-4 sm:pt-4 sm:pb-10 text-[#0F172A]">
       {/* Page Header */}
-      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 mb-3 sm:mb-4">
-        <div className="border-b border-[#E7E5E4] pb-3">
-          <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">
+      <div className="max-w-[1240px] mx-auto px-2 sm:px-6 mb-2.5 sm:mb-4">
+        <div className="border-b border-[#E7E5E4] pb-2 sm:pb-3">
+          <span className="text-[11px] sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">
             मार्गदर्शन व कायदेशीर सल्ला
           </span>
-          <h1 className="font-serifDevanagari text-xl sm:text-2xl md:text-3xl font-extrabold text-[#0F172A] mt-0.5">
+          <h1 className="font-serifDevanagari text-lg sm:text-2xl md:text-3xl font-extrabold text-[#0F172A] mt-0.5">
             राज्य सल्लागार मंडळ
           </h1>
         </div>
       </div>
 
-      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 space-y-5 sm:space-y-8">
+      <div className="max-w-[1240px] mx-auto px-2 sm:px-6 space-y-3 sm:space-y-8">
         {/* 1. कायदेविषयक सल्लागार */}
-        <section className="bg-white p-3.5 sm:p-8 rounded-2xl border border-[#E7E5E4] shadow-xs">
-          <div className="pb-4 mb-6 border-b border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-[#0F172A] text-[#F5D38E] flex items-center justify-center shrink-0">
-                <Scale className="w-5 h-5" />
+        <section className="bg-white p-2.5 sm:p-8 rounded-xl sm:rounded-2xl border border-[#E7E5E4] shadow-xs">
+          <div className="pb-2 mb-2.5 sm:pb-4 sm:mb-6 border-b border-[#E7E5E4] flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0F172A] text-[#F5D38E] flex items-center justify-center shrink-0">
+                <Scale className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0F172A]">
+                <h2 className="font-serifDevanagari text-base sm:text-2xl font-bold text-[#0F172A]">
                   कायदेविषयक सल्लागार
                 </h2>
-                <p className="text-sm text-[#475569]">
+                <p className="text-xs sm:text-sm text-[#475569]">
                   मराठा सेवा संघ महाराष्ट्र राज्यचे कायदेशीर व संवैधानिक सल्लागार
                 </p>
               </div>
             </div>
-            <span className="text-sm font-semibold text-[#B45309] tabular-nums">
+            <span className="text-xs sm:text-sm font-semibold text-[#B45309] tabular-nums">
               एकूण: {legalAdvisors.length}
             </span>
           </div>
 
           {legalAdvisors.length > 0 ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-5">
               {legalAdvisors.map((leader) => renderPersonCard(leader))}
             </div>
           ) : (
-            <div className="py-10 text-center text-[#475569] text-sm sm:text-base bg-[#FDFBF7] rounded-xl border border-dashed border-[#E7E5E4]">
+            <div className="py-6 sm:py-10 text-center text-[#475569] text-sm sm:text-base bg-[#FDFBF7] rounded-xl border border-dashed border-[#E7E5E4]">
               कायदेविषयक सल्लागार माहिती अद्ययावत केली जात आहे.
             </div>
           )}
         </section>
 
         {/* 2. राज्य सल्लागार */}
-        <section className="bg-white p-3.5 sm:p-8 rounded-2xl border border-[#E7E5E4] shadow-xs">
-          <div className="pb-4 mb-6 border-b border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-[#FDFBF7] text-[#B45309] flex items-center justify-center shrink-0">
-                <Compass className="w-5 h-5" />
+        <section className="bg-white p-2.5 sm:p-8 rounded-xl sm:rounded-2xl border border-[#E7E5E4] shadow-xs">
+          <div className="pb-2 mb-2.5 sm:pb-4 sm:mb-6 border-b border-[#E7E5E4] flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#FDFBF7] text-[#B45309] flex items-center justify-center shrink-0">
+                <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0F172A]">
+                <h2 className="font-serifDevanagari text-base sm:text-2xl font-bold text-[#0F172A]">
                   राज्य सल्लागार
                 </h2>
-                <p className="text-sm text-[#475569]">
+                <p className="text-xs sm:text-sm text-[#475569]">
                   मराठा सेवा संघ महाराष्ट्र राज्यचे सन्माननीय मार्गदर्शक व राज्य सल्लागार
                 </p>
               </div>
             </div>
-            <span className="text-sm font-semibold text-[#B45309] tabular-nums">
+            <span className="text-xs sm:text-sm font-semibold text-[#B45309] tabular-nums">
               एकूण: {margdarshakList.length}
             </span>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-5">
             {margdarshakList.map((leader) => renderPersonCard(leader))}
           </div>
         </section>

@@ -70,24 +70,24 @@ export const NewsTab: React.FC<NewsTabProps> = ({
   });
 
   return (
-    <div className="bg-[#FDFBF7] pt-4 pb-10 sm:pt-5 sm:pb-12 text-[#0F172A]">
+    <div className="bg-[#FDFBF7] pt-2 pb-4 sm:pt-5 sm:pb-12 text-[#0F172A]">
       {/* Page Header */}
-      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 mb-4 sm:mb-5">
-        <div className="border-b border-[#E7E5E4] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="max-w-[1240px] mx-auto px-2 sm:px-6 mb-2.5 sm:mb-5">
+        <div className="border-b border-[#E7E5E4] pb-2.5 sm:pb-4 flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-4">
           <div>
-            <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">
+            <span className="text-[11px] sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">
               संघटना प्रसिद्धी दालन
             </span>
-            <h1 className="font-serifDevanagari text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0F172A] mt-1">
+            <h1 className="font-serifDevanagari text-xl sm:text-3xl md:text-4xl font-extrabold text-[#0F172A] mt-0.5 sm:mt-1">
               बातम्या व घडामोडी
             </h1>
-            <p className="text-base text-[#475569] mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-base text-[#475569] mt-1 sm:mt-2 max-w-2xl leading-snug sm:leading-relaxed">
               मराठा सेवा संघ महाराष्ट्र राज्यच्या राज्यातील बैठका, अधिवेशने, जिजाऊ जन्मोत्सव सोहळा व संघटनात्मक घडामोडी.
             </p>
           </div>
 
           {/* Search Box & Refresh Button */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <div className="relative w-full sm:w-64">
               <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -95,14 +95,14 @@ export const NewsTab: React.FC<NewsTabProps> = ({
                 placeholder="बातमी किंवा शब्द शोधा..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full text-sm pl-9 pr-3 py-2 bg-white border border-[#E7E5E4] rounded-lg focus:outline-none focus:border-[#D97706] text-[#0F172A] placeholder:text-[#64748B] shadow-2xs"
+                className="w-full text-xs sm:text-sm pl-9 pr-3 py-1.5 sm:py-2 bg-white border border-[#E7E5E4] rounded-lg focus:outline-none focus:border-[#D97706] text-[#0F172A] placeholder:text-[#64748B] shadow-2xs"
               />
             </div>
             {onRefreshNews && (
               <button
                 onClick={onRefreshNews}
                 disabled={isRefreshing}
-                className="p-2 bg-white border border-[#E7E5E4] hover:bg-[#FDFBF7] text-[#0F172A] rounded-lg text-xs font-medium transition-colors disabled:opacity-50 shadow-2xs"
+                className="p-1.5 sm:p-2 bg-white border border-[#E7E5E4] hover:bg-[#FDFBF7] text-[#0F172A] rounded-lg text-xs font-medium transition-colors disabled:opacity-50 shadow-2xs"
                 title="ताजी माहिती लोड करा"
               >
                 <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-[#B45309]' : ''}`} />
@@ -113,28 +113,28 @@ export const NewsTab: React.FC<NewsTabProps> = ({
       </div>
 
       {/* Main Content */}
-      <div className="max-w-[1240px] mx-auto px-2.5 sm:px-6 space-y-5 sm:space-y-8">
-        <section className="bg-white p-5 sm:p-7 rounded-2xl border border-[#E7E5E4] shadow-xs">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E7E5E4]">
+      <div className="max-w-[1240px] mx-auto px-2 sm:px-6 space-y-3 sm:space-y-8">
+        <section className="bg-white p-2.5 sm:p-7 rounded-xl sm:rounded-2xl border border-[#E7E5E4] shadow-xs">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4 pb-2.5 sm:pb-4 border-b border-[#E7E5E4]">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B45309] mb-1">
+              <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] mb-0.5 sm:mb-1">
                 <Megaphone className="w-3.5 h-3.5 text-[#B45309]" />
                 <span>अधिकृत प्रसिद्धी</span>
               </div>
-              <h2 className="font-serifDevanagari text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight">
+              <h2 className="font-serifDevanagari text-lg sm:text-2xl font-black text-[#0F172A] tracking-tight">
                 संघटना बातम्या व घडामोडी
               </h2>
-              <p className="text-base text-[#475569] mt-1">
+              <p className="text-xs sm:text-base text-[#475569] mt-0.5 sm:mt-1">
                 मराठा सेवा संघ महाराष्ट्र राज्यच्या अधिकृत घोषणा, मेळावे, बैठका व राज्यस्तरीय संघटनात्मक घडामोडी.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#FDFBF7] border border-[#E7E5E4] rounded-xl shrink-0">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 p-1 bg-[#FDFBF7] border border-[#E7E5E4] rounded-xl shrink-0">
               {section1Categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSec1Category(cat)}
-                  className={`text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                  className={`text-[11.5px] sm:text-sm font-bold px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg transition-all cursor-pointer ${
                     sec1Category === cat
                       ? 'bg-[#F97316] text-white shadow-xs'
                       : 'text-[#475569] hover:text-[#0F172A] hover:bg-white'
@@ -146,13 +146,13 @@ export const NewsTab: React.FC<NewsTabProps> = ({
             </div>
           </div>
 
-          <div className="mt-5">
+          <div className="mt-2.5 sm:mt-5">
             {section1Items.length === 0 ? (
-              <div className="p-6 text-center text-[#475569] bg-[#FDFBF7] rounded-xl border border-dashed border-[#E7E5E4] text-sm sm:text-base">
+              <div className="p-4 sm:p-6 text-center text-[#475569] bg-[#FDFBF7] rounded-xl border border-dashed border-[#E7E5E4] text-sm sm:text-base">
                 या वर्गात सध्या कोणतीही बातमी उपलब्ध नाही.
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
                 {section1Items.map((news, index) => {
                   const imgUrl = news.imageUrl || news.image;
                   const isPhotoOnly = !news.content || news.content.trim() === '';
@@ -164,7 +164,7 @@ export const NewsTab: React.FC<NewsTabProps> = ({
                     >
                       <div>
                         {imgUrl && (
-                          <div className="w-full h-44 bg-[#0F172A]/5 relative overflow-hidden border-b border-[#E7E5E4]">
+                          <div className="w-full h-36 sm:h-44 bg-[#0F172A]/5 relative overflow-hidden border-b border-[#E7E5E4]">
                             <img
                               src={optimizeCloudinaryImageUrl(imgUrl, 640)}
                               alt={news.title}
@@ -172,34 +172,34 @@ export const NewsTab: React.FC<NewsTabProps> = ({
                               loading="lazy"
                               decoding="async"
                             />
-                            <div className="absolute top-2.5 right-2.5 bg-[#0F172A]/80 backdrop-blur-xs text-[#FDFBF7] text-xs font-bold px-2 py-0.5 rounded flex items-center gap-1 shadow-sm">
+                            <div className="absolute top-2 right-2 bg-[#0F172A]/80 backdrop-blur-xs text-[#FDFBF7] text-[11px] font-bold px-2 py-0.5 rounded flex items-center gap-1 shadow-sm">
                               <ImageIcon className="w-3 h-3 text-[#B45309]" />
                               <span>छायाचित्र</span>
                             </div>
                           </div>
                         )}
 
-                        <div className="p-4 sm:p-5">
-                          <div className="flex items-center justify-between text-xs sm:text-sm text-[#475569] mb-2">
+                        <div className="p-2.5 sm:p-5">
+                          <div className="flex items-center justify-between text-xs sm:text-sm text-[#475569] mb-1.5 sm:mb-2">
                             <span className="font-bold text-[#B45309] bg-[#FEF3C7]/60 border border-[#FDE68A] px-2 py-0.5 rounded">
                               {news.category}
                             </span>
                             <span className="font-mono text-[#475569]">{toEnglishDigits(news.date)}</span>
                           </div>
 
-                          <h3 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A] group-hover:text-[#B45309] transition-colors line-clamp-2 leading-snug">
+                          <h3 className="font-serifDevanagari text-base sm:text-xl font-bold text-[#0F172A] group-hover:text-[#B45309] transition-colors line-clamp-2 leading-snug">
                             {toEnglishDigits(news.title)}
                           </h3>
 
                           {news.summary && (
-                            <p className="text-base text-[#334155] mt-2 line-clamp-3 leading-relaxed">
+                            <p className="text-[13.5px] sm:text-base text-[#334155] mt-1 sm:mt-2 line-clamp-3 leading-snug sm:leading-relaxed">
                               {toEnglishDigits(news.summary)}
                             </p>
                           )}
                         </div>
                       </div>
 
-                      <div className="px-4 py-2.5 bg-[#FDFBF7] group-hover:bg-[#FEF3C7]/60 border-t border-[#E7E5E4] flex items-center justify-between text-sm font-bold text-[#0F172A] group-hover:text-[#B45309] transition-colors">
+                      <div className="px-2.5 py-2 sm:px-4 sm:py-2.5 bg-[#FDFBF7] group-hover:bg-[#FEF3C7]/60 border-t border-[#E7E5E4] flex items-center justify-between text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#B45309] transition-colors">
                         <span>{isPhotoOnly ? 'छायाचित्र पहा' : 'सविस्तर वाचा'}</span>
                         <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </div>

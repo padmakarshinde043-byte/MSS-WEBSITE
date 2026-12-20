@@ -269,10 +269,10 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
   }, [founderPhotoSrc]);
 
   return (
-    <div className="mss-theme-canvas min-h-[75vh] py-4 sm:py-12 px-2.5 sm:px-6 text-[#0F172A]">
-      <div className="max-w-5xl mx-auto space-y-8">
+    <div className="mss-theme-canvas min-h-[75vh] py-2 sm:py-10 px-2 sm:px-6 text-[#0F172A]">
+      <div className="max-w-5xl mx-auto space-y-3 sm:space-y-7">
         {/* Top Breadcrumb Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => navigate('about')}
@@ -291,12 +291,12 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
         <article
           itemScope
           itemType="https://schema.org/Person"
-          className="space-y-8"
+          className="space-y-3 sm:space-y-7"
         >
           {/* HERO SHOWCASE WITH LARGE PROMINENT PORTRAIT */}
           <header className="mss-theme-hero rounded-2xl border border-[#EFE3D2] shadow-sm overflow-hidden">
-            <div className="p-4 sm:p-8 lg:p-10">
-              <div className="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-10">
+            <div className="p-3 sm:p-8 lg:p-10">
+              <div className="flex flex-col md:flex-row items-center md:items-start gap-3.5 sm:gap-8 lg:gap-10">
                 {/* Large Dignified Founder Portrait */}
                 <figure className="shrink-0 flex flex-col items-center">
                   <div className="p-1 rounded-2xl bg-gradient-to-br from-[#F59E0B] via-[#D97706] to-[#B45309] shadow-md">
@@ -311,12 +311,12 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                         loading="eager"
                         referrerPolicy="no-referrer"
                         onError={() => setPhotoError(true)}
-                        className="w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-[13px] object-cover object-top bg-white block"
+                        className="w-36 h-36 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-[13px] object-cover object-top bg-white block"
                       />
                     ) : (
-                      <div className="w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-[13px] bg-[#FEF3C7] flex flex-col items-center justify-center p-4 text-center">
-                        <User className="w-16 h-16 text-[#B45309] mb-2" />
-                        <span className="font-serifDevanagari font-bold text-[#0F172A] text-base">
+                      <div className="w-36 h-36 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-[13px] bg-[#FEF3C7] flex flex-col items-center justify-center p-3 sm:p-4 text-center">
+                        <User className="w-12 h-12 sm:w-16 sm:h-16 text-[#B45309] mb-1.5 sm:mb-2" />
+                        <span className="font-serifDevanagari font-bold text-[#0F172A] text-sm sm:text-base">
                           शिवश्री पुरुषोत्तम खेडेकर
                         </span>
                       </div>
@@ -329,7 +329,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                 </figure>
 
                 {/* Founder Identity & Editorial Summary */}
-                <div className="flex-1 text-center md:text-left space-y-4">
+                <div className="flex-1 text-center md:text-left space-y-2 sm:space-y-4">
                   <div className="inline-flex items-center gap-2 text-[#B45309] text-xs sm:text-sm font-bold">
                     <Award className="w-4 h-4 text-[#B45309] shrink-0" />
                     <span itemProp="jobTitle">
@@ -395,7 +395,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             {/* Interactive In-Page Chapter Jump Bar */}
             <nav
               aria-label="जीवनचरित्र विभाग नेव्हिगेशन"
-              className="bg-white/90 border-t border-[#EFE3D2] px-4 sm:px-8 py-3"
+              className="bg-white/90 border-t border-[#EFE3D2] px-2.5 sm:px-8 py-2 sm:py-3"
             >
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                 {SECTION_LINKS.map((link) => {
@@ -422,22 +422,22 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 1: वैयक्तिक परिचय, बालपण आणि शिक्षण */}
           <section
             id="founder-bio"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
           >
-            <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
+            <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 01</p>
-              <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
-                <User className="w-6 h-6 text-[#B45309] shrink-0" />
+              <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
+                <User className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
                 <span>वैयक्तिक परिचय, बालपण आणि शिक्षण</span>
               </h2>
             </div>
 
             {/* Structured Accession / Bio Definition List */}
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-1.5 sm:gap-y-4">
               {PERSONAL_FACTS.map((fact) => (
                 <div
                   key={fact.label}
-                  className="py-3 border-b border-[#F1EFEA] space-y-1"
+                  className="py-1.5 sm:py-3 border-b border-[#F1EFEA] space-y-0.5 sm:space-y-1"
                 >
                   <dt className="text-xs font-bold text-[#B45309]">{fact.label}</dt>
                   <dd className="text-sm sm:text-base font-bold text-[#0F172A] leading-snug">
@@ -448,8 +448,8 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             </dl>
 
             {/* Government Service & Family Background */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-              <div className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-5 sm:p-6 space-y-2.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-6 pt-1">
+              <div className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-3 sm:p-5 space-y-1.5 sm:space-y-2.5">
                 <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] flex items-center gap-2">
                   <Briefcase className="w-5 h-5 text-[#B45309] shrink-0" />
                   <span>शासकीय सेवा</span>
@@ -459,12 +459,12 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-5 sm:p-6 space-y-2.5">
+              <div className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-3 sm:p-5 space-y-1.5 sm:space-y-2.5">
                 <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] flex items-center gap-2">
                   <HeartHandshake className="w-5 h-5 text-[#B45309] shrink-0" />
                   <span>कौटुंबिक पार्श्वभूमी</span>
                 </h3>
-                <ul className="space-y-3 text-sm sm:text-base text-[#334155] leading-relaxed">
+                <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base text-[#334155] leading-relaxed">
                   <li>
                     त्यांच्या पत्नी <strong className="text-[#0F172A]">सौ. रेखाताई पुरुषोत्तम खेडेकर</strong> या बुलढाणा जिल्ह्यातील चिखली विधानसभा मतदारसंघातून सलग 3 वेळा आमदार म्हणून निवडून आल्या होत्या.
                   </li>
@@ -479,12 +479,12 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 2: दिनांकवार ऐतिहासिक वाटचाल आणि महत्त्वाचे टप्पे (Timeline) */}
           <section
             id="founder-timeline"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
           >
-            <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
+            <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 02 · 1950 ते 2026</p>
-              <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
-                <Calendar className="w-6 h-6 text-[#B45309] shrink-0" />
+              <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
+                <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
                 <span>दिनांकवार ऐतिहासिक वाटचाल आणि महत्त्वाचे टप्पे</span>
               </h2>
             </div>
@@ -493,7 +493,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
               {TIMELINE_MILESTONES.map((item, index) => (
                 <li
                   key={item.date}
-                  className="py-4 sm:py-5 first:pt-1 last:pb-1 grid grid-cols-1 md:grid-cols-[230px_1fr] gap-2 md:gap-6 items-baseline"
+                  className="py-2.5 sm:py-4 first:pt-1 last:pb-1 grid grid-cols-1 md:grid-cols-[230px_1fr] gap-1 md:gap-6 items-baseline"
                 >
                   <div className="flex items-baseline gap-2.5">
                     <span className="font-mono tabular-nums text-xs font-semibold text-[#94A3B8]">
@@ -514,12 +514,12 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 3: वैचारिक भूमिका आणि तत्त्वज्ञान */}
           <section
             id="founder-ideology"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
           >
-            <div className="border-b border-[#EFE3D2] pb-4 space-y-2">
+            <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1.5">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 03</p>
-              <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
-                <Compass className="w-6 h-6 text-[#B45309] shrink-0" />
+              <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
+                <Compass className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
                 <span>वैचारिक भूमिका आणि तत्त्वज्ञान</span>
               </h2>
               <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
@@ -528,11 +528,11 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
               </p>
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-2.5 sm:space-y-4">
               {IDEOLOGY_POINTS.map((point) => (
                 <div
                   key={point.num}
-                  className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-5 sm:p-6 space-y-3"
+                  className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-3 sm:p-5 space-y-1.5 sm:space-y-3"
                 >
                   <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A] flex items-baseline gap-2.5">
                     <span className="font-mono tabular-nums text-sm font-bold text-[#B45309]">
@@ -545,11 +545,11 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                   </p>
 
                   {point.pillars && (
-                    <div className="pt-2 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                    <div className="pt-1 grid grid-cols-2 sm:grid-cols-5 gap-1.5 sm:gap-2.5">
                       {point.pillars.map((pillar, idx) => (
                         <div
                           key={pillar}
-                          className="rounded-lg bg-white border border-[#E7E5E4] px-3 py-2.5 text-center"
+                          className="rounded-lg bg-white border border-[#E7E5E4] px-2 py-1.5 sm:px-3 sm:py-2.5 text-center"
                         >
                           <span className="block font-mono tabular-nums text-[11px] font-semibold text-[#B45309]">
                             0{idx + 1}
@@ -563,11 +563,11 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                   )}
 
                   {point.quotes && (
-                    <div className="pt-2 space-y-3">
+                    <div className="pt-1 space-y-2 sm:space-y-3">
                       {point.quotes.map((quote) => (
                         <blockquote
                           key={quote}
-                          className="py-3.5 px-4 sm:px-5 border-y border-[#EFE3D2] bg-white/80 font-serifDevanagari text-sm sm:text-base font-semibold text-[#0F172A] leading-relaxed"
+                          className="py-2 px-3 sm:py-3.5 sm:px-5 border-y border-[#EFE3D2] bg-white/80 font-serifDevanagari text-sm sm:text-base font-semibold text-[#0F172A] leading-relaxed"
                         >
                           {quote}
                         </blockquote>
@@ -582,21 +582,21 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 4: भाषणे आणि प्रबोधन शैली */}
           <section
             id="founder-speeches"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
           >
-            <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
+            <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 04</p>
-              <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
-                <Mic className="w-6 h-6 text-[#B45309] shrink-0" />
+              <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
+                <Mic className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
                 <span>भाषणे आणि प्रबोधन शैली</span>
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-5">
               {SPEECH_HIGHLIGHTS.map((item, idx) => (
                 <div
                   key={item.title}
-                  className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-5 space-y-2.5"
+                  className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-3 sm:p-5 space-y-1.5 sm:space-y-2.5"
                 >
                   <span className="block font-mono tabular-nums text-xs font-bold text-[#B45309]">
                     0{idx + 1}.
@@ -615,21 +615,21 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 5: संबंधित राजकीय व सामाजिक घटना */}
           <section
             id="founder-events"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
           >
-            <div className="border-b border-[#EFE3D2] pb-4 space-y-1">
+            <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 05</p>
-              <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
-                <Landmark className="w-6 h-6 text-[#B45309] shrink-0" />
+              <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
+                <Landmark className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
                 <span>संबंधित राजकीय व सामाजिक घटना</span>
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-5">
               {POLITICAL_SOCIAL_EVENTS.map((ev, idx) => (
                 <div
                   key={ev.title}
-                  className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-5 sm:p-6 space-y-2"
+                  className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-3 sm:p-5 space-y-1.5 sm:space-y-2"
                 >
                   <div className="flex items-baseline gap-2">
                     <span className="font-mono tabular-nums text-xs font-bold text-[#B45309]">
@@ -650,12 +650,12 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
           {/* SECTION 6: पुरुषोत्तम खेडेकर यांची ग्रंथसंपदा */}
           <section
             id="founder-books"
-            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-4 sm:p-8 lg:p-10 space-y-4 sm:space-y-6"
+            className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
           >
-            <div className="border-b border-[#EFE3D2] pb-4 space-y-2">
+            <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1.5">
               <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 06 · साहित्य व प्रबोधन</p>
-              <h2 className="font-serifDevanagari text-2xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2.5">
-                <BookOpen className="w-6 h-6 text-[#B45309] shrink-0" />
+              <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
+                <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
                 <span>पुरुषोत्तम खेडेकर यांची ग्रंथसंपदा (पुस्तकांची यादी)</span>
               </h2>
               <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
@@ -665,11 +665,11 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
               </p>
             </div>
 
-            <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+            <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-2">
               {BOOKS_CATALOG.map((book, idx) => (
                 <li
                   key={book.title}
-                  className="flex items-baseline gap-3 py-2.5 px-3.5 rounded-lg bg-[#FDFBF7] border border-[#F1EFEA]"
+                  className="flex items-baseline gap-2.5 py-2 px-2.5 sm:py-2.5 sm:px-3.5 rounded-lg bg-[#FDFBF7] border border-[#F1EFEA]"
                 >
                   <span className="font-mono tabular-nums text-xs font-bold text-[#B45309] shrink-0">
                     {String(idx + 1).padStart(2, '0')}.
@@ -689,11 +689,11 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             </ol>
 
             {/* Biography written by other author */}
-            <div className="rounded-xl bg-[#FFFAF2] border border-[#EFE3D2] p-5 sm:p-6 space-y-1.5">
+            <div className="rounded-xl bg-[#FFFAF2] border border-[#EFE3D2] p-3 sm:p-5 space-y-1">
               <p className="text-xs font-bold text-[#B45309]">
                 चरित्रग्रंथ (इतर लेखकांनी लिहिलेले)
               </p>
-              <h3 className="font-serifDevanagari text-lg sm:text-xl font-extrabold text-[#0F172A]">
+              <h3 className="font-serifDevanagari text-base sm:text-xl font-extrabold text-[#0F172A]">
                 ‘पोवाडा पुरुषोत्तमाचा’ — लेखक: साहित्यिक दशरथ यादव
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed">
@@ -702,18 +702,18 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             </div>
 
             {/* Founder Message + Action Footer */}
-            <div className="pt-5 border-t border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="pt-3 sm:pt-5 border-t border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
               <p className="text-sm text-[#475569] max-w-xl">
                 मराठा सेवा संघाच्या 34 कक्षांच्या माध्यमातून महाराष्ट्रभर सामाजिक, शैक्षणिक व सांस्कृतिक कार्य सुरू आहे.
               </p>
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
                 <a
                   href="/leadership"
                   onClick={(e) => {
                     e.preventDefault();
                     navigate('leadership');
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-[#FDFBF7] text-[#0F172A] border border-[#E7E5E4] font-bold text-sm px-4 py-2.5 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-[#FDFBF7] text-[#0F172A] border border-[#E7E5E4] font-bold text-sm px-3.5 py-2 sm:px-4 sm:py-2.5 transition-colors"
                 >
                   <Users className="w-4 h-4 text-[#B45309]" />
                   <span>राज्य कार्यकारिणी पहा</span>
@@ -724,7 +724,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                     e.preventDefault();
                     navigate('membership');
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm px-4 py-2.5 shadow-xs transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-xs transition-colors"
                 >
                   <UserPlus className="w-4 h-4 text-white" />
                   <span>ऑनलाईन सदस्यत्व नोंदणी</span>

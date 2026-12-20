@@ -1717,21 +1717,21 @@ export const AppointmentsTab: React.FC = () => {
 
 
   return (
-    <div className="bg-[#FDFBF7] min-h-screen pt-4 pb-10 sm:pt-5 sm:pb-12 text-[#0F172A]">
-      <div className="max-w-[1100px] mx-auto px-3 sm:px-4">
+    <div className="bg-[#FDFBF7] pt-1.5 pb-4 sm:pt-5 sm:pb-12 text-[#0F172A]">
+      <div className="max-w-[1100px] mx-auto px-1.5 sm:px-4">
         {/* Institutional Page Masthead, District Control & Standard Portal Tabs */}
-        <div className="bg-white border border-[#E7E5E4] border-t-4 border-t-[#4A0E0E] rounded-lg mb-4 overflow-hidden shadow-sm">
-          <div className="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="bg-white border border-[#E7E5E4] border-t-4 border-t-[#4A0E0E] rounded-lg mb-2.5 sm:mb-4 overflow-hidden shadow-sm">
+          <div className="px-3 py-2.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-4">
             <div>
-              <div className="text-xs sm:text-sm font-semibold text-[#B45309] mb-1">
+              <div className="text-xs sm:text-sm font-semibold text-[#B45309] mb-0.5 sm:mb-1">
                 मराठा सेवा संघ महाराष्ट्र राज्य · कार्यकारिणी कक्ष
               </div>
-              <h1 className="font-serifDevanagari text-2xl sm:text-3xl md:text-4xl font-bold text-[#0F172A] leading-snug">
+              <h1 className="font-serifDevanagari text-xl sm:text-3xl md:text-4xl font-bold text-[#0F172A] leading-snug">
                 जिल्हा व राज्य पदाधिकारी सूची
               </h1>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
               <div className="flex items-center gap-2">
                 <label className="text-xs sm:text-sm font-semibold text-[#334155] shrink-0">
                   कार्यकारी जिल्हा:
@@ -1746,7 +1746,7 @@ export const AppointmentsTab: React.FC = () => {
                     setCurrentDistrict(e.target.value);
                   }}
                   disabled={!!lockedDistrictName && !isSuperAdmin}
-                  className="flex-1 sm:flex-initial px-3 py-2 border border-[#E7E5E4] bg-white text-sm font-semibold text-[#0F172A] rounded-md focus:outline-none focus:border-[#D97706] disabled:bg-[#FDFBF7] disabled:cursor-not-allowed cursor-pointer"
+                  className="flex-1 sm:flex-initial px-2.5 py-1.5 sm:px-3 sm:py-2 border border-[#E7E5E4] bg-white text-sm font-semibold text-[#0F172A] rounded-md focus:outline-none focus:border-[#D97706] disabled:bg-[#FDFBF7] disabled:cursor-not-allowed cursor-pointer"
                 >
                   {MAHARASHTRA_36_DISTRICTS.map((d) => (
                     <option key={d} value={d}>
@@ -1756,7 +1756,7 @@ export const AppointmentsTab: React.FC = () => {
                 </select>
               </div>
 
-              <div className="flex items-center justify-between sm:justify-end gap-2.5 text-xs sm:text-sm border-t sm:border-t-0 pt-2.5 sm:pt-0 border-[#EFE3D4]">
+              <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-2.5 text-xs sm:text-sm border-t sm:border-t-0 pt-2 sm:pt-0 border-[#EFE3D4]">
                 <span className="text-[#475569] font-medium tabular-nums">
                   एकूण पदाधिकारी:{' '}
                   <strong className="text-[#0F172A] font-mono font-bold text-base">
@@ -1789,11 +1789,11 @@ export const AppointmentsTab: React.FC = () => {
           </div>
 
           {/* Portal Navigation Strip: Public Directory Tab + Distinct Prominent Login Capsules */}
-          <div className="border-t border-[#E7E5E4] bg-[#FDFBF7] px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="border-t border-[#E7E5E4] bg-[#FDFBF7] px-2 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2.5">
             <button
               type="button"
               onClick={handleTabClickDirectory}
-              className={`px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-lg border whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold rounded-lg border whitespace-nowrap shrink-0 flex items-center gap-1.5 transition-all cursor-pointer ${
                 activeSubTab === 'directory'
                   ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-xs'
                   : 'bg-white text-[#0F172A] border-[#E7E5E4] hover:bg-[#FDFBF7]'
@@ -1803,36 +1803,36 @@ export const AppointmentsTab: React.FC = () => {
               <span>पदाधिकारी सूची</span>
             </button>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-3">
               <button
                 type="button"
                 onClick={handleTabClickManage}
-                className={`px-5 sm:px-6 py-2 text-sm sm:text-base font-extrabold rounded-lg border whitespace-nowrap shrink-0 flex items-center gap-2 transition-all cursor-pointer ${
+                className={`px-3.5 sm:px-6 py-1.5 sm:py-2 text-xs sm:text-base font-extrabold rounded-lg border whitespace-nowrap shrink-0 flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
                   activeSubTab === 'manage'
                     ? 'bg-[#0F172A] text-white border-[#D97706] shadow-sm ring-1 ring-[#D97706]/50'
                     : 'bg-[#0F172A] hover:bg-[#1E293B] text-white border-[#0F172A] shadow-xs'
                 }`}
               >
-                <Building className="w-4 h-4 shrink-0 text-[#B45309]" />
+                <Building className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#B45309]" />
                 <span>जिल्हाध्यक्ष</span>
                 {!isManageUnlocked && !isSuperAdmin && (
-                  <Lock className="w-4 h-4 shrink-0 text-[#F3DFC1]" />
+                  <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#F3DFC1]" />
                 )}
               </button>
 
               <button
                 type="button"
                 onClick={handleTabClickLetters}
-                className={`px-5 sm:px-6 py-2 text-sm sm:text-base font-extrabold rounded-lg border whitespace-nowrap shrink-0 flex items-center gap-2 transition-all cursor-pointer ${
+                className={`px-3.5 sm:px-6 py-1.5 sm:py-2 text-xs sm:text-base font-extrabold rounded-lg border whitespace-nowrap shrink-0 flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
                   activeSubTab === 'letters'
                     ? 'bg-[#F97316] text-white border-[#D97706] shadow-sm ring-1 ring-[#D97706]/50'
                     : 'bg-[#F97316] hover:bg-[#EA580C] text-white border-[#D97706] shadow-xs'
                 }`}
               >
-                <Award className="w-4 h-4 shrink-0 text-[#B45309]" />
+                <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#B45309]" />
                 <span>राज्याध्यक्ष</span>
                 {!isLettersUnlocked && !isSuperAdmin && (
-                  <Lock className="w-4 h-4 shrink-0 text-[#F3DFC1]" />
+                  <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#F3DFC1]" />
                 )}
               </button>
             </div>
@@ -1845,10 +1845,10 @@ export const AppointmentsTab: React.FC = () => {
         {activeSubTab === 'directory' && (
           <div className="bg-white rounded-lg border border-[#E7E5E4] overflow-hidden shadow-sm">
             {/* Institutional Header */}
-            <div className="bg-[#0F172A] text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#D97706]">
-              <div className="flex items-center gap-2.5">
+            <div className="bg-[#0F172A] text-white px-3 py-2.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 border-b-2 border-[#D97706]">
+              <div className="flex items-center gap-2">
                 <Users className="w-5 h-5 text-[#B45309] shrink-0" />
-                <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-white leading-snug">
+                <h2 className="font-serifDevanagari text-lg sm:text-2xl font-bold text-white leading-snug">
                   जिल्हा कार्यकारणी सूची: {currentDistrict}
                 </h2>
               </div>
@@ -1861,7 +1861,7 @@ export const AppointmentsTab: React.FC = () => {
             </div>
 
             {/* Search Filter Bar */}
-            <div className="p-3.5 sm:p-4 bg-[#FDFBF7] border-b border-[#E7E5E4]">
+            <div className="p-2.5 sm:p-4 bg-[#FDFBF7] border-b border-[#E7E5E4]">
               <div className="relative w-full">
                 <Search className="w-4 h-4 text-[#8B6A4E] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
@@ -1869,27 +1869,27 @@ export const AppointmentsTab: React.FC = () => {
                   placeholder="नाव, पद किंवा तालुका शोधा..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 border border-[#E7E5E4] rounded-md text-sm sm:text-base text-[#0F172A] placeholder:text-[#8B6A4E] focus:outline-none focus:border-[#D97706] bg-white"
+                  className="w-full pl-9 pr-3 py-1.5 sm:py-2 border border-[#E7E5E4] rounded-md text-sm sm:text-base text-[#0F172A] placeholder:text-[#8B6A4E] focus:outline-none focus:border-[#D97706] bg-white"
                 />
               </div>
             </div>
 
             {/* Public List */}
             {isLoading ? (
-              <div className="p-12 text-center text-[#475569] bg-white">
-                <RefreshCw className="w-7 h-7 mx-auto animate-spin text-[#B45309] mb-3" />
-                <p className="text-base font-semibold">पदाधिकारी यादी लोड होत आहे...</p>
+              <div className="p-8 sm:p-12 text-center text-[#475569] bg-white">
+                <RefreshCw className="w-7 h-7 mx-auto animate-spin text-[#B45309] mb-2.5" />
+                <p className="text-sm sm:text-base font-semibold">पदाधिकारी यादी लोड होत आहे...</p>
               </div>
             ) : searchedOfficials.length === 0 ? (
-              <div className="p-12 text-center text-[#475569] bg-white">
-                <Users className="w-9 h-9 mx-auto text-[#C4A88B] mb-2" />
-                <h4 className="font-semibold text-base text-[#0F172A]">
+              <div className="p-8 sm:p-12 text-center text-[#475569] bg-white">
+                <Users className="w-8 h-8 sm:w-9 sm:h-9 mx-auto text-[#C4A88B] mb-2" />
+                <h4 className="font-semibold text-sm sm:text-base text-[#0F172A]">
                   या जिल्ह्यात अजून एकही पदाधिकारी नोंदवलेला नाही.
                 </h4>
               </div>
             ) : (
-              <div className="bg-[#FDFBF7]/70 p-3.5 sm:p-6">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+              <div className="bg-[#FDFBF7]/70 p-2 sm:p-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-5">
                   {searchedOfficials.map((m, idx) => {
                     const displayPost = formatAppointedPostWithTaluka(m.appointedPost, m.taluka);
                     const cadre = normalizeOfficialCadre(m.currentCadre, 'मराठा सेवा संघ सभासद');
@@ -1900,9 +1900,9 @@ export const AppointmentsTab: React.FC = () => {
                     return (
                       <article
                         key={m.id}
-                        className={`relative overflow-hidden rounded-2xl ${tint.surface} border ${tint.border} p-4 sm:p-5 shadow-xs hover:shadow-md hover:border-[#D97706]/50 transition-all duration-200 hover:-translate-y-0.5`}
+                        className={`relative overflow-hidden rounded-xl sm:rounded-2xl ${tint.surface} border ${tint.border} p-2.5 sm:p-5 shadow-xs hover:shadow-md hover:border-[#D97706]/50 transition-all duration-200 hover:-translate-y-0.5`}
                       >
-                        <div className="relative z-10 flex items-center gap-4 sm:gap-5">
+                        <div className="relative z-10 flex items-center gap-2.5 sm:gap-5">
                           {/* Officer Portrait Frame */}
                           {m.photo ? (
                             <img
@@ -1911,20 +1911,20 @@ export const AppointmentsTab: React.FC = () => {
                               loading="lazy"
                               crossOrigin="anonymous"
                               referrerPolicy="no-referrer"
-                              className={`w-24 h-28 sm:w-28 sm:h-32 rounded-xl object-cover object-top border-2 border-white ring-1 ${tint.photoRing} shadow-sm shrink-0 bg-[#FDFBF7]`}
+                              className={`w-20 h-24 sm:w-28 sm:h-32 rounded-xl object-cover object-top border-2 border-white ring-1 ${tint.photoRing} shadow-sm shrink-0 bg-[#FDFBF7]`}
                             />
                           ) : (
                             <div
-                              className={`w-24 h-28 sm:w-28 sm:h-32 rounded-xl bg-[#FDFBF7] border-2 border-white ring-1 ${tint.photoRing} flex flex-col items-center justify-center text-[#8B6A4E] shrink-0`}
+                              className={`w-20 h-24 sm:w-28 sm:h-32 rounded-xl bg-[#FDFBF7] border-2 border-white ring-1 ${tint.photoRing} flex flex-col items-center justify-center text-[#8B6A4E] shrink-0`}
                             >
-                              <ImageIcon className="w-8 h-8 opacity-55" />
+                              <ImageIcon className="w-7 h-7 sm:w-8 sm:h-8 opacity-55" />
                             </div>
                           )}
 
                           {/* Officer Information Column */}
-                          <div className="flex-1 min-w-0 space-y-1.5">
+                          <div className="flex-1 min-w-0 space-y-1 sm:space-y-1.5">
                             <div className="flex items-start justify-between gap-2">
-                              <h3 className="text-lg sm:text-xl font-bold text-[#0F172A] leading-snug break-words">
+                              <h3 className="text-base sm:text-xl font-bold text-[#0F172A] leading-snug break-words">
                                 {fullName}
                               </h3>
                               <span
@@ -1938,7 +1938,7 @@ export const AppointmentsTab: React.FC = () => {
                               {displayPost}
                             </div>
 
-                            <div className={`border-t ${tint.divider} pt-1.5 text-xs sm:text-sm text-[#475569] font-medium leading-relaxed`}>
+                            <div className={`border-t ${tint.divider} pt-1 text-xs sm:text-sm text-[#475569] font-medium leading-relaxed`}>
                               <span>{cadre}</span>
                               {details && (
                                 <>

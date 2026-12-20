@@ -267,20 +267,20 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
   const displayedFilteredCount = hasActiveFilter ? filteredMembers.length : displayedTotalCount;
 
   return (
-    <div className="bg-white rounded-lg border border-[#E7E5E4] overflow-hidden mb-8 shadow-sm">
+    <div className="bg-white rounded-lg border border-[#E7E5E4] overflow-hidden mb-3.5 sm:mb-8 shadow-sm">
       {/* Institutional Header Bar */}
-      <div className="bg-[#0F172A] text-white px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-[#D97706]">
-        <div className="flex items-center gap-2.5">
+      <div className="bg-[#0F172A] text-white px-3 py-2.5 sm:px-5 sm:py-4 flex flex-col md:flex-row md:items-center justify-between gap-2 sm:gap-3 border-b-2 border-[#D97706]">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <Users className="w-5 h-5 text-[#B45309] shrink-0" />
           <div>
-            <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-white leading-snug">
+            <h2 className="font-serifDevanagari text-lg sm:text-2xl font-bold text-white leading-snug">
               नोंदणीकृत अधिकृत सदस्य यादी
             </h2>
           </div>
         </div>
 
         {/* Total Count Metadata & Instant Manual Refresh */}
-        <div className="flex flex-wrap items-center gap-3 self-start md:self-auto text-xs sm:text-sm">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 self-start md:self-auto text-xs sm:text-sm">
           <div className="text-[#FDFBF7] font-medium tabular-nums flex items-center gap-2">
             <span>
               एकूण मंजूर सदस्य:{' '}
@@ -310,7 +310,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
       </div>
 
       {/* Filter, Sort and Search Bar (In-Memory) */}
-      <div className="p-3.5 sm:p-4 bg-[#FDFBF7] border-b border-[#E7E5E4] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div className="p-2.5 sm:p-4 bg-[#FDFBF7] border-b border-[#E7E5E4] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 sm:gap-3">
         {/* Search Input */}
         <div className="relative flex-1">
           <Search className="w-4 h-4 text-[#8B6A4E] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -319,7 +319,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
             placeholder="सदस्य नाव, सदस्य क्र. किंवा तालुक्याने शोधा..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full text-sm pl-9 pr-8 py-2 bg-white border border-[#E7E5E4] rounded focus:outline-none focus:border-[#D97706] text-[#0F172A] placeholder:text-[#8B6A4E] transition-colors"
+            className="w-full text-sm pl-9 pr-8 py-1.5 sm:py-2 bg-white border border-[#E7E5E4] rounded focus:outline-none focus:border-[#D97706] text-[#0F172A] placeholder:text-[#8B6A4E] transition-colors"
           />
           {searchTerm && (
             <button
@@ -334,7 +334,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
         </div>
 
         {/* District, Dependent Taluka & Sort Selector */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2 shrink-0">
           <div className="relative w-full sm:w-44">
             <Filter className="w-3.5 h-3.5 text-[#8B6A4E] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <select
@@ -344,7 +344,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
                 setSelectedDistrict(e.target.value);
                 setSelectedTaluka('');
               }}
-              className="w-full text-sm pl-8 pr-3 py-2 bg-white border border-[#E7E5E4] rounded focus:outline-none focus:border-[#D97706] text-[#0F172A] appearance-none cursor-pointer"
+              className="w-full text-sm pl-8 pr-3 py-1.5 sm:py-2 bg-white border border-[#E7E5E4] rounded focus:outline-none focus:border-[#D97706] text-[#0F172A] appearance-none cursor-pointer"
             >
               <option value="">सर्व जिल्हे ({displayedTotalCount})</option>
               {MAHARASHTRA_DISTRICTS.map((d) => (
@@ -362,7 +362,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
               value={selectedTaluka}
               disabled={!selectedDistrict}
               onChange={(e) => setSelectedTaluka(e.target.value)}
-              className={`w-full text-sm pl-8 pr-3 py-2 border rounded focus:outline-none focus:border-[#D97706] appearance-none transition-colors ${
+              className={`w-full text-sm pl-8 pr-3 py-1.5 sm:py-2 border rounded focus:outline-none focus:border-[#D97706] appearance-none transition-colors ${
                 selectedDistrict
                   ? 'bg-white border-[#E7E5E4] text-[#0F172A] cursor-pointer'
                   : 'bg-[#FDFBF7] border-[#E7E5E4] text-[#8B6A4E] cursor-not-allowed'
@@ -385,7 +385,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
               aria-label="यादीचा क्रम निवडा"
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value as DirectorySortOrder)}
-              className="w-full text-sm pl-8 pr-3 py-2 bg-white border border-[#E7E5E4] rounded focus:outline-none focus:border-[#D97706] appearance-none cursor-pointer font-medium text-[#0F172A]"
+              className="w-full text-sm pl-8 pr-3 py-1.5 sm:py-2 bg-white border border-[#E7E5E4] rounded focus:outline-none focus:border-[#D97706] appearance-none cursor-pointer font-medium text-[#0F172A]"
             >
               <option value="asc">क्र. 1 पासून यादी</option>
               <option value="desc">नवीन सदस्य प्रथम</option>
@@ -395,9 +395,9 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
       </div>
 
       {/* Bold Count Summary Strip Right Below Filter Bar */}
-      <div className="px-4 py-3 bg-[#FDFBF7] border-b border-[#E7E5E4] flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-          <div className="flex items-center gap-2 bg-[#0F172A] text-white px-3.5 py-1.5 rounded-lg shadow-sm">
+      <div className="px-2.5 py-2 sm:px-4 sm:py-3 bg-[#FDFBF7] border-b border-[#E7E5E4] flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-5">
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-[#0F172A] text-white px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg shadow-sm">
             <span className="text-xs sm:text-sm font-bold text-[#F3DFC1]">
               {hasActiveFilter
                 ? `${[selectedDistrict, selectedTaluka].filter(Boolean).join(' • ') || 'शोध निकाल'} (दाखवले):`
@@ -408,7 +408,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
             </span>
           </div>
 
-          <div className="flex items-center gap-2 bg-white border border-[#E7E5E4] text-[#0F172A] px-3.5 py-1.5 rounded-lg shadow-xs">
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-white border border-[#E7E5E4] text-[#0F172A] px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg shadow-xs">
             <span className="text-xs sm:text-sm font-bold text-[#475569]">
               एकूण मंजूर सदस्य:
             </span>
@@ -550,7 +550,7 @@ export const RegisteredMembersDirectory: React.FC<RegisteredMembersDirectoryProp
       )}
 
       {/* Frame Footer with Clean Guidance */}
-      <div className="bg-[#FDFBF7] px-4 py-2.5 border-t border-[#E7E5E4] text-xs sm:text-sm text-[#475569]">
+      <div className="bg-[#FDFBF7] px-2.5 py-2 sm:px-4 sm:py-2.5 border-t border-[#E7E5E4] text-xs sm:text-sm text-[#475569]">
         <div className="font-medium text-[#475569]">
           टीप: उभी व आडवी स्क्रोल बार वापरून (किंवा मोबाईलवर स्क्रीन डावी-उजवी सरकवून) संपूर्ण तपशील पाहता येईल.
         </div>

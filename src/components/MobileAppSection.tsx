@@ -78,7 +78,7 @@ export const MobileAppSection: React.FC = () => {
   return (
     <section
       id="mobile-app-download"
-      className="py-8 sm:py-16 px-2.5 sm:px-6 bg-[#0F172A] text-white relative overflow-hidden"
+      className="py-3.5 sm:py-14 px-2 sm:px-6 bg-[#0F172A] text-white relative overflow-hidden"
     >
       {/* Subtle architectural saffron ambient accent */}
       <div
@@ -91,37 +91,37 @@ export const MobileAppSection: React.FC = () => {
       />
 
       <div className="max-w-[1240px] mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-10 lg:gap-12 items-center">
           {/* Left Column: Copy, 4 Key Features, Store Buttons & QR Code */}
-          <RevealOnScroll className="lg:col-span-7 space-y-6">
+          <RevealOnScroll className="lg:col-span-7 space-y-2.5 sm:space-y-6">
             <div>
-              <span className="text-xs sm:text-sm font-semibold text-[#FDBA74] tracking-wide">
+              <span className="text-[11px] sm:text-sm font-semibold text-[#FDBA74] tracking-wide">
                 अधिकृत Android व Web मोबाईल ॲप
               </span>
-              <h2 className="font-serifDevanagari text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mt-1.5 leading-tight [text-wrap:balance]">
+              <h2 className="font-serifDevanagari text-xl sm:text-3xl md:text-4xl font-extrabold text-white mt-0.5 sm:mt-1.5 leading-tight [text-wrap:balance]">
                 मराठा सेवा संघ आता आपल्या मोबाईलवर
               </h2>
-              <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed max-w-2xl">
+              <p className="text-[13px] sm:text-base text-slate-300 mt-1.5 sm:mt-3 leading-snug sm:leading-relaxed max-w-2xl">
                 ऑनलाईन सदस्यत्व नोंदणी, डिजिटल ओळखपत्र, सर्व पदाधिकारी निर्देशिका आणि ताज्या घडामोडींच्या सूचना एकाच जलद व सुरक्षित ॲपमध्ये मिळवा.
               </p>
             </div>
 
             {/* 4 Key App Features */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3.5">
               {APP_FEATURES.map(({ Icon, title, description }) => (
                 <div
                   key={title}
-                  className="bg-[#1E293B] border border-slate-700/80 rounded-xl p-3 sm:p-4 hover:border-[#EA580C]/60 transition-colors"
+                  className="bg-[#1E293B] border border-slate-700/80 rounded-xl p-2.5 sm:p-4 hover:border-[#EA580C]/60 transition-colors"
                 >
-                  <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[#EA580C]/15 text-[#FB923C] flex items-center justify-center shrink-0">
+                  <div className="flex items-start gap-2.5 sm:gap-3">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#EA580C]/15 text-[#FB923C] flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-bold text-sm sm:text-[15px] text-white leading-snug">
+                      <h3 className="font-bold text-[13.5px] sm:text-[15px] text-white leading-snug">
                         {title}
                       </h3>
-                      <p className="text-xs sm:text-[13px] text-slate-300 mt-1 leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-slate-300 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
                         {description}
                       </p>
                     </div>
@@ -131,14 +131,14 @@ export const MobileAppSection: React.FC = () => {
             </div>
 
             {/* Store Buttons + Live Scannable QR Code */}
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="pt-0.5 sm:pt-2 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-5">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <button
                   type="button"
                   onClick={handleGooglePlayClick}
-                  className="mss-btn-saffron inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-bold text-white cursor-pointer whitespace-nowrap"
+                  className="mss-btn-saffron inline-flex items-center gap-2 px-3.5 py-2 sm:px-5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer whitespace-nowrap"
                 >
-                  <Download className="w-4 h-4 shrink-0" />
+                  <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   <span>
                     {isInstallable
                       ? 'ॲप इन्स्टॉल करा (Android)'
@@ -154,16 +154,16 @@ export const MobileAppSection: React.FC = () => {
                     triggerButtonRipple(e);
                     setShowIOSModal(true);
                   }}
-                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-bold bg-[#1E293B] hover:bg-slate-700 text-white border border-slate-600 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 sm:px-5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold bg-[#1E293B] hover:bg-slate-700 text-white border border-slate-600 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <Smartphone className="w-4 h-4 text-[#FDBA74] shrink-0" />
+                  <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FDBA74] shrink-0" />
                   <span>App Store / iPhone</span>
                 </button>
               </div>
 
               {/* Scannable QR Card */}
-              <div className="flex items-center gap-3 bg-white text-[#0F172A] rounded-xl p-2.5 pr-4 w-fit shadow-lg">
-                <div className="w-16 h-16 rounded-lg overflow-hidden bg-white border border-slate-200 flex items-center justify-center shrink-0">
+              <div className="flex items-center gap-2.5 sm:gap-3 bg-white text-[#0F172A] rounded-xl p-2 pr-3 sm:p-2.5 sm:pr-4 w-fit shadow-lg">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg overflow-hidden bg-white border border-slate-200 flex items-center justify-center shrink-0">
                   {qrDataUrl ? (
                     <img
                       src={qrDataUrl}
@@ -173,7 +173,7 @@ export const MobileAppSection: React.FC = () => {
                       className="w-full h-full object-contain"
                     />
                   ) : (
-                    <Smartphone className="w-6 h-6 text-[#0F172A]" />
+                    <Smartphone className="w-5 h-5 sm:w-6 sm:h-6 text-[#0F172A]" />
                   )}
                 </div>
                 <div className="text-left">
@@ -190,7 +190,7 @@ export const MobileAppSection: React.FC = () => {
 
           {/* Right Column: Interactive 3D Mobile App Mockup */}
           <RevealOnScroll delayMs={120} className="lg:col-span-5 flex justify-center">
-            <div className="mss-phone-stage py-4">
+            <div className="mss-phone-stage py-1 sm:py-4">
               <div className="mss-phone-3d relative w-[268px] sm:w-[290px] rounded-[36px] bg-slate-900 p-3 border-[4px] border-slate-700 shadow-[0_28px_60px_-15px_rgba(0,0,0,0.65)]">
                 {/* Speaker notch */}
                 <div
