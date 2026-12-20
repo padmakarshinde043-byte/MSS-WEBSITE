@@ -290,38 +290,32 @@ h1, h2, h3, .serif-marathi {
 
 @keyframes mhsPageTurnNext {
   0% {
-    opacity: 0.72;
-    transform: perspective(1200px) translate3d(26%, 0, 0) rotateY(-5deg);
-    transform-origin: left center;
+    opacity: 0.6;
+    transform: translate3d(18px, 0, 0);
   }
   100% {
     opacity: 1;
-    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
-    transform-origin: left center;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes mhsPageTurnPrev {
   0% {
-    opacity: 0.72;
-    transform: perspective(1200px) translate3d(-26%, 0, 0) rotateY(5deg);
-    transform-origin: right center;
+    opacity: 0.6;
+    transform: translate3d(-18px, 0, 0);
   }
   100% {
     opacity: 1;
-    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg);
-    transform-origin: right center;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .mhs-page-turn-next {
-  animation: mhsPageTurnNext 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform, opacity;
+  animation: mhsPageTurnNext 0.2s ease-out both;
 }
 
 .mhs-page-turn-prev {
-  animation: mhsPageTurnPrev 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform, opacity;
+  animation: mhsPageTurnPrev 0.2s ease-out both;
 }
 
 .mhs-modal-enter {

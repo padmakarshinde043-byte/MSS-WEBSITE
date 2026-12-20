@@ -22,53 +22,12 @@ const OFFICE_BEARER_ALIAS_TABS = new Set([
 
 export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPrefetchTab }) => {
   const scrollNavRef = useRef<HTMLDivElement | null>(null);
-  const logoTapCountRef = useRef<number>(0);
-  const logoTapTimerRef = useRef<number | null>(null);
 
   const navItems = MAIN_NAV_PAGES;
 
   const handleNavClick = (id: string) => {
     setCurrentTab(id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  useEffect(() => {
-    return () => {
-      if (logoTapTimerRef.current !== null) {
-        window.clearTimeout(logoTapTimerRef.current);
-      }
-    };
-  }, []);
-
-  // Secret 5-tap gesture on the organization logo opens Admin Login
-  const handleLogoClick = () => {
-    if (logoTapTimerRef.current !== null) {
-      window.clearTimeout(logoTapTimerRef.current);
-    }
-
-    const nextCount = logoTapCountRef.current + 1;
-    logoTapCountRef.current = nextCount;
-
-    if (nextCount === 3) {
-      onPrefetchTab?.('admin');
-    }
-
-    if (nextCount >= 5) {
-      logoTapCountRef.current = 0;
-      logoTapTimerRef.current = null;
-      setCurrentTab('admin');
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
-    }
-
-    logoTapTimerRef.current = window.setTimeout(() => {
-      logoTapCountRef.current = 0;
-      logoTapTimerRef.current = null;
-    }, 2500);
-
-    if (nextCount === 1 && currentTab !== 'home') {
-      handleNavClick('home');
-    }
   };
 
   useEffect(() => {
@@ -87,50 +46,25 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
 
       {/* Main Identity Row */}
       <div className="border-b border-slate-200/60">
-        <div className="max-w-[1320px] mx-auto px-2 sm:px-5 lg:px-6 py-2.5 sm:py-3.5 md:py-4 flex items-center justify-between gap-2 sm:gap-3.5 md:gap-5">
-          {/* Left: Rajmata Jijau circular golden portrait + Official emblem */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="max-w-[1320px] mx-auto px-2 sm:px-5 lg:px-6 py-2 sm:py-3 md:py-3.5 flex items-center justify-between gap-1.5 sm:gap-3.5 md:gap-5">
+          {/* Left: Rajmata Jijau rectangular rounded portrait */}
+          <div className="flex items-center shrink-0">
             <RoyalMedallionPortrait
-              src={resolvePublicUrl('/images/rajmata-jijau-opt.webp')}
+              src={resolvePublicUrl('/images/jijau-header-crop.jpg')}
               alt="राष्ट्रमाता राजमाता जिजाऊ"
               title="राष्ट्रमाता राजमाता जिजाऊ"
               caption="राजमाता जिजाऊ"
               objectPositionClass="object-top"
             />
-
-            <button
-              type="button"
-              onClick={handleLogoClick}
-              className="flex items-center group focus:outline-none shrink-0 touch-manipulation select-none cursor-pointer"
-              aria-label="मराठा सेवा संघ महाराष्ट्र राज्य मुख्यपृष्ठ"
-            >
-              <div className="p-[2px] rounded-xl bg-[#FFF7ED] border border-[#EA580C]/40 shadow-xs group-hover:scale-[1.04] transition-transform">
-                <img
-                  src={resolvePublicUrl('/mss-logo.svg')}
-                  alt="मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत मानचिन्ह"
-                  width="60"
-                  height="60"
-                  loading="eager"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
-                  className="w-11 h-11 min-[390px]:w-12 min-[390px]:h-12 sm:w-14 sm:h-14 md:w-[60px] md:h-[60px] object-contain rounded-[9px] bg-[#F8D200]"
-                />
-              </div>
-            </button>
           </div>
 
-          {/* Center: Bold Trustworthy Organization Lockup */}
+          {/* Center: Bold Trustworthy Organization Lockup (founding tagline removed from header) */}
           <button
             type="button"
             onClick={() => handleNavClick('home')}
             className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-1 focus:outline-none group cursor-pointer"
           >
-            <span className="hidden min-[380px]:block text-[11px] sm:text-[13px] font-semibold text-[#C2410C] tracking-wide leading-tight mb-0.5">
-              महाराष्ट्र राज्य · स्थापना 1 सप्टेंबर 1990
-            </span>
-
-            <span className="block font-serifDevanagari font-extrabold text-[17px] min-[370px]:text-[19px] min-[420px]:text-[22px] sm:text-[28px] md:text-[32px] lg:text-[36px] text-[#0F172A] group-hover:text-[#EA580C] transition-colors tracking-tight leading-[1.18]">
+            <span className="block font-serifDevanagari font-extrabold text-[18px] min-[370px]:text-[20px] min-[420px]:text-[23px] sm:text-[29px] md:text-[34px] lg:text-[38px] text-[#0F172A] group-hover:text-[#EA580C] transition-colors tracking-tight leading-[1.18]">
               मराठा सेवा संघ महाराष्ट्र राज्य
             </span>
 
@@ -139,8 +73,8 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
             </span>
           </button>
 
-          {/* Right: Notification Bell + Chhatrapati Shivaji Maharaj Portrait */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {/* Right: Notification Bell + Chhatrapati Shivaji Maharaj rectangular rounded portrait */}
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <HeaderPushBellButton
               onNavigatePath={(path) => {
                 const targetTab = resolveTabFromLocation(path, '');
@@ -149,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
             />
 
             <RoyalMedallionPortrait
-              src={resolvePublicUrl('/images/chhatrapati-shivaji-opt.webp')}
+              src={resolvePublicUrl('/images/shivaji-header-crop.jpg')}
               alt="छत्रपती शिवाजी महाराज"
               title="छत्रपती शिवाजी महाराज"
               caption="छत्रपती शिवाजी महाराज"

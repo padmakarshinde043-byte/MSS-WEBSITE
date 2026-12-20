@@ -843,9 +843,8 @@ export function App() {
         style={
           bookSwipe.dragX !== 0
             ? {
-                transform: `perspective(1200px) translate3d(${bookSwipe.dragX}px, 0, 0) rotateY(${(-bookSwipe.dragX / 120) * 3.5}deg)`,
-                transition: bookSwipe.isDragging ? 'none' : 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
-                willChange: 'transform',
+                transform: `translate3d(${bookSwipe.dragX}px, 0, 0)`,
+                transition: bookSwipe.isDragging ? 'none' : 'transform 180ms ease-out',
               }
             : undefined
         }

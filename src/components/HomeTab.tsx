@@ -17,6 +17,7 @@ import { optimizeCloudinaryImageUrl } from '../utils/imageOptimize';
 import { useFounderPhoto } from '../utils/founderPhoto';
 import { MarathaSectionDivider } from './MarathaHeritageMotifs';
 import { MobileAppSection } from './MobileAppSection';
+import { resolvePublicUrl } from '../utils/publicUrl';
 
 interface HomeTabProps {
   setCurrentTab: (tab: string) => void;
@@ -33,6 +34,36 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 }) => {
   const [fullScreenPhoto, setFullScreenPhoto] = useState<string | null>(null);
   const { photoSrc: founderPhotoSrc } = useFounderPhoto();
+  const logoTapCountRef = useRef<number>(0);
+  const logoTapTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (logoTapTimerRef.current !== null) {
+        window.clearTimeout(logoTapTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Secret 5-tap gesture on the bold organization logo opens Admin Login
+  const handleHeroLogoTap = () => {
+    if (logoTapTimerRef.current !== null) {
+      window.clearTimeout(logoTapTimerRef.current);
+    }
+    const nextCount = logoTapCountRef.current + 1;
+    logoTapCountRef.current = nextCount;
+    if (nextCount >= 5) {
+      logoTapCountRef.current = 0;
+      logoTapTimerRef.current = null;
+      setCurrentTab('admin');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+    logoTapTimerRef.current = window.setTimeout(() => {
+      logoTapCountRef.current = 0;
+      logoTapTimerRef.current = null;
+    }, 2500);
+  };
 
   // Interactive subtle 3D tilt state for Founder Profile Card
   const founderCardRef = useRef<HTMLDivElement | null>(null);
@@ -103,12 +134,33 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 <span>नोंदणीकृत सामाजिक संघटना · क्र. {ORG_DETAILS.registrationShort}</span>
               </div>
 
-              <h1 className="font-serifDevanagari text-[clamp(2.25rem,4.5vw,3.65rem)] font-extrabold leading-[1.15] tracking-tight text-[#0F172A] [text-wrap:balance]">
-                मराठा सेवा संघ
-                <span className="block text-[#EA580C] text-[clamp(1.25rem,2.3vw,1.9rem)] font-bold mt-1">
-                  महाराष्ट्र राज्य · बहुजन हिताय - बहुजन सुखाय
-                </span>
-              </h1>
+              <div className="flex items-center gap-3 sm:gap-4 md:gap-5">
+                <button
+                  type="button"
+                  onClick={handleHeroLogoTap}
+                  aria-label="मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत मानचिन्ह"
+                  className="shrink-0 p-[3px] rounded-2xl bg-gradient-to-br from-[#F59E0B] via-[#EA580C] to-[#C2410C] shadow-[0_8px_22px_-8px_rgba(194,65,12,0.5)] focus:outline-none touch-manipulation select-none cursor-pointer"
+                >
+                  <img
+                    src={resolvePublicUrl('/mss-logo.svg')}
+                    alt="मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत मानचिन्ह"
+                    width="88"
+                    height="88"
+                    loading="eager"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
+                    className="w-16 h-16 sm:w-20 sm:h-20 md:w-[88px] md:h-[88px] object-contain rounded-[13px] bg-[#F8D200] block"
+                  />
+                </button>
+
+                <h1 className="min-w-0 font-serifDevanagari text-[clamp(2rem,4.5vw,3.5rem)] font-extrabold leading-[1.15] tracking-tight text-[#0F172A] [text-wrap:balance]">
+                  मराठा सेवा संघ
+                  <span className="block text-[#EA580C] text-[clamp(1.1rem,2.2vw,1.75rem)] font-bold mt-1 leading-snug">
+                    महाराष्ट्र राज्य · बहुजन हिताय - बहुजन सुखाय
+                  </span>
+                </h1>
+              </div>
 
               <p className="text-[15px] sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
                 दि. 1 सप्टेंबर 1990 रोजी अकोला येथे स्थापित — शिक्षण सत्ता, अर्थसत्ता, धर्मसत्ता, राजसत्ता व प्रचार-प्रसार माध्यम सत्ता या पंचसूत्रीद्वारे व 34 विशेष कक्षांच्या माध्यमातून कार्यरत राज्यस्तरीय सामाजिक व्यासपीठ.

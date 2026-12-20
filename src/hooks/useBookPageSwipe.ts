@@ -27,7 +27,7 @@ const TRIGGER_DISTANCE_PX = 68;
 const FLICK_DISTANCE_PX = 42;
 const FLICK_VELOCITY = 0.45; // px/ms
 const PREVIEW_THRESHOLD_PX = 24;
-const MAX_DRAG_PX = 120;
+const MAX_DRAG_PX = 64;
 
 function hasScrollableHorizontalAncestor(el: EventTarget | null, boundary: HTMLElement): boolean {
   let node = el instanceof HTMLElement ? el : null;
@@ -199,7 +199,7 @@ export function useBookPageSwipe(
           animTimerRef.current = window.setTimeout(() => {
             setTurnAnimClass('');
             animTimerRef.current = null;
-          }, 340);
+          }, 220);
           return;
         }
       }
