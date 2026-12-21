@@ -330,8 +330,8 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
 
                 {/* Founder Identity & Editorial Summary */}
                 <div className="flex-1 text-center md:text-left space-y-2 sm:space-y-4">
-                  <div className="inline-flex items-center gap-2 text-[#FBBF24] text-xs sm:text-sm font-bold">
-                    <Award className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                  <div className="inline-flex items-center gap-2 text-[#C2410C] text-xs sm:text-sm font-extrabold">
+                    <Award className="w-4 h-4 text-[#EA580C] shrink-0" />
                     <span itemProp="jobTitle">
                       संस्थापक अध्यक्ष, मराठा सेवा संघ
                     </span>
@@ -340,17 +340,17 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                   <div className="space-y-1.5">
                     <h1
                       itemProp="name"
-                      className="font-serifDevanagari text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white leading-tight tracking-tight"
+                      className="font-serifDevanagari text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0E3066] leading-tight tracking-tight"
                     >
                       युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर
                     </h1>
-                    <p className="text-base sm:text-lg font-bold text-[#FBBF24]">
+                    <p className="text-base sm:text-lg font-extrabold text-[#C2410C]">
                       संपूर्ण जीवनचरित्र, विचार आणि कार्य
                     </p>
                   </div>
 
                   {/* Clean Unboxed Metadata Strip */}
-                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-sm text-[#CBD8F0] font-medium pt-1">
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-sm text-[#254A84] font-semibold pt-1">
                     <span className="tabular-nums">जन्म: 5 जानेवारी 1950</span>
                     <span aria-hidden="true">·</span>
                     <span>अंत्री खेडेकर, ता. चिखली, जि. बुलढाणा</span>
@@ -358,9 +358,9 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                     <span>B.E. Civil, LL.B.</span>
                   </div>
 
-                  <p className="text-[14.5px] sm:text-base text-[#E2ECFF] leading-relaxed max-w-2xl">
+                  <p className="text-[14.5px] sm:text-base text-[#1E3F74] leading-relaxed max-w-2xl">
                     मराठा-बहुजन समाजाच्या शैक्षणिक, सामाजिक, आर्थिक आणि सांस्कृतिक परिवर्तनासाठी 1990 मध्ये अकोला येथे{' '}
-                    <strong className="text-white">मराठा सेवा संघाची</strong> स्थापना करून पंचसत्तेची लोकचळवळ उभारणारे प्रबोधनकार, लेखक, विचारवंत आणि संघटक.
+                    <strong className="text-[#0E3066]">मराठा सेवा संघाची</strong> स्थापना करून पंचसत्तेची लोकचळवळ उभारणारे प्रबोधनकार, लेखक, विचारवंत आणि संघटक.
                   </p>
 
                   {/* Organization Reference + Direct Contact Actions */}
@@ -376,15 +376,15 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                       itemProp="telephone"
                       className="mss-btn-saffron inline-flex items-center gap-2 rounded-xl font-extrabold text-sm px-4 py-2.5"
                     >
-                      <Phone className="w-4 h-4 text-[#081A3B]" />
+                      <Phone className="w-4 h-4 text-[#0E3066]" />
                       <span className="tabular-nums">+91 {ORG_DETAILS.founderPresident.phone}</span>
                     </a>
                     <a
                       href={`mailto:${ORG_DETAILS.email}`}
                       itemProp="email"
-                      className="inline-flex items-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-sm px-4 py-2.5 transition-colors"
+                      className="inline-flex items-center gap-2 rounded-xl bg-white/90 hover:bg-white text-[#0E3066] border border-[#FDBA74] font-bold text-sm px-4 py-2.5 transition-colors shadow-2xs"
                     >
-                      <Mail className="w-4 h-4 text-[#FBBF24]" />
+                      <Mail className="w-4 h-4 text-[#EA580C]" />
                       <span>{ORG_DETAILS.email}</span>
                     </a>
                   </div>
@@ -395,7 +395,7 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
             {/* Interactive In-Page Chapter Jump Bar */}
             <nav
               aria-label="जीवनचरित्र विभाग नेव्हिगेशन"
-              className="bg-[#081A3B]/75 border-t border-white/15 px-2.5 sm:px-8 py-2 sm:py-3"
+              className="bg-white/75 border-t border-[#FDBA74] px-2.5 sm:px-8 py-2 sm:py-3"
             >
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                 {SECTION_LINKS.map((link) => {
@@ -407,8 +407,8 @@ export const FounderProfileTab: React.FC<FounderProfileTabProps> = ({ setCurrent
                       onClick={() => scrollToSection(link.id)}
                       className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#081A3B] shadow-xs'
-                          : 'text-[#E2ECFF] hover:text-white hover:bg-white/10 border border-white/10'
+                          ? 'bg-gradient-to-b from-[#FFEDD5] via-[#FED7AA] to-[#FB923C] text-[#0E3066] border border-[#F97316] shadow-xs'
+                          : 'text-[#123873] hover:text-[#0E3066] hover:bg-white border border-[#FDBA74]/70'
                       }`}
                     >
                       {link.label}

@@ -233,18 +233,18 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
             ? `नोटिफिकेशन पहा — ${unreadCount} न उघडलेले`
             : 'सर्व नोटिफिकेशन पहा'
         }
-        className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] shadow-md ${
+        className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] shadow-sm ${
           isOpen
-            ? 'bg-[#FEF3C7] border-[#FBBF24] text-[#081A3B]'
+            ? 'bg-[#FFEDD5] border-[#F97316] text-[#0E3066]'
             : unreadCount > 0
-              ? 'bg-white border-[#FBBF24] text-[#D97706] hover:bg-[#FFFBEB]'
-              : 'bg-white border-white/80 text-[#0B2350] hover:border-[#FBBF24] hover:text-[#133B76]'
+              ? 'bg-white border-[#F97316] text-[#EA580C] hover:bg-[#FFF7ED]'
+              : 'bg-white/95 border-[#FDBA74] text-[#0E3066] hover:border-[#F97316] hover:text-[#1D4ED8]'
         }`}
       >
         {unreadCount > 0 && (
           <span
             aria-hidden="true"
-            className="absolute inset-0 rounded-full border-2 border-[#FBBF24]/70 animate-ping pointer-events-none"
+            className="absolute inset-0 rounded-full border-2 border-[#FB923C]/70 animate-ping pointer-events-none"
           />
         )}
         {unreadCount > 0 ? (
@@ -254,7 +254,7 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
         )}
 
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F59E0B] text-[#081A3B] text-[10px] font-black leading-none flex items-center justify-center border-2 border-white shadow-xs">
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FB923C] text-[#0E3066] text-[10px] font-black leading-none flex items-center justify-center border-2 border-white shadow-xs">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
@@ -264,19 +264,19 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
         <div
           role="dialog"
           aria-label="नोटिफिकेशन यादी"
-          className="fixed sm:absolute top-[74px] sm:top-12 right-2 left-2 sm:left-auto sm:right-0 sm:w-[400px] z-[95] rounded-2xl bg-white border border-[#CFE0FA] shadow-2xl overflow-hidden flex flex-col max-h-[78vh] sm:max-h-[540px]"
+          className="fixed sm:absolute top-[74px] sm:top-12 right-2 left-2 sm:left-auto sm:right-0 sm:w-[400px] z-[95] rounded-2xl bg-white border border-[#FDBA74] shadow-2xl overflow-hidden flex flex-col max-h-[78vh] sm:max-h-[540px]"
         >
           {/* Header */}
-          <div className="mss-sapphire-showcase px-4 py-3 flex items-center justify-between gap-2 border-b border-white/15">
+          <div className="mss-sapphire-showcase border-0 border-b border-[#FDBA74] px-4 py-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-lg mss-icon-amber flex items-center justify-center shrink-0">
                 <Bell className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-serifDevanagari text-[15px] font-extrabold leading-tight truncate text-white">
+                <h3 className="font-serifDevanagari text-[15px] font-extrabold leading-tight truncate text-[#0E3066]">
                   मराठा सेवा संघ नोटिफिकेशन
                 </h3>
-                <p className="text-xs text-[#CBD5E1] leading-tight mt-0.5">
+                <p className="text-xs text-[#254A84] font-semibold leading-tight mt-0.5">
                   एकूण {notifications.length} • न उघडलेले {unreadCount}
                 </p>
               </div>
@@ -289,7 +289,7 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
                 disabled={isLoading}
                 title="रिफ्रेश करा"
                 aria-label="नोटिफिकेशन रिफ्रेश करा"
-                className="p-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-white/15 transition-colors cursor-pointer disabled:opacity-50"
+                className="p-1.5 rounded-lg text-[#254A84] hover:text-[#0E3066] hover:bg-white/70 transition-colors cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
               </button>
@@ -298,7 +298,7 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
                 onClick={() => setIsOpen(false)}
                 title="बंद करा"
                 aria-label="नोटिफिकेशन पॅनेल बंद करा"
-                className="p-1.5 rounded-lg text-slate-200 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#254A84] hover:text-[#0E3066] hover:bg-white/70 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -306,15 +306,15 @@ export const HeaderPushBellButton: React.FC<HeaderPushBellButtonProps> = ({ onNa
           </div>
 
           {/* Filter & Mark All Read Bar */}
-          <div className="px-3 py-2 bg-[#F4F8FF] border-b border-[#D7E3F4] flex items-center justify-between gap-2 flex-wrap">
+          <div className="px-3 py-2 bg-[#F4F9FF] border-b border-[#DCEAFE] flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-1 text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setFilterMode('all')}
                 className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
                   filterMode === 'all'
-                    ? 'bg-[#133B76] text-white'
-                    : 'bg-white text-[#253858] border border-[#CFE0FA] hover:bg-[#EAF1FF]'
+                    ? 'bg-[#2563EB] text-white'
+                    : 'bg-white text-[#254A84] border border-[#BFDBFE] hover:bg-[#EAF2FF]'
                 }`}
               >
                 सर्व ({notifications.length})

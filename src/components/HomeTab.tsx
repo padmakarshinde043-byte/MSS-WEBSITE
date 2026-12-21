@@ -139,7 +139,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   type="button"
                   onClick={handleHeroLogoTap}
                   aria-label="मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत मानचिन्ह"
-                  className="shrink-0 p-[2.5px] sm:p-[3px] rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#FBBF24] via-[#1D54A6] to-[#081A3B] shadow-[0_8px_22px_-8px_rgba(13,43,91,0.5)] focus:outline-none touch-manipulation select-none cursor-pointer"
+                  className="shrink-0 p-[2.5px] sm:p-[3px] rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#FDBA74] via-[#60A5FA] to-[#FB923C] shadow-[0_8px_20px_-8px_rgba(59,130,246,0.38)] focus:outline-none touch-manipulation select-none cursor-pointer"
                 >
                   <img
                     src={resolvePublicUrl('/mss-logo.svg')}
@@ -186,7 +186,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   onClick={scrollToAppSection}
                   className="mss-btn-royal-blue font-bold px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-[13.5px] sm:text-[15.5px] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
                 >
-                  <Smartphone className="w-4 h-4 text-[#FDE68A]" />
+                  <Smartphone className="w-4 h-4 text-white" />
                   <span>मोबाईल ॲप डाउनलोड करा</span>
                 </button>
               </div>
@@ -232,15 +232,15 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   title="नोंदणीकृत अधिकृत सदस्य यादी पहा"
                   className="mss-sapphire-showcase rounded-2xl px-2.5 sm:px-3.5 py-2.5 sm:py-3.5 text-center transition-transform hover:-translate-y-0.5 cursor-pointer group"
                 >
-                  <div className="w-8 h-[3px] rounded-full bg-[#FBBF24] mx-auto mb-1.5" />
-                  <strong className="block text-[22px] sm:text-[28px] font-extrabold text-[#FDE68A] leading-none group-hover:scale-105 transition-transform">
+                  <div className="w-8 h-[3px] rounded-full bg-[#F97316] mx-auto mb-1.5" />
+                  <strong className="block text-[22px] sm:text-[28px] font-extrabold text-[#C2410C] leading-none group-hover:scale-105 transition-transform">
                     {typeof registeredMembersCount === 'number' ? (
                       <AnimatedCounter target={registeredMembersCount} />
                     ) : (
                       '...'
                     )}
                   </strong>
-                  <span className="text-[12.5px] sm:text-[13.5px] text-slate-100 font-bold mt-1 block leading-tight">
+                  <span className="text-[12.5px] sm:text-[13.5px] text-[#0E3066] font-bold mt-1 block leading-tight">
                     अधिकृत सदस्य
                   </span>
                 </button>
@@ -254,22 +254,22 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                 onMouseMove={handleCardMouseMove}
                 onMouseLeave={handleCardMouseLeave}
                 style={tiltStyle}
-                className="mss-glossy-card text-[#091D42] rounded-2xl overflow-hidden will-change-transform"
+                className="mss-glossy-card border-[#FDBA74] text-[#0E3066] rounded-2xl overflow-hidden will-change-transform"
               >
-                <div className="h-[4px] w-full bg-gradient-to-r from-[#091D42] via-[#1D54A6] to-[#F59E0B]" />
+                <div className="h-[4px] w-full bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]" />
 
                 <div className="p-3.5 sm:p-5.5">
                   <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-4">
-                    <span className="text-xs sm:text-[13.5px] font-bold text-[#133B76] tracking-wide">
+                    <span className="text-xs sm:text-[13.5px] font-bold text-[#1D4ED8] tracking-wide">
                       संस्थापक नेतृत्व · मराठा सेवा संघ
                     </span>
-                    <span className="text-xs font-mono font-bold text-[#4B5E7C]">
+                    <span className="text-xs font-mono font-bold text-[#4B6894]">
                       EST. 1990
                     </span>
                   </div>
 
                   <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
-                    <div className="p-[2.5px] rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#FBBF24] via-[#1D54A6] to-[#081A3B] shrink-0 shadow-sm">
+                    <div className="p-[2.5px] rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#FDBA74] via-[#60A5FA] to-[#FB923C] shrink-0 shadow-sm">
                       <img
                         src={founderPhotoSrc}
                         alt={`${ORG_DETAILS.founderPresident.name} — ${ORG_DETAILS.founderPresident.role}, ${ORG_DETAILS.name}`}
@@ -314,7 +314,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                   </blockquote>
 
                   <div className="pt-2.5 sm:pt-3.5 border-t border-[#DBE4F0] flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <span className="bg-[#0B2350] text-white font-semibold px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-[13.5px] font-mono tabular-nums allow-copy select-text shadow-xs">
+                    <span className="mss-btn-royal-blue font-semibold px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-[13.5px] font-mono tabular-nums allow-copy select-text">
                       कार्यालय: {ORG_DETAILS.founderPresident.phone}
                     </span>
                     <button

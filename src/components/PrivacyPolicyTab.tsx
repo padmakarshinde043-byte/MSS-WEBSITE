@@ -12,15 +12,15 @@ export const PrivacyPolicyTab: React.FC = () => {
               <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7" />
             </div>
             <div>
-              <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#FBBF24]">
+              <span className="text-xs sm:text-sm uppercase tracking-widest font-extrabold text-[#C2410C]">
                 अधिकृत धोरण व कायदेशीर माहिती
               </span>
-              <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-white">
+              <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0E3066]">
                 Privacy &amp; Copyright Policy
               </h1>
             </div>
           </div>
-          <p className="text-xs sm:text-sm text-[#E2ECFA] font-medium pt-2 border-t border-white/15">
+          <p className="text-xs sm:text-sm text-[#254A84] font-semibold pt-2 border-t border-[#FDBA74]/60">
             शेवटचे अद्यतन: 19 नोव्हेंबर 2026
           </p>
         </div>

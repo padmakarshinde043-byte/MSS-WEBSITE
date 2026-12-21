@@ -117,10 +117,10 @@ export const AdvisoryBoardTab: React.FC = () => {
       {/* Page Header */}
       <div className="max-w-[1240px] mx-auto px-2 sm:px-6 mb-3 sm:mb-6">
         <div className="mss-sapphire-showcase rounded-2xl p-3.5 sm:p-6">
-          <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#FBBF24]">
+          <span className="text-xs sm:text-sm uppercase tracking-widest font-extrabold text-[#C2410C]">
             मार्गदर्शन व कायदेशीर सल्ला
           </span>
-          <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-white mt-0.5">
+          <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0E3066] mt-0.5">
             राज्य सल्लागार मंडळ
           </h1>
         </div>

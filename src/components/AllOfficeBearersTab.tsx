@@ -25,11 +25,11 @@ interface CapsuleMeta {
 // Light glossy royal pastel palettes (pure Tailwind GPU-friendly classes, fast load)
 const ROYAL_CARD_THEMES = [
   {
-    card: 'bg-gradient-to-br from-white via-[#F9FBFF] to-[#EEF4FF] border-[#CFE0FA]',
-    accentBar: 'bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#60A5FA]',
-    badge: 'mss-icon-blue text-[#FDE68A]',
-    roleText: 'text-[#133B76]',
-    phoneBg: 'bg-white/95 text-[#081A3B] border-[#CFE0FA]',
+    card: 'bg-gradient-to-br from-white via-[#F9FBFF] to-[#EBF4FF] border-[#FDBA74]',
+    accentBar: 'bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#FB923C]',
+    badge: 'mss-icon-blue text-white',
+    roleText: 'text-[#1D4ED8]',
+    phoneBg: 'bg-white/95 text-[#0E3066] border-[#FDBA74]',
   },
   {
     card: 'bg-gradient-to-br from-white via-[#FFFDF7] to-[#FEF5E4] border-[#F4DFB4]',
@@ -259,10 +259,10 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleCapsuleClick(cap.id)}
-                className={`mhs-btn-press inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[12.5px] sm:text-[14.5px] font-bold border transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] ${
+                className={`mhs-btn-press inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[12.5px] sm:text-[14.5px] font-bold border transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] ${
                   isActive
-                    ? 'bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#081A3B] border-[#FDE68A] shadow-[0_4px_12px_-3px_rgba(245,158,11,0.45)] font-extrabold'
-                    : 'mss-glossy-card text-[#091D42] hover:border-[#2563EB]/60 hover:text-[#133B76]'
+                    ? 'bg-gradient-to-b from-[#FFEDD5] via-[#FED7AA] to-[#FB923C] text-[#0E3066] border-[#F97316] shadow-[0_4px_12px_-3px_rgba(249,115,22,0.38)] font-extrabold'
+                    : 'mss-glossy-card text-[#0E3066] hover:border-[#FB923C] hover:text-[#1D4ED8]'
                 }`}
               >
                 <span>{cap.label}</span>
@@ -300,19 +300,19 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
             </div>
           ) : activeCapsule === 'jijau_brigade' ? (
             <div>
-              {/* Luminous Royal Sapphire Panel Header */}
-              <div className="mss-sapphire-showcase border-0 border-b border-white/15 px-3 sm:px-5 py-2.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              {/* Luminous Glossy Light-Sky Panel Header */}
+              <div className="mss-sapphire-showcase border-0 border-b border-[#FDBA74] px-3 sm:px-5 py-2.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
                     <Crown className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div className="min-w-0">
-                    <h2 className="font-serifDevanagari text-[17px] sm:text-xl font-extrabold text-white leading-tight">
+                    <h2 className="font-serifDevanagari text-[17px] sm:text-xl font-extrabold text-[#0E3066] leading-tight">
                       जिजाऊ ब्रिगेड — राज्य कार्यकारिणी
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-200 leading-tight mt-0.5">
+                    <p className="text-xs sm:text-sm text-[#254A84] font-semibold leading-tight mt-0.5">
                       एकूण{' '}
-                      <span className="font-mono tabular-nums text-[#FDE68A] font-bold">
+                      <span className="font-mono tabular-nums text-[#C2410C] font-extrabold">
                         {filteredWomenLeaders.length}
                       </span>{' '}
                       पदाधिकारी
@@ -377,19 +377,19 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
             </div>
           ) : activeStaticGroup ? (
             <div>
-              {/* Luminous Royal Sapphire Panel Header */}
-              <div className="mss-sapphire-showcase border-0 border-b border-white/15 px-3 sm:px-5 py-2.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              {/* Luminous Glossy Light-Sky Panel Header */}
+              <div className="mss-sapphire-showcase border-0 border-b border-[#FDBA74] px-3 sm:px-5 py-2.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
                     <Crown className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div className="min-w-0">
-                    <h2 className="font-serifDevanagari text-[17px] sm:text-xl font-extrabold text-white leading-tight">
+                    <h2 className="font-serifDevanagari text-[17px] sm:text-xl font-extrabold text-[#0E3066] leading-tight">
                       {activeStaticGroup.title}
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-200 leading-tight mt-0.5">
+                    <p className="text-xs sm:text-sm text-[#254A84] font-semibold leading-tight mt-0.5">
                       {activeStaticGroup.subtitle} · एकूण{' '}
-                      <span className="font-mono tabular-nums text-[#FDE68A] font-bold">
+                      <span className="font-mono tabular-nums text-[#C2410C] font-extrabold">
                         {filteredStaticMembers.length}
                       </span>{' '}
                       पदाधिकारी

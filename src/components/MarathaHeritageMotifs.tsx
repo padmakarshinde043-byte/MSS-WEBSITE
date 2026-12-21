@@ -25,8 +25,8 @@ export const RoyalMedallionPortrait: React.FC<RoyalMedallionPortraitProps> = ({
       className="flex flex-col items-center shrink-0 select-none group"
       title={title}
     >
-      <div className="relative w-12 h-[60px] min-[390px]:w-[54px] min-[390px]:h-[66px] sm:w-16 sm:h-[78px] md:w-[72px] md:h-[88px] rounded-xl p-[2px] bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#B45309] shadow-[0_6px_16px_-4px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-[1.03]">
-        <div className="w-full h-full rounded-[10px] overflow-hidden bg-[#FFFBF5] ring-1 ring-white/80">
+      <div className="relative w-12 h-[60px] min-[390px]:w-[54px] min-[390px]:h-[66px] sm:w-16 sm:h-[78px] md:w-[72px] md:h-[88px] rounded-xl p-[2px] bg-gradient-to-br from-[#FED7AA] via-[#FB923C] to-[#F59E0B] shadow-[0_4px_12px_-4px_rgba(249,115,22,0.38)] transition-transform duration-200 group-hover:scale-[1.03]">
+        <div className="w-full h-full rounded-[10px] overflow-hidden bg-[#FFFBF5] ring-1 ring-white/90">
           {!imgFailed ? (
             <img
               src={src}
@@ -40,14 +40,14 @@ export const RoyalMedallionPortrait: React.FC<RoyalMedallionPortraitProps> = ({
               className={`w-full h-full object-cover ${objectPositionClass}`}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-[10px] font-serifDevanagari font-bold text-[#B45309] text-center px-1 leading-tight">
+            <div className="w-full h-full flex items-center justify-center text-[10px] font-serifDevanagari font-bold text-[#C2410C] text-center px-1 leading-tight">
               {caption}
             </div>
           )}
         </div>
       </div>
 
-      <span className="hidden md:block mt-1 text-[11.5px] font-bold text-[#F8FAFC] leading-none whitespace-nowrap">
+      <span className="hidden md:block mt-1 text-[11.5px] font-bold text-[#0E3066] leading-none whitespace-nowrap">
         {caption}
       </span>
     </div>
@@ -57,14 +57,14 @@ export const RoyalMedallionPortrait: React.FC<RoyalMedallionPortraitProps> = ({
 export const KanguraBorderStrip: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div
     aria-hidden="true"
-    className={`w-full h-[2.5px] bg-gradient-to-r from-[#F59E0B]/35 via-[#1D54A6] to-[#38BDF8]/40 ${className}`}
+    className={`w-full h-[2.5px] bg-gradient-to-r from-[#FB923C]/55 via-[#60A5FA] to-[#FB923C]/55 ${className}`}
   />
 );
 
 export const MarathaMehraabCrest: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div
     aria-hidden="true"
-    className={`w-full h-[3px] rounded-full bg-gradient-to-r from-[#0B2350] via-[#1D54A6] to-[#F59E0B] ${className}`}
+    className={`w-full h-[3px] rounded-full bg-gradient-to-r from-[#93C5FD] via-[#3B82F6] to-[#FB923C] ${className}`}
   />
 );
 
@@ -72,8 +72,8 @@ export const RajmudraCornerAccents: React.FC = () => null;
 
 export const MarathaSectionDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div aria-hidden="true" className={`flex items-center gap-3 w-full ${className}`}>
-    <div className="flex-1 h-px bg-[#CFE0FA]" />
-    <span className="w-1.5 h-1.5 rotate-45 bg-[#1D54A6] shrink-0" />
-    <div className="flex-1 h-px bg-[#CFE0FA]" />
+    <div className="flex-1 h-px bg-[#FDBA74]/75" />
+    <span className="w-1.5 h-1.5 rotate-45 bg-[#3B82F6] shrink-0" />
+    <div className="flex-1 h-px bg-[#FDBA74]/75" />
   </div>
 );

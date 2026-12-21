@@ -1721,19 +1721,19 @@ export const AppointmentsTab: React.FC = () => {
       <div className="max-w-[1100px] mx-auto px-1.5 sm:px-4">
         {/* Institutional Page Masthead, District Control & Standard Portal Tabs */}
         <div className="mss-glossy-card border border-[#CFE0FA] rounded-2xl mb-3 sm:mb-4 overflow-hidden">
-          <div className="mss-sapphire-showcase border-b-2 border-[#F59E0B] px-3 py-3 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-4">
+          <div className="mss-sapphire-showcase border-b-2 border-[#FB923C] px-3 py-3 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-4">
             <div>
-              <div className="text-xs sm:text-sm font-semibold text-[#FBBF24] mb-0.5 sm:mb-1">
+              <div className="text-xs sm:text-sm font-bold text-[#C2410C] mb-0.5 sm:mb-1">
                 मराठा सेवा संघ महाराष्ट्र राज्य · कार्यकारिणी कक्ष
               </div>
-              <h1 className="font-serifDevanagari text-xl sm:text-3xl md:text-4xl font-bold text-white leading-snug">
+              <h1 className="font-serifDevanagari text-xl sm:text-3xl md:text-4xl font-bold text-[#0E3066] leading-snug">
                 जिल्हा व राज्य पदाधिकारी सूची
               </h1>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
               <div className="flex items-center gap-2">
-                <label className="text-xs sm:text-sm font-semibold text-[#E2ECFF] shrink-0">
+                <label className="text-xs sm:text-sm font-semibold text-[#254A84] shrink-0">
                   कार्यकारी जिल्हा:
                 </label>
                 <select
@@ -1746,7 +1746,7 @@ export const AppointmentsTab: React.FC = () => {
                     setCurrentDistrict(e.target.value);
                   }}
                   disabled={!!lockedDistrictName && !isSuperAdmin}
-                  className="flex-1 sm:flex-initial px-2.5 py-1.5 sm:px-3 sm:py-2 border border-white/25 bg-white text-sm font-semibold text-[#081A3B] rounded-xl focus:outline-none focus:border-[#FBBF24] disabled:bg-[#F5F9FF] disabled:cursor-not-allowed cursor-pointer"
+                  className="flex-1 sm:flex-initial px-2.5 py-1.5 sm:px-3 sm:py-2 border border-[#FDBA74] bg-white text-sm font-semibold text-[#081A3B] rounded-xl focus:outline-none focus:border-[#F97316] disabled:bg-[#F5F9FF] disabled:cursor-not-allowed cursor-pointer"
                 >
                   {MAHARASHTRA_36_DISTRICTS.map((d) => (
                     <option key={d} value={d}>
@@ -1756,10 +1756,10 @@ export const AppointmentsTab: React.FC = () => {
                 </select>
               </div>
 
-              <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-2.5 text-xs sm:text-sm border-t sm:border-t-0 pt-2 sm:pt-0 border-white/15">
-                <span className="text-[#E2ECFF] font-medium tabular-nums">
+              <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-2.5 text-xs sm:text-sm border-t sm:border-t-0 pt-2 sm:pt-0 border-[#FDBA74]/60">
+                <span className="text-[#254A84] font-medium tabular-nums">
                   एकूण पदाधिकारी:{' '}
-                  <strong className="text-[#FBBF24] font-mono font-bold text-base">
+                  <strong className="text-[#C2410C] font-mono font-bold text-base">
                     {toEnglishDigits(districtOfficials.length)}
                   </strong>
                 </span>
@@ -1768,7 +1768,7 @@ export const AppointmentsTab: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="border border-[#FBBF24]/50 text-[#FEF3C7] hover:bg-white/10 text-xs sm:text-sm font-semibold px-2.5 py-1.5 rounded-xl cursor-pointer transition-colors"
+                    className="bg-white/85 border border-[#F97316]/55 text-[#C2410C] hover:bg-white text-xs sm:text-sm font-semibold px-2.5 py-1.5 rounded-xl cursor-pointer transition-colors"
                   >
                     लॉगआउट
                   </button>
@@ -1807,16 +1807,16 @@ export const AppointmentsTab: React.FC = () => {
               <button
                 type="button"
                 onClick={handleTabClickManage}
-                className={`px-3.5 sm:px-6 py-1.5 sm:py-2 text-xs sm:text-base font-extrabold rounded-xl whitespace-nowrap shrink-0 flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer mss-sapphire-showcase text-white ${
+                className={`px-3.5 sm:px-6 py-1.5 sm:py-2 text-xs sm:text-base font-extrabold rounded-xl whitespace-nowrap shrink-0 flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer mss-sapphire-showcase text-[#0E3066] ${
                   activeSubTab === 'manage'
-                    ? 'ring-2 ring-[#F59E0B]/70 shadow-sm'
+                    ? 'ring-2 ring-[#F97316]/75 shadow-sm'
                     : 'hover:opacity-95 shadow-xs'
                 }`}
               >
-                <Building className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#FBBF24]" />
+                <Building className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#EA580C]" />
                 <span>जिल्हाध्यक्ष</span>
                 {!isManageUnlocked && !isSuperAdmin && (
-                  <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#E2ECFF]" />
+                  <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#1E3F74]" />
                 )}
               </button>
 
@@ -1845,16 +1845,16 @@ export const AppointmentsTab: React.FC = () => {
         {activeSubTab === 'directory' && (
           <div className="mss-glossy-card rounded-2xl border border-[#CFE0FA] overflow-hidden">
             {/* Institutional Header */}
-            <div className="mss-sapphire-showcase text-white px-3.5 py-2.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 border-b-2 border-[#F59E0B]">
+            <div className="mss-sapphire-showcase text-[#0E3066] px-3.5 py-2.5 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 border-b-2 border-[#FB923C]">
               <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#FBBF24] shrink-0" />
-                <h2 className="font-serifDevanagari text-lg sm:text-2xl font-bold text-white leading-snug">
+                <Users className="w-5 h-5 text-[#EA580C] shrink-0" />
+                <h2 className="font-serifDevanagari text-lg sm:text-2xl font-bold text-[#0E3066] leading-snug">
                   जिल्हा कार्यकारणी सूची: {currentDistrict}
                 </h2>
               </div>
-              <div className="text-xs sm:text-sm text-[#E2ECFF] font-medium tabular-nums">
+              <div className="text-xs sm:text-sm text-[#254A84] font-medium tabular-nums">
                 एकूण पदाधिकारी:{' '}
-                <strong className="text-[#FBBF24] font-mono text-base font-bold">
+                <strong className="text-[#C2410C] font-mono text-base font-bold">
                   {toEnglishDigits(districtOfficials.length)}
                 </strong>
               </div>
@@ -1964,12 +1964,12 @@ export const AppointmentsTab: React.FC = () => {
         {activeSubTab === 'manage' && (
           <div className="mss-glossy-card rounded-2xl border border-[#CFE0FA] overflow-hidden">
             {/* Top Management Header Bar */}
-            <div className="mss-sapphire-showcase text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#F59E0B]">
+            <div className="mss-sapphire-showcase text-[#0E3066] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#FB923C]">
               <div>
-                <h2 className="font-serifDevanagari font-bold text-xl sm:text-2xl text-white">
+                <h2 className="font-serifDevanagari font-bold text-xl sm:text-2xl text-[#0E3066]">
                   जिल्हाध्यक्ष कार्यकारिणी व्यवस्थापन: {currentDistrict}
                 </h2>
-                <p className="text-[#E2ECFF] text-xs sm:text-sm mt-0.5">
+                <p className="text-[#254A84] text-xs sm:text-sm mt-0.5">
                   {isSuperAdmin
                     ? 'राज्याध्यक्ष अधिकार — सर्व 34 जिल्हे संपादन योग्य'
                     : `फक्त '${currentDistrict}' जिल्हा संपादन अधिकार`}
@@ -1999,9 +1999,9 @@ export const AppointmentsTab: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsPasswordModalOpen(true)}
-                  className="bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="bg-white/85 hover:bg-white text-[#0E3066] border border-[#FDBA74] text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  <KeyRound className="w-3.5 h-3.5 text-[#FBBF24]" />
+                  <KeyRound className="w-3.5 h-3.5 text-[#EA580C]" />
                   पासवर्ड बदला
                 </button>
 
@@ -2166,12 +2166,12 @@ export const AppointmentsTab: React.FC = () => {
         {activeSubTab === 'letters' && (
           <div className="space-y-4">
             {/* Compact State President Security & Quick PIN Utility Strip */}
-            <div className="mss-sapphire-showcase text-white rounded-2xl border-b-2 border-[#F59E0B] px-3.5 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+            <div className="mss-sapphire-showcase text-[#0E3066] rounded-2xl border-b-2 border-[#FB923C] px-3.5 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2 shadow-sm">
               <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold">
-                <Award className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                <Award className="w-4 h-4 text-[#EA580C] shrink-0" />
                 <span>राज्याध्यक्ष डॅशबोर्ड</span>
-                <span className="text-[#E2ECFF] font-normal hidden sm:inline">
-                  · सक्रिय जिल्हा: <strong className="text-white">{currentDistrict}</strong>
+                <span className="text-[#254A84] font-normal hidden sm:inline">
+                  · सक्रिय जिल्हा: <strong className="text-[#0E3066]">{currentDistrict}</strong>
                 </span>
               </div>
 
@@ -2181,12 +2181,12 @@ export const AppointmentsTab: React.FC = () => {
                   onClick={() => setShowPresidentQuickPinManageModal(true)}
                   className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors border ${
                     isThisDeviceQuickPinEnrolled
-                      ? 'bg-[#F59E0B]/20 hover:bg-[#F59E0B]/30 text-[#FEF3C7] border-[#FBBF24]/60'
-                      : 'bg-white/10 hover:bg-white/20 text-white border-white/25'
+                      ? 'bg-[#FFF7ED] hover:bg-[#FFEDD5] text-[#C2410C] border-[#F97316]/60'
+                      : 'bg-white/85 hover:bg-white text-[#0E3066] border-[#FDBA74]'
                   }`}
                   title="फक्त या मोबाईलवर 4 अंकी जलद पिन लॉगिन सेट किंवा व्यवस्थापित करा"
                 >
-                  <Smartphone className="w-3.5 h-3.5 text-[#FBBF24] shrink-0" />
+                  <Smartphone className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />
                   <span>
                     {isThisDeviceQuickPinEnrolled
                       ? 'जलद पिन सक्रिय (सेटिंग्ज)'
@@ -2200,11 +2200,11 @@ export const AppointmentsTab: React.FC = () => {
                   className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                     lettersSubView === 'letterpad_central'
                       ? 'mss-btn-saffron font-bold'
-                      : 'bg-white/10 hover:bg-white/20 text-white border border-white/25'
+                      : 'bg-white/85 hover:bg-white text-[#0E3066] border border-[#FDBA74]'
                   }`}
                   title="सर्व जिल्ह्यांची केंद्रीय लेटर पॅड जावक नोंदवही"
                 >
-                  <FileText className={`w-3.5 h-3.5 ${lettersSubView === 'letterpad_central' ? 'text-[#081A3B]' : 'text-[#FBBF24]'}`} />
+                  <FileText className={`w-3.5 h-3.5 ${lettersSubView === 'letterpad_central' ? 'text-[#081A3B]' : 'text-[#EA580C]'}`} />
                   <span>{lettersSubView === 'letterpad_central' ? 'संपर्क प्रणाली व पत्रे' : 'सेंट्रलाईज्ड लेटर पॅड मॅनेजमेंट'}</span>
                 </button>
 
@@ -2217,10 +2217,10 @@ export const AppointmentsTab: React.FC = () => {
                     setChangeNewPass2('');
                     setShowChangePresidentPasswordModal(true);
                   }}
-                  className="min-h-[38px] bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="min-h-[38px] bg-white/85 hover:bg-white text-[#0E3066] border border-[#FDBA74] text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                   title="राज्याध्यक्ष पासवर्ड बदला"
                 >
-                  <KeyRound className="w-3.5 h-3.5 text-[#FBBF24]" />
+                  <KeyRound className="w-3.5 h-3.5 text-[#EA580C]" />
                   <span>पासवर्ड बदला</span>
                 </button>
               </div>
@@ -2249,14 +2249,14 @@ export const AppointmentsTab: React.FC = () => {
 
                 <div className="mss-glossy-card rounded-2xl border border-[#CFE0FA] overflow-hidden">
                   {/* Institutional Header Band */}
-                  <div className="mss-sapphire-showcase text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#F59E0B]">
+                  <div className="mss-sapphire-showcase text-[#0E3066] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#FB923C]">
                     <div>
-                      <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-white">
+                      <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0E3066]">
                         अधिकृत अहवाल व नोंदवही डाऊनलोड
                       </h2>
-                      <p className="text-xs sm:text-sm text-[#E2ECFF] mt-0.5 tabular-nums">
-                        जिल्हा: <strong className="text-white">{currentDistrict}</strong> · एकूण पदाधिकारी:{' '}
-                        <strong className="text-[#FBBF24] font-mono">{districtOfficials.length}</strong>
+                      <p className="text-xs sm:text-sm text-[#254A84] mt-0.5 tabular-nums">
+                        जिल्हा: <strong className="text-[#0E3066]">{currentDistrict}</strong> · एकूण पदाधिकारी:{' '}
+                        <strong className="text-[#C2410C] font-mono">{districtOfficials.length}</strong>
                       </p>
                     </div>
                   </div>
@@ -2426,17 +2426,17 @@ export const AppointmentsTab: React.FC = () => {
       {showDistrictLoginModal && (
         <ModalPortal>
           <div
-            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#081A3B]/80 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#1E3A6E]/55 flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
           >
             <div className="mss-glossy-card rounded-2xl border border-[#CFE0FA] shadow-2xl max-w-sm w-full text-sm overflow-hidden max-h-[90dvh] flex flex-col">
-            <div className="mss-sapphire-showcase text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#F59E0B]">
+            <div className="mss-sapphire-showcase text-[#0E3066] px-5 py-3.5 flex items-center justify-between border-b-2 border-[#FB923C]">
               <div className="flex items-center gap-2">
                 {!isSettingInitialPassword ? (
-                  <Lock className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                  <Lock className="w-4 h-4 text-[#EA580C] shrink-0" />
                 ) : (
-                  <KeyRound className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                  <KeyRound className="w-4 h-4 text-[#EA580C] shrink-0" />
                 )}
                 <h3 className="font-serifDevanagari text-lg font-bold">
                   {!isSettingInitialPassword
@@ -2447,7 +2447,7 @@ export const AppointmentsTab: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowDistrictLoginModal(false)}
-                className="text-[#E2ECFF] hover:text-white p-1 cursor-pointer"
+                className="text-[#1E3F74] hover:text-[#0E3066] p-1 cursor-pointer"
                 aria-label="बंद करा"
               >
                 <X className="w-4 h-4" />
@@ -2566,17 +2566,17 @@ export const AppointmentsTab: React.FC = () => {
       {showPresidentLoginModal && (
         <ModalPortal>
           <div
-            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#081A3B]/80 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#1E3A6E]/55 flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
           >
             <div className="mss-glossy-card rounded-2xl border border-[#CFE0FA] shadow-2xl max-w-sm w-full text-sm overflow-hidden max-h-[90dvh] flex flex-col">
-            <div className="mss-sapphire-showcase text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#F59E0B]">
+            <div className="mss-sapphire-showcase text-[#0E3066] px-5 py-3.5 flex items-center justify-between border-b-2 border-[#FB923C]">
               <div className="flex items-center gap-2">
                 {!isSettingPresidentInitialPassword ? (
-                  <Award className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                  <Award className="w-4 h-4 text-[#EA580C] shrink-0" />
                 ) : (
-                  <KeyRound className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                  <KeyRound className="w-4 h-4 text-[#EA580C] shrink-0" />
                 )}
                 <h3 className="font-serifDevanagari text-lg font-bold">
                   {!isSettingPresidentInitialPassword
@@ -2587,7 +2587,7 @@ export const AppointmentsTab: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowPresidentLoginModal(false)}
-                className="text-[#E2ECFF] hover:text-white p-1 cursor-pointer"
+                className="text-[#1E3F74] hover:text-[#0E3066] p-1 cursor-pointer"
                 aria-label="बंद करा"
               >
                 <X className="w-4 h-4" />
@@ -2736,14 +2736,14 @@ export const AppointmentsTab: React.FC = () => {
       {showChangePresidentPasswordModal && (
         <ModalPortal>
           <div
-            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#081A3B]/80 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#1E3A6E]/55 flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
           >
             <div className="mss-glossy-card rounded-2xl border border-[#CFE0FA] shadow-2xl max-w-sm w-full text-sm overflow-hidden max-h-[90dvh] flex flex-col">
-            <div className="mss-sapphire-showcase text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#F59E0B]">
+            <div className="mss-sapphire-showcase text-[#0E3066] px-5 py-3.5 flex items-center justify-between border-b-2 border-[#FB923C]">
               <div className="flex items-center gap-2">
-                <KeyRound className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                <KeyRound className="w-4 h-4 text-[#EA580C] shrink-0" />
                 <h3 className="font-serifDevanagari text-lg font-bold">
                   राज्याध्यक्ष पासवर्ड बदला
                 </h3>
@@ -2751,7 +2751,7 @@ export const AppointmentsTab: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowChangePresidentPasswordModal(false)}
-                className="text-[#E2ECFF] hover:text-white p-1 cursor-pointer"
+                className="text-[#1E3F74] hover:text-[#0E3066] p-1 cursor-pointer"
                 aria-label="बंद करा"
               >
                 <X className="w-4 h-4" />
@@ -2855,18 +2855,18 @@ export const AppointmentsTab: React.FC = () => {
       {isMemberModalOpen && (
         <ModalPortal>
           <div
-            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#081A3B]/80 flex items-center justify-center p-3 sm:p-4"
+            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#1E3A6E]/55 flex items-center justify-center p-3 sm:p-4"
             role="dialog"
             aria-modal="true"
           >
             <div className="mss-glossy-card rounded-2xl border border-[#CFE0FA] shadow-2xl max-w-xl w-full text-sm max-h-[92dvh] flex flex-col overflow-hidden">
-              <div className="mss-sapphire-showcase text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#F59E0B] shrink-0">
+              <div className="mss-sapphire-showcase text-[#0E3066] px-5 py-3.5 flex items-center justify-between border-b-2 border-[#FB923C] shrink-0">
                 <div>
                   <h3 className="font-serifDevanagari text-lg sm:text-xl font-bold leading-tight">
                     {editingMemberId ? 'पदाधिकारी माहिती दुरुस्ती' : `नवीन पदाधिकारी नोंदणी (${formDistrict} जिल्हा)`}
                   </h3>
                   {!editingMemberId && (
-                    <p className="text-[11px] sm:text-xs text-[#FBBF24] mt-0.5">
+                    <p className="text-[11px] sm:text-xs text-[#C2410C] font-semibold mt-0.5">
                       केवळ '{formDistrict}' जिल्ह्यातील मंजूर सदस्यांमधून निवड करा
                     </p>
                   )}
@@ -2874,7 +2874,7 @@ export const AppointmentsTab: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsMemberModalOpen(false)}
-                  className="text-[#E2ECFF] hover:text-white p-1 cursor-pointer"
+                  className="text-[#1E3F74] hover:text-[#0E3066] p-1 cursor-pointer"
                   aria-label="बंद करा"
                 >
                   <X className="w-4 h-4" />
@@ -3386,19 +3386,19 @@ export const AppointmentsTab: React.FC = () => {
       {isPasswordModalOpen && (
         <ModalPortal>
           <div
-            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#081A3B]/80 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#1E3A6E]/55 flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
           >
             <div className="mss-glossy-card rounded-2xl border border-[#CFE0FA] shadow-2xl max-w-sm w-full text-sm overflow-hidden max-h-[90dvh] flex flex-col">
-            <div className="mss-sapphire-showcase text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-[#F59E0B]">
+            <div className="mss-sapphire-showcase text-[#0E3066] px-5 py-3.5 flex items-center justify-between border-b-2 border-[#FB923C]">
               <h3 className="font-serifDevanagari text-lg font-bold">
                 पासवर्ड बदला ({isSuperAdmin ? formDistrict : (lockedDistrictName || currentDistrict)} जिल्हा)
               </h3>
               <button
                 type="button"
                 onClick={() => setIsPasswordModalOpen(false)}
-                className="text-[#E2ECFF] hover:text-white p-1 cursor-pointer"
+                className="text-[#1E3F74] hover:text-[#0E3066] p-1 cursor-pointer"
                 aria-label="बंद करा"
               >
                 <X className="w-4 h-4" />
@@ -3451,13 +3451,13 @@ export const AppointmentsTab: React.FC = () => {
       {memberToDelete && (
         <ModalPortal>
           <div
-            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#081A3B]/80 flex items-center justify-center p-4"
+            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#1E3A6E]/55 flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
           >
             <div className="mss-glossy-card rounded-2xl border border-[#CFE0FA] shadow-2xl max-w-sm w-full text-sm overflow-hidden max-h-[90dvh] flex flex-col">
-            <div className="mss-sapphire-showcase text-white px-5 py-3 flex items-center gap-2 border-b-2 border-[#F59E0B]">
-              <Trash2 className="w-4 h-4 text-rose-300 shrink-0" />
+            <div className="mss-sapphire-showcase text-[#0E3066] px-5 py-3 flex items-center gap-2 border-b-2 border-[#FB923C]">
+              <Trash2 className="w-4 h-4 text-rose-600 shrink-0" />
               <h3 className="font-serifDevanagari text-lg font-bold">
                 पदाधिकारी वगळा?
               </h3>
@@ -3495,21 +3495,21 @@ export const AppointmentsTab: React.FC = () => {
       {showStatusMatrixModal && (
         <ModalPortal>
           <div
-            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#081A3B]/80 flex items-center justify-center p-3 sm:p-5"
+            className="fixed inset-0 z-[9999] w-screen h-[100dvh] overflow-y-auto overscroll-contain bg-[#1E3A6E]/55 flex items-center justify-center p-3 sm:p-5"
             role="dialog"
             aria-modal="true"
           >
             <div className="mss-glossy-card rounded-2xl border border-[#CFE0FA] shadow-2xl max-w-4xl w-full text-sm relative max-h-[92dvh] flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="mss-sapphire-showcase text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#F59E0B] shrink-0">
+            <div className="mss-sapphire-showcase text-[#0E3066] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#FB923C] shrink-0">
               <div>
-                <div className="text-xs sm:text-sm font-semibold text-[#FBBF24]">
+                <div className="text-xs sm:text-sm font-bold text-[#C2410C]">
                   मराठा सेवा संघ महाराष्ट्र राज्य
                 </div>
-                <h3 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-white">
+                <h3 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0E3066]">
                   संघटना सद्यस्थिती अहवाल (34 जिल्हे)
                 </h3>
-                <p className="text-[#E2ECFF] text-xs sm:text-sm mt-0.5">
+                <p className="text-[#254A84] text-xs sm:text-sm mt-0.5">
                   सर्व 34 जिल्ह्यांतील राज्य, विभागीय, जिल्हा, तालुका पदाधिकारी व नोंदणीकृत सभासदांची आकडेवारी
                 </p>
               </div>
@@ -3527,7 +3527,7 @@ export const AppointmentsTab: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowStatusMatrixModal(false)}
-                  className="p-1.5 rounded-lg text-[#E2ECFF] hover:text-white hover:bg-white/10 cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#1E3F74] hover:text-[#0E3066] hover:bg-white/70 cursor-pointer"
                   aria-label="बंद करा"
                 >
                   <X className="w-5 h-5" />
@@ -3592,36 +3592,36 @@ export const AppointmentsTab: React.FC = () => {
                     </tr>
                   ))}
                 </tbody>
-                <tfoot className="mss-sapphire-showcase text-white font-bold border-t-2 border-[#F59E0B] sticky bottom-0 z-10">
+                <tfoot className="mss-sapphire-showcase text-[#0E3066] font-bold border-t-2 border-[#FB923C] sticky bottom-0 z-10">
                   <tr>
-                    <td colSpan={2} className="py-3 px-3 text-center border-r border-white/15 text-sm font-bold">
+                    <td colSpan={2} className="py-3 px-3 text-center border-r border-[#FDBA74]/50 text-sm font-bold">
                       सर्व बेरीज (Grand Total)
                     </td>
-                    <td className="py-3 px-2 text-center border-r border-white/15 text-xs font-mono tabular-nums text-[#E2ECFF]">
+                    <td className="py-3 px-2 text-center border-r border-[#FDBA74]/50 text-xs font-mono tabular-nums text-[#1E3F74]">
                       {toEnglishDigits(matrixTotals.stateRep)}
                     </td>
-                    <td className="py-3 px-2 text-center border-r border-white/15 text-xs font-mono tabular-nums text-[#E2ECFF]">
+                    <td className="py-3 px-2 text-center border-r border-[#FDBA74]/50 text-xs font-mono tabular-nums text-[#1E3F74]">
                       {toEnglishDigits(matrixTotals.divRep)}
                     </td>
-                    <td className="py-3 px-2 text-center border-r border-white/15 text-xs font-mono tabular-nums text-[#E2ECFF]">
+                    <td className="py-3 px-2 text-center border-r border-[#FDBA74]/50 text-xs font-mono tabular-nums text-[#1E3F74]">
                       {toEnglishDigits(matrixTotals.distOfficial)}
                     </td>
-                    <td className="py-3 px-2 text-center border-r border-white/15 text-xs font-mono tabular-nums text-[#E2ECFF]">
+                    <td className="py-3 px-2 text-center border-r border-[#FDBA74]/50 text-xs font-mono tabular-nums text-[#1E3F74]">
                       {toEnglishDigits(matrixTotals.talukaOfficial)}
                     </td>
-                    <td className="py-3 px-2 text-center border-r border-white/15 text-xs font-bold font-mono tabular-nums text-[#FBBF24] bg-white/10">
+                    <td className="py-3 px-2 text-center border-r border-[#FDBA74]/50 text-xs font-bold font-mono tabular-nums text-[#C2410C] bg-white/50">
                       {toEnglishDigits(matrixTotals.officialsTotal)}
                     </td>
-                    <td className="py-3 px-2 text-center border-r border-white/15 text-xs font-mono tabular-nums text-[#E2ECFF]">
+                    <td className="py-3 px-2 text-center border-r border-[#FDBA74]/50 text-xs font-mono tabular-nums text-[#1E3F74]">
                       {toEnglishDigits(matrixTotals.extOfficerCount)}
                     </td>
-                    <td className="py-3 px-2 text-center border-r border-white/15 text-xs font-mono tabular-nums text-[#E2ECFF]">
+                    <td className="py-3 px-2 text-center border-r border-[#FDBA74]/50 text-xs font-mono tabular-nums text-[#1E3F74]">
                       {toEnglishDigits(matrixTotals.headmasterCount)}
                     </td>
-                    <td className="py-3 px-2 text-center border-r border-white/15 text-xs font-bold font-mono tabular-nums text-[#FEF3C7] bg-white/10">
+                    <td className="py-3 px-2 text-center border-r border-[#FDBA74]/50 text-xs font-bold font-mono tabular-nums text-[#C2410C] bg-white/50">
                       {toEnglishDigits(matrixTotals.membersTotal)}
                     </td>
-                    <td className="py-3 px-3 text-center text-sm font-bold font-mono tabular-nums text-white bg-white/15">
+                    <td className="py-3 px-3 text-center text-sm font-bold font-mono tabular-nums text-[#0E3066] bg-[#FFEDD5]/75">
                       {toEnglishDigits(matrixTotals.grandTotal)}
                     </td>
                   </tr>
@@ -3650,17 +3650,17 @@ export const AppointmentsTab: React.FC = () => {
       {/* ========================================================================= */}
       {toast && (
         <ToastPortal>
-          <div className="fixed bottom-5 right-5 z-[10000] max-w-sm mss-sapphire-showcase text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-[#F59E0B]/60">
+          <div className="fixed bottom-5 right-5 z-[10000] max-w-sm mss-sapphire-showcase text-[#0E3066] px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-[#F97316]/65">
             {toast.type === 'success' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
             ) : (
-              <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
             )}
             <span className="text-sm font-semibold leading-relaxed">{toast.message}</span>
             <button
               type="button"
               onClick={() => setToast(null)}
-              className="ml-auto text-[#E2ECFF] hover:text-white p-1 cursor-pointer"
+              className="ml-auto text-[#1E3F74] hover:text-[#0E3066] p-1 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

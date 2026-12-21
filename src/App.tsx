@@ -824,16 +824,16 @@ export function App() {
       {bookSwipe.previewPage && bookSwipe.direction && (
         <div
           aria-hidden="true"
-          className={`fixed top-1/2 -translate-y-1/2 z-40 pointer-events-none flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#091D42]/95 text-white shadow-lg border border-[#FBBF24]/70 text-[13px] font-bold ${
+          className={`fixed top-1/2 -translate-y-1/2 z-40 pointer-events-none flex items-center gap-1.5 px-3.5 py-2 rounded-full mss-sapphire-showcase text-[#0E3066] shadow-lg border border-[#F97316]/75 text-[13px] font-bold ${
             bookSwipe.direction === 'next' ? 'right-2.5' : 'left-2.5'
           }`}
         >
-          {bookSwipe.direction === 'prev' && <ChevronLeft className="w-4 h-4 text-[#FCD34D] shrink-0" />}
+          {bookSwipe.direction === 'prev' && <ChevronLeft className="w-4 h-4 text-[#EA580C] shrink-0" />}
           <span className="whitespace-nowrap">
             {bookSwipe.direction === 'next' ? 'पुढील पान: ' : 'मागील पान: '}
             {bookSwipe.previewPage.label}
           </span>
-          {bookSwipe.direction === 'next' && <ChevronRight className="w-4 h-4 text-[#FCD34D] shrink-0" />}
+          {bookSwipe.direction === 'next' && <ChevronRight className="w-4 h-4 text-[#EA580C] shrink-0" />}
         </div>
       )}
 

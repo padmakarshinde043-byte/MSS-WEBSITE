@@ -204,20 +204,20 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
               </figure>
 
               <div className="flex-1 text-center md:text-left space-y-2 sm:space-y-4">
-                <div className="inline-flex items-center gap-2 text-[#FBBF24] text-xs sm:text-sm font-bold">
-                  <ShieldCheck className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                <div className="inline-flex items-center gap-2 text-[#C2410C] text-xs sm:text-sm font-extrabold">
+                  <ShieldCheck className="w-4 h-4 text-[#EA580C] shrink-0" />
                   <span>मराठा सेवा संघाची युवक चळवळ · सामाजिक, वैचारिक व लोकशाही व्यासपीठ</span>
                 </div>
 
-                <h1 className="font-serifDevanagari text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-white leading-tight tracking-tight">
+                <h1 className="font-serifDevanagari text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0E3066] leading-tight tracking-tight">
                   संभाजी ब्रिगेड: संपूर्ण परिचय, इतिहास आणि कार्यप्रणाली
                 </h1>
 
-                <p className="text-[14.5px] sm:text-lg text-[#E2ECFF] leading-relaxed max-w-3xl">
+                <p className="text-[14.5px] sm:text-lg text-[#1E3F74] leading-relaxed max-w-3xl">
                   संभाजी ब्रिगेड ही महाराष्ट्रातील एक प्रमुख सामाजिक, वैचारिक आणि राजकीय चळवळ आहे. छत्रपती संभाजी महाराज यांच्या प्रखर शौर्य आणि वैचारिक वारशापासून प्रेरणा घेऊन स्थापन झालेली ही संघटना बहुजन समाजाचे प्रबोधन, सामाजिक न्याय आणि लोकशाही मूल्यांच्या रक्षणासाठी कार्य करते.
                 </p>
 
-                <div className="pt-0.5 flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#CBD8F0] font-medium">
+                <div className="pt-0.5 flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#254A84] font-semibold">
                   <span>मातृसंस्था: मराठा सेवा संघ (1 सप्टेंबर 1990)</span>
                   <span aria-hidden="true">·</span>
                   <span>प्रेरणास्थान: छत्रपती संभाजी महाराज</span>
@@ -231,7 +231,7 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
           {/* Interactive Chapter Jump Bar */}
           <nav
             aria-label="संभाजी ब्रिगेड विभाग नेव्हिगेशन"
-            className="bg-[#081A3B]/75 border-t border-white/15 px-2.5 sm:px-8 py-2 sm:py-3"
+            className="bg-white/75 border-t border-[#FDBA74] px-2.5 sm:px-8 py-2 sm:py-3"
           >
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {SECTION_LINKS.map((link) => {
@@ -243,8 +243,8 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
                     onClick={() => scrollToSection(link.id)}
                     className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#081A3B] shadow-xs'
-                        : 'text-[#E2ECFF] hover:text-white hover:bg-white/10 border border-white/10'
+                        ? 'bg-gradient-to-b from-[#FFEDD5] via-[#FED7AA] to-[#FB923C] text-[#0E3066] border border-[#F97316] shadow-xs'
+                        : 'text-[#123873] hover:text-[#0E3066] hover:bg-white border border-[#FDBA74]/70'
                     }`}
                   >
                     {link.label}

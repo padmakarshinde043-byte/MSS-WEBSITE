@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --ink: #091d42;
-  --ink-navy: #0f2957;
-  --ink-body: #253858;
-  --ink-muted: #4b5e7c;
-  --sapphire-dark: #081a3b;
-  --sapphire-primary: #133b76;
-  --sapphire-bright: #1d54a6;
-  --amber-gold: #f59e0b;
-  --amber-deep: #d97706;
-  --cream-bg: #fbf5ea;
-  --cream-alt: #f3ead8;
+  --ink: #0e3066;
+  --ink-navy: #144085;
+  --ink-body: #254678;
+  --ink-muted: #4b6894;
+  --sapphire-dark: #1d4ed8;
+  --sapphire-primary: #3b82f6;
+  --sapphire-bright: #60a5fa;
+  --amber-gold: #fb923c;
+  --amber-deep: #ea580c;
+  --cream-bg: #fffdf9;
+  --cream-alt: #f5faff;
   --surface-white: #ffffff;
-  --line-subtle: #dbe4f0;
-  --line-slate: #cbd8ea;
+  --line-subtle: #dbeafe;
+  --line-slate: #fed7aa;
 }
 
 html {
@@ -26,8 +26,8 @@ html {
 
 body {
   margin: 0;
-  background-color: #fbf5ea;
-  color: #091d42;
+  background-color: #fffdf9;
+  color: #0e3066;
   font-family: 'Noto Sans Devanagari', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.68;
@@ -35,27 +35,32 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Warm Ivory-Sand Page Canvas so glossy white/pastel cards pop cleanly */
+/* Feather-light Glossy Pearl-Ivory Canvas */
 .mss-theme-canvas {
-  background-color: #fbf5ea;
-  background-image: linear-gradient(180deg, #fcf7ee 0%, #f5ecdc 100%);
+  background-color: #fffdf9;
+  background-image: linear-gradient(180deg, #fffdfa 0%, #f4f9ff 52%, #fff8ee 100%);
 }
 
-/* Hero Surface: Luminous white-to-sky sheen fading softly into warm sand */
+/* Hero Surface: Luminous airy sunlight & sky-ice gradient */
 .mss-theme-hero {
   background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 65% 55% at 10% 8%, rgba(56, 189, 248, 0.14), transparent 62%),
-    radial-gradient(ellipse 55% 50% at 92% 14%, rgba(251, 191, 36, 0.15), transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #f5f9ff 58%, #fbf5ea 100%);
+    radial-gradient(ellipse 65% 55% at 10% 8%, rgba(125, 211, 252, 0.22), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 92% 14%, rgba(251, 146, 60, 0.14), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #eff6ff 58%, #fffaf2 100%);
 }
 
-/* Fast Opaque Luminous Royal Sapphire Header (zero backdrop-blur for 60 FPS scroll) */
+/* Fast Opaque Glossy Light Sky-Blue Header with Subtle Saffron Warmth */
 .mss-glass-header {
-  background-color: #0c2654;
+  background-color: #e6f2ff;
   background-image:
-    radial-gradient(ellipse 70% 85% at 50% 0%, rgba(56, 189, 248, 0.18), transparent 68%),
-    linear-gradient(135deg, #081a3b 0%, #133b76 52%, #0a224d 100%);
+    radial-gradient(ellipse 75% 85% at 50% 0%, rgba(255, 255, 255, 0.94), transparent 68%),
+    radial-gradient(ellipse 55% 70% at 90% 95%, rgba(251, 146, 60, 0.12), transparent 62%),
+    linear-gradient(180deg, #f4f9ff 0%, #e1efff 54%, #cfe4ff 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 6px 22px -10px rgba(59, 130, 246, 0.22);
+  color: #0e3066;
 }
 
 .mss-royal-header-strip {
@@ -68,124 +73,125 @@ body {
 
 /* Active Nav Highlight */
 .mss-nav-pill-active {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-  color: #081a3b;
-  border-color: #fde68a;
+  background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 45%, #fb923c 100%);
+  color: #0e3066;
+  border-color: #f97316;
 }
 
-/* Luminous Sapphire Showcase Block (Header Hero / App Showcase / Sub-page Banners) */
+/* Luminous Glossy Light-Sky Showcase Block with Soft Saffron Border */
 .mss-sapphire-showcase {
-  background-color: #0b224d;
+  background-color: #e8f3ff;
   background-image:
-    radial-gradient(ellipse 70% 85% at 18% 0%, rgba(56, 189, 248, 0.22), transparent 62%),
-    radial-gradient(ellipse 55% 65% at 92% 95%, rgba(245, 158, 11, 0.14), transparent 60%),
-    linear-gradient(140deg, #091d42 0%, #143f80 54%, #0a2048 100%);
-  border: 1px solid rgba(96, 165, 250, 0.34);
+    radial-gradient(ellipse 75% 85% at 18% 0%, rgba(255, 255, 255, 0.95), transparent 62%),
+    radial-gradient(ellipse 55% 65% at 92% 95%, rgba(251, 146, 60, 0.15), transparent 60%),
+    linear-gradient(150deg, #f6faff 0%, #e2efff 54%, #d1e6ff 100%);
+  border: 1.5px solid rgba(249, 115, 22, 0.45);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 14px 32px -14px rgba(8, 26, 59, 0.45);
-  color: #ffffff;
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 10px 24px -14px rgba(59, 130, 246, 0.22);
+  color: #0e3066;
 }
 
-/* Signature Glossy White & Pastel Card Surfaces (Fast GPU-only gradients + specular top highlight) */
+/* Signature Glossy White & Pastel Card Surfaces */
 .mss-glossy-card,
 .mss-stat-plaque,
 .mss-founder-card,
 .mss-heritage-card {
   background-color: #ffffff;
-  background-image: linear-gradient(160deg, #ffffff 0%, #f6f9ff 100%);
-  border: 1px solid #d7e3f4;
+  background-image: linear-gradient(160deg, #ffffff 0%, #f4f9ff 100%);
+  border: 1px solid #d5e6fb;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 8px 22px -14px rgba(9, 29, 66, 0.16);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 8px 22px -14px rgba(59, 130, 246, 0.14);
 }
 
 .mss-heritage-card:hover {
-  border-color: rgba(29, 84, 166, 0.45);
+  border-color: rgba(249, 115, 22, 0.52);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 14px 28px -14px rgba(19, 59, 118, 0.22);
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 14px 28px -14px rgba(59, 130, 246, 0.2);
 }
 
 .mss-glossy-blue {
-  background-color: #f7faff;
-  background-image: linear-gradient(155deg, #ffffff 0%, #eef5ff 100%);
-  border: 1px solid #cfe0fa;
+  background-color: #f2f8ff;
+  background-image: linear-gradient(155deg, #ffffff 0%, #e5f1ff 100%);
+  border: 1.25px solid #fdba74;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 8px 22px -14px rgba(19, 59, 118, 0.16);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 8px 22px -14px rgba(59, 130, 246, 0.16);
 }
 
 .mss-glossy-amber {
-  background-color: #fffcf5;
-  background-image: linear-gradient(155deg, #ffffff 0%, #fef6e4 100%);
-  border: 1px solid #f4dfb4;
+  background-color: #fffcf7;
+  background-image: linear-gradient(155deg, #ffffff 0%, #fff3e0 100%);
+  border: 1.25px solid #fdba74;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 8px 22px -14px rgba(180, 83, 9, 0.14);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 8px 22px -14px rgba(234, 88, 12, 0.14);
 }
 
 .mss-glossy-emerald {
   background-color: #f5fcf8;
   background-image: linear-gradient(155deg, #ffffff 0%, #ebf9f1 100%);
-  border: 1px solid #bfe8d2;
+  border: 1.25px solid #a7f3d0;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 8px 22px -14px rgba(8, 90, 56, 0.14);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    0 8px 22px -14px rgba(16, 148, 93, 0.14);
 }
 
-/* Glossy 3D Rounded-Square Icon Tiles (Matched to Screenshot) */
+/* Glossy 3D Rounded-Square Icon Tiles */
 .mss-icon-blue {
-  background: linear-gradient(145deg, #2563eb 0%, #164085 55%, #0c2654 100%);
-  color: #fde68a;
+  background: linear-gradient(145deg, #7dd3fc 0%, #3b82f6 56%, #2563eb 100%);
+  color: #ffffff;
+  border: 1px solid rgba(251, 146, 60, 0.55);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 6px 14px -5px rgba(19, 59, 118, 0.45);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    0 6px 14px -5px rgba(59, 130, 246, 0.38);
 }
 
 .mss-icon-amber {
-  background: linear-gradient(145deg, #d97706 0%, #b45309 58%, #853b05 100%);
+  background: linear-gradient(145deg, #fdba74 0%, #f97316 58%, #ea580c 100%);
   color: #ffffff;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    0 6px 14px -5px rgba(180, 83, 9, 0.42);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 6px 14px -5px rgba(249, 115, 22, 0.38);
 }
 
 .mss-icon-emerald {
-  background: linear-gradient(145deg, #10945d 0%, #0b7347 58%, #064e30 100%);
+  background: linear-gradient(145deg, #34d399 0%, #10b981 58%, #059669 100%);
   color: #ffffff;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 6px 14px -5px rgba(6, 78, 48, 0.4);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
+    0 6px 14px -5px rgba(16, 185, 129, 0.35);
 }
 
-/* Rectangular Golden Portrait Frame */
+/* Rectangular Golden-Saffron Portrait Frame */
 .mss-medallion-ring {
-  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #b45309 100%);
-  box-shadow: 0 4px 12px -4px rgba(245, 158, 11, 0.45);
+  background: linear-gradient(135deg, #fed7aa 0%, #fb923c 52%, #f59e0b 100%);
+  box-shadow: 0 4px 12px -4px rgba(249, 115, 22, 0.38);
 }
 
-/* Primary Luminous Amber-Saffron Action Button */
+/* Primary Glossy Light Saffron Action Button */
 .mss-btn-royal-gold,
 .mss-btn-saffron {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-  color: #081a3b;
-  border: 1px solid #fbbf24;
+  background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 44%, #fb923c 100%);
+  color: #0e3066;
+  border: 1.5px solid #f97316;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 8px 20px -6px rgba(217, 119, 6, 0.48);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
+    0 6px 16px -6px rgba(249, 115, 22, 0.42);
   transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 }
 
 .mss-btn-royal-gold:hover,
 .mss-btn-saffron:hover {
-  filter: brightness(1.05);
+  filter: brightness(1.03);
   transform: translate3d(0, -1px, 0);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    0 12px 24px -6px rgba(217, 119, 6, 0.55);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 10px 20px -6px rgba(249, 115, 22, 0.48);
 }
 
 .mss-btn-royal-gold:active,
@@ -193,29 +199,29 @@ body {
   transform: scale(0.98);
 }
 
-/* Primary Royal Sapphire Authority Button */
+/* Primary Glossy Sky-Azure Authority Button with Soft Saffron Trim */
 .mss-btn-royal-blue,
 .mss-btn-royal-crimson,
 .mss-btn-navy {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #1b4f9c 0%, #0d2b5b 100%);
+  background: linear-gradient(180deg, #7cc4ff 0%, #3b82f6 52%, #2563eb 100%);
   color: #ffffff;
-  border: 1px solid #2563eb;
+  border: 1.5px solid #fdba74;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 6px 16px -4px rgba(13, 43, 91, 0.42);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    0 6px 16px -5px rgba(59, 130, 246, 0.38);
   transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
 }
 
 .mss-btn-royal-blue:hover,
 .mss-btn-royal-crimson:hover,
 .mss-btn-navy:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.05);
   transform: translate3d(0, -1px, 0);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 10px 22px -4px rgba(13, 43, 91, 0.48);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    0 10px 20px -5px rgba(59, 130, 246, 0.45);
 }
 
 .mss-btn-royal-blue:active,
@@ -230,7 +236,7 @@ body {
   border-radius: 9999px;
   transform: scale(0);
   animation: mssRippleAnim 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  background-color: rgba(255, 255, 255, 0.36);
+  background-color: rgba(255, 255, 255, 0.4);
   pointer-events: none;
 }
 
@@ -246,14 +252,16 @@ body {
 }
 
 .mss-theme-panel {
-  background-color: #f3ead8;
+  background-color: #f4f9ff;
 }
 
-/* Deep Royal Sapphire Blue Footer */
+/* Light Glossy Sky-Blue Footer with Saffron Accent */
 .mss-royal-footer {
-  background-color: #081938;
-  background-image: linear-gradient(180deg, #0d2754 0%, #071633 100%);
-  color: #f8fafc;
+  background-color: #e8f3ff;
+  background-image:
+    radial-gradient(ellipse 70% 80% at 20% 0%, rgba(255, 255, 255, 0.9), transparent 65%),
+    linear-gradient(180deg, #f2f8ff 0%, #dbeafe 100%);
+  color: #0e3066;
 }
 
 /* Active Notification Pulse Ring (only shown when unread notifications > 0) */

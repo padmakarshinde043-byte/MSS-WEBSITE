@@ -40,12 +40,12 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
   }, [currentTab]);
 
   return (
-    <header className="sticky top-0 z-50 mss-glass-header shadow-[0_8px_28px_-10px_rgba(8,26,59,0.52)]">
-      {/* Luminous Amber-Gold to Sky Brand Accent Strip */}
-      <div className="h-[3.5px] sm:h-[4px] w-full bg-gradient-to-r from-[#D97706] via-[#FBBF24] to-[#38BDF8]" />
+    <header className="sticky top-0 z-50 mss-glass-header shadow-[0_6px_20px_-10px_rgba(59,130,246,0.22)]">
+      {/* Light Luminous Saffron-Amber Trim Strip */}
+      <div className="h-[3.5px] sm:h-[4px] w-full bg-gradient-to-r from-[#FB923C] via-[#FBBF24] to-[#FB923C]" />
 
       {/* Main Identity Row */}
-      <div className="border-b border-white/15">
+      <div className="border-b border-[#FDBA74]/55">
         <div className="max-w-[1320px] mx-auto px-2 sm:px-5 lg:px-6 py-2.5 sm:py-3.5 md:py-4 flex items-center justify-between gap-2 sm:gap-3.5 md:gap-5">
           {/* Left: Rajmata Jijau rectangular rounded portrait */}
           <div className="flex items-center shrink-0">
@@ -58,17 +58,17 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
             />
           </div>
 
-          {/* Center: Bold Trustworthy Organization Lockup (founding tagline removed from header) */}
+          {/* Center: Bold Trustworthy Organization Lockup */}
           <button
             type="button"
             onClick={() => handleNavClick('home')}
             className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-0.5 focus:outline-none group cursor-pointer"
           >
-            <span className="block font-serifDevanagari font-extrabold text-[19px] min-[370px]:text-[21px] min-[420px]:text-[24px] sm:text-[31px] md:text-[37px] lg:text-[41px] text-white group-hover:text-[#FDE68A] transition-colors tracking-tight leading-[1.18] drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]">
+            <span className="block font-serifDevanagari font-extrabold text-[19px] min-[370px]:text-[21px] min-[420px]:text-[24px] sm:text-[31px] md:text-[37px] lg:text-[41px] text-[#0E3066] group-hover:text-[#C2410C] transition-colors tracking-tight leading-[1.18] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
               मराठा सेवा संघ महाराष्ट्र राज्य
             </span>
 
-            <span className="hidden sm:block text-xs sm:text-[14px] text-[#E2E8F0] font-semibold tracking-wide leading-tight truncate max-w-full mt-1">
+            <span className="hidden sm:block text-xs sm:text-[14px] text-[#254A84] font-bold tracking-wide leading-tight truncate max-w-full mt-1">
               नोंदणी क्र. {ORG_DETAILS.registrationShort} · मुख्यालय: अकोला
             </span>
           </button>
@@ -93,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
         </div>
       </div>
 
-      {/* Navigation Bar: Glossy Royal Navy + Amber-Gold Active Pill */}
+      {/* Navigation Bar: Glossy Ice-Sky Buttons with Soft Saffron Borders */}
       <div className="max-w-[1320px] mx-auto px-2 sm:px-4">
         <nav
           className="hidden lg:flex flex-nowrap items-center justify-center gap-1.5 xl:gap-2 py-2.5 overflow-x-auto no-scrollbar"
@@ -110,10 +110,10 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                 onMouseEnter={() => onPrefetchTab?.(item.id)}
                 onFocus={() => onPrefetchTab?.(item.id)}
                 onClick={() => handleNavClick(item.id)}
-                className={`mhs-btn-press relative whitespace-nowrap shrink-0 text-[14.5px] xl:text-[15px] px-3.5 py-2 rounded-xl transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] ${
+                className={`mhs-btn-press relative whitespace-nowrap shrink-0 text-[14.5px] xl:text-[15px] px-3.5 py-2 rounded-xl transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] ${
                   isActive
-                    ? 'bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#081A3B] font-extrabold border-[#FDE68A] shadow-[0_4px_14px_-3px_rgba(245,158,11,0.55)]'
-                    : 'bg-[#153C7A]/85 hover:bg-[#1E4F9D] text-white border-[#60A5FA]/25 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                    ? 'bg-gradient-to-b from-[#FFEDD5] via-[#FED7AA] to-[#FB923C] text-[#0E3066] font-extrabold border-[#F97316] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_12px_-3px_rgba(249,115,22,0.38)]'
+                    : 'bg-white/85 hover:bg-white text-[#123873] border-[#FDBA74]/85 hover:border-[#F97316] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-3px_rgba(59,130,246,0.16)]'
                 }`}
               >
                 {item.label}
@@ -142,8 +142,8 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                   onClick={() => handleNavClick(item.id)}
                   className={`mhs-btn-press shrink-0 text-[14px] px-3.5 py-1.5 rounded-xl transition-all whitespace-nowrap border ${
                     isActive
-                      ? 'bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#081A3B] font-extrabold border-[#FDE68A] shadow-[0_4px_12px_-3px_rgba(245,158,11,0.5)]'
-                      : 'bg-[#153C7A]/90 text-white border-[#60A5FA]/25 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                      ? 'bg-gradient-to-b from-[#FFEDD5] via-[#FED7AA] to-[#FB923C] text-[#0E3066] font-extrabold border-[#F97316] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_10px_-3px_rgba(249,115,22,0.35)]'
+                      : 'bg-white/88 text-[#123873] border-[#FDBA74]/85 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]'
                   }`}
                 >
                   {item.label}
@@ -154,10 +154,10 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
         </div>
       </div>
 
-      {/* Prominent Bottom Divider Line Between Header & Website Body */}
+      {/* Prominent Saffron Divider Line Between Header & Website Body */}
       <div
         aria-hidden="true"
-        className="h-[3.5px] sm:h-[4px] w-full bg-gradient-to-r from-[#D97706] via-[#FBBF24] to-[#38BDF8]"
+        className="h-[3.5px] sm:h-[4px] w-full bg-gradient-to-r from-[#FB923C] via-[#FBBF24] to-[#FB923C]"
       />
     </header>
   );

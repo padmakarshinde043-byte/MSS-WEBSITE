@@ -936,10 +936,10 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
         {/* Institutional Page Masthead & Standard Portal Navigation Tabs */}
         <div className="mss-glossy-card border border-[#CFE0FA] rounded-2xl mb-3 sm:mb-5 overflow-hidden">
           <div className="mss-sapphire-showcase px-3.5 py-3 sm:px-6 sm:py-4">
-            <span className="text-xs sm:text-sm font-bold text-[#FBBF24] tracking-wide block mb-0.5">
+            <span className="text-xs sm:text-sm font-bold text-[#C2410C] tracking-wide block mb-0.5">
               ऑनलाईन सभासदत्व कक्ष · डिजिटल आय-कार्ड
             </span>
-            <h1 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-white leading-snug">
+            <h1 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#0E3066] leading-snug">
               सदस्यत्व नोंदणी व अधिकृत सभासद यादी
             </h1>
           </div>
@@ -1017,16 +1017,16 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           ref={trackSectionRef}
           className="scroll-mt-24 mss-glossy-card rounded-2xl border border-[#CFE0FA] mb-3.5 sm:mb-8 overflow-hidden"
         >
-          <div className="mss-sapphire-showcase border-b-2 border-[#F59E0B] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="mss-sapphire-showcase border-b-2 border-[#FB923C] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
                 <Search className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
-              <h3 className="font-serifDevanagari font-extrabold text-base sm:text-xl text-white leading-tight tracking-tight">
+              <h3 className="font-serifDevanagari font-extrabold text-base sm:text-xl text-[#0E3066] leading-tight tracking-tight">
                 अर्जाची स्थिती तपासा व आय-कार्ड मिळवा
               </h3>
             </div>
-            <span className="text-xs sm:text-sm font-semibold text-[#FBBF24] bg-white/10 border border-white/20 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg self-start sm:self-auto">
+            <span className="text-xs sm:text-sm font-semibold text-[#C2410C] bg-white/85 border border-[#FDBA74] px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg self-start sm:self-auto">
               मोबाईल क्र. · सदस्य क्र. · अर्ज क्र.
             </span>
           </div>
@@ -1275,7 +1275,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                   </div>
                 </div>
 
-                <span className="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-semibold self-start sm:self-auto mss-sapphire-showcase text-white">
+                <span className="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold self-start sm:self-auto mss-sapphire-showcase text-[#0E3066]">
                   अधिकृत पदाधिकारी
                 </span>
               </div>
@@ -1323,13 +1323,13 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           aria-labelledby="member-correction-heading"
           className="scroll-mt-24 mss-glossy-card rounded-2xl border border-[#CFE0FA] mb-3.5 sm:mb-7 overflow-hidden"
         >
-          <div className="mss-sapphire-showcase border-b-2 border-[#F59E0B] px-3 py-2.5 sm:px-5 sm:py-4 flex items-center gap-2 sm:gap-3">
+          <div className="mss-sapphire-showcase border-b-2 border-[#FB923C] px-3 py-2.5 sm:px-5 sm:py-4 flex items-center gap-2 sm:gap-3">
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-blue flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-[#FBBF24]" />
+              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
             <h3
               id="member-correction-heading"
-              className="font-serifDevanagari font-extrabold text-base sm:text-xl text-white leading-tight tracking-tight"
+              className="font-serifDevanagari font-extrabold text-base sm:text-xl text-[#0E3066] leading-tight tracking-tight"
             >
               सदस्याची माहिती दुरुस्त करा
             </h3>
@@ -1418,11 +1418,11 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
         </section>
 
         {/* 3. नवीन सदस्यत्व नोंदणी अर्ज Header */}
-        <div ref={formSectionRef} className="mss-sapphire-showcase border-b-2 border-[#F59E0B] rounded-2xl p-3.5 sm:p-5 mb-3 sm:mb-5 shadow-sm">
-          <h2 className="font-serifDevanagari text-lg sm:text-2xl font-bold text-white">
+        <div ref={formSectionRef} className="mss-sapphire-showcase border-b-2 border-[#FB923C] rounded-2xl p-3.5 sm:p-5 mb-3 sm:mb-5 shadow-sm">
+          <h2 className="font-serifDevanagari text-lg sm:text-2xl font-bold text-[#0E3066]">
             नवीन आजीवन सदस्यत्व नोंदणी अर्ज
           </h2>
-          <p className="text-sm sm:text-base text-[#E2ECFF] mt-1 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#254A84] mt-1 leading-relaxed">
             मराठा सेवा संघ महाराष्ट्र राज्यचे अधिकृत आजीवन सभासदत्व मिळवण्यासाठी खालील सर्व आवश्यक माहिती अचूक भरा.
           </p>
         </div>
@@ -2134,15 +2134,15 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
         {/* Razorpay Online Payment Modal Popup (Standard Institutional Checkout) */}
         {showPaymentModal && pendingApp && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#081A3B]/80">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1E3A6E]/55">
             <div className="mss-glossy-card rounded-2xl shadow-2xl border border-[#CFE0FA] w-full max-w-xl max-h-[95vh] flex flex-col overflow-y-auto relative">
               {/* Modal Header */}
-              <div className="sticky top-0 z-30 mss-sapphire-showcase text-white px-5 py-4 flex items-center justify-between shrink-0 border-b-2 border-[#F59E0B]">
+              <div className="sticky top-0 z-30 mss-sapphire-showcase text-[#0E3066] px-5 py-4 flex items-center justify-between shrink-0 border-b-2 border-[#FB923C]">
                 <div>
-                  <h3 className="font-serifDevanagari font-bold text-lg sm:text-xl leading-tight text-white">
+                  <h3 className="font-serifDevanagari font-bold text-lg sm:text-xl leading-tight text-[#0E3066]">
                     अधिकृत सदस्यत्व शुल्क पेमेंट — ₹5,000
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#FBBF24] mt-0.5">
+                  <p className="text-xs sm:text-sm text-[#C2410C] font-semibold mt-0.5">
                     {ORG_DETAILS.name}
                   </p>
                 </div>
@@ -2152,7 +2152,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                     setShowPaymentModal(false);
                     setPaymentStatusNotice('');
                   }}
-                  className="px-2.5 py-1 rounded-lg border border-white/25 hover:bg-white/10 text-white text-sm font-semibold transition-colors shrink-0 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-white/85 border border-[#FDBA74] hover:bg-white text-[#0E3066] text-sm font-bold transition-colors shrink-0 cursor-pointer"
                   title="बंद करा"
                   aria-label="पेमेंट खिडकी बंद करा"
                 >

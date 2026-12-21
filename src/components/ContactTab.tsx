@@ -126,13 +126,13 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
       {/* Page Header */}
       <div className="max-w-[1240px] mx-auto px-2 sm:px-6 mb-3 sm:mb-6">
         <div className="mss-sapphire-showcase rounded-2xl p-3.5 sm:p-6">
-          <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#FBBF24]">
+          <span className="text-xs sm:text-sm uppercase tracking-widest font-extrabold text-[#C2410C]">
             थेट संवाद व मार्गदर्शन
           </span>
-          <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-white mt-0.5 sm:mt-1">
+          <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0E3066] mt-0.5 sm:mt-1">
             मराठा सेवा संघ संपर्क व मार्गदर्शन दालन
           </h1>
-          <p className="text-xs sm:text-base text-[#E2ECFA] mt-1 sm:mt-2 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-base text-[#254A84] mt-1 sm:mt-2 max-w-2xl leading-relaxed">
             मराठा सेवा संघ महाराष्ट्र राज्यच्या कार्यकर्त्यांच्या, सदस्यांच्या अडीअडचणी व संघटनात्मक मार्गदर्शनासाठी मध्यवर्ती कार्यालयाशी थेट संपर्क साधा.
           </p>
         </div>
@@ -143,21 +143,21 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
           {/* Left Column: Official Administrative Headquarters Information */}
           <div className="lg:col-span-5 space-y-3 sm:space-y-5">
             <div className="mss-sapphire-showcase p-3.5 sm:p-7 rounded-2xl space-y-3 sm:space-y-4">
-              <span className="text-xs sm:text-sm tracking-wide font-bold text-[#FBBF24] block">
+              <span className="text-xs sm:text-sm tracking-wide font-extrabold text-[#C2410C] block">
                 मध्यवर्ती प्रशासकीय कार्यालय
               </span>
-              <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-white leading-tight">
+              <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#0E3066] leading-tight">
                 मराठा सेवा संघ महाराष्ट्र राज्य
               </h2>
 
-              <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-[#E2ECFA] pt-2.5 sm:pt-3 border-t border-white/15">
+              <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-[#254A84] pt-2.5 sm:pt-3 border-t border-[#FDBA74]/60">
                 <div className="flex items-start gap-2.5 sm:gap-3">
                   <div className="w-9 h-9 rounded-xl mss-icon-amber flex items-center justify-center shrink-0 mt-0.5">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <strong className="text-white block text-sm sm:text-base mb-0.5">मुख्य कार्यालय पत्ता:</strong>
-                    <span className="text-[#E2ECFA]">{ORG_DETAILS.officeAddress}</span>
+                    <strong className="text-[#0E3066] block text-sm sm:text-base mb-0.5">मुख्य कार्यालय पत्ता:</strong>
+                    <span className="text-[#254A84]">{ORG_DETAILS.officeAddress}</span>
                   </div>
                 </div>
 
@@ -166,7 +166,7 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                     <div className="w-9 h-9 rounded-xl mss-icon-blue flex items-center justify-center shrink-0">
                       <Phone className="w-4 h-4" />
                     </div>
-                    <strong className="text-white text-base sm:text-lg font-extrabold leading-snug">
+                    <strong className="text-[#0E3066] text-base sm:text-lg font-extrabold leading-snug">
                       तक्रार निवारण व समन्वय कक्ष:
                     </strong>
                   </div>
@@ -174,13 +174,13 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                     {ORG_DETAILS.directContacts.map((contact, idx) => (
                       <div
                         key={idx}
-                        className="px-3 py-2.5 sm:px-3.5 sm:py-3 rounded-xl bg-white/10 border border-white/20 hover:border-[#FBBF24]/60 transition-colors flex items-center justify-between gap-2 sm:gap-3"
+                        className="px-3 py-2.5 sm:px-3.5 sm:py-3 rounded-xl bg-white/90 border border-[#FDBA74] hover:border-[#F97316] transition-colors flex items-center justify-between gap-2 sm:gap-3 shadow-2xs"
                       >
                         <div className="min-w-0">
-                          <span className="text-white text-[15px] sm:text-base font-bold block leading-snug font-serifDevanagari">
+                          <span className="text-[#0E3066] text-[15px] sm:text-base font-bold block leading-snug font-serifDevanagari">
                             {contact.name}
                           </span>
-                          <span className="text-xs sm:text-sm text-[#FDE68A] font-medium block mt-0.5">
+                          <span className="text-xs sm:text-sm text-[#C2410C] font-semibold block mt-0.5">
                             {contact.designation}
                           </span>
                         </div>

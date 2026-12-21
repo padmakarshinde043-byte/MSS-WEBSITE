@@ -59,10 +59,10 @@ export const AboutTab: React.FC<AboutTabProps> = ({ setCurrentTab }) => {
       {/* Page Header */}
       <div className="max-w-[1240px] mx-auto px-2 sm:px-6 mb-3 sm:mb-6">
         <div className="mss-sapphire-showcase rounded-2xl p-3.5 sm:p-6">
-          <span className="text-xs sm:text-sm font-bold text-[#FBBF24] tracking-wide block mb-1">
+          <span className="text-xs sm:text-sm font-extrabold text-[#C2410C] tracking-wide block mb-1">
             संघटना परिचय व घटनात्मक रचना
           </span>
-          <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-white leading-tight">
+          <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0E3066] leading-tight">
             आमच्याबद्दल — मराठा सेवा संघ महाराष्ट्र राज्य
           </h1>
         </div>

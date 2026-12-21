@@ -78,40 +78,40 @@ export const MobileAppSection: React.FC = () => {
   return (
     <section
       id="mobile-app-download"
-      className="py-5 sm:py-14 px-2.5 sm:px-6 mss-sapphire-showcase border-y border-[#2563EB]/30 relative overflow-hidden"
+      className="py-5 sm:py-14 px-2.5 sm:px-6 mss-sapphire-showcase border-y-2 border-x-0 border-[#FDBA74] relative overflow-hidden"
     >
       <div className="max-w-[1240px] mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 lg:gap-12 items-center">
           {/* Left Column: Copy, 4 Key Features, Store Buttons & QR Code */}
           <RevealOnScroll className="lg:col-span-7 space-y-3 sm:space-y-6">
             <div>
-              <span className="text-xs sm:text-[14.5px] font-bold text-[#FDE68A] tracking-wide">
+              <span className="text-xs sm:text-[14.5px] font-extrabold text-[#C2410C] tracking-wide">
                 अधिकृत Android व Web मोबाईल ॲप
               </span>
-              <h2 className="font-serifDevanagari text-[22px] sm:text-3xl md:text-4xl font-extrabold text-white mt-0.5 sm:mt-1.5 leading-tight [text-wrap:balance]">
+              <h2 className="font-serifDevanagari text-[22px] sm:text-3xl md:text-4xl font-extrabold text-[#0E3066] mt-0.5 sm:mt-1.5 leading-tight [text-wrap:balance]">
                 मराठा सेवा संघ आता आपल्या मोबाईलवर
               </h2>
-              <p className="text-[14.5px] sm:text-[17px] text-slate-200 mt-1.5 sm:mt-3 leading-snug sm:leading-relaxed max-w-2xl">
+              <p className="text-[14.5px] sm:text-[17px] text-[#254A84] mt-1.5 sm:mt-3 leading-snug sm:leading-relaxed max-w-2xl">
                 ऑनलाईन सदस्यत्व नोंदणी, डिजिटल ओळखपत्र, सर्व पदाधिकारी निर्देशिका आणि ताज्या घडामोडींच्या सूचना एकाच जलद व सुरक्षित ॲपमध्ये मिळवा.
               </p>
             </div>
 
-            {/* 4 Key Glossy Translucent App Features */}
+            {/* 4 Key Glossy White + Saffron-Trimmed App Features */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5">
               {APP_FEATURES.map(({ Icon, title, description }) => (
                 <div
                   key={title}
-                  className="bg-white/10 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] rounded-2xl p-3 sm:p-4 hover:border-[#FBBF24]/60 transition-colors"
+                  className="bg-white/90 border border-[#FDBA74] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_6px_18px_-12px_rgba(59,130,246,0.22)] rounded-2xl p-3 sm:p-4 hover:border-[#F97316] transition-colors"
                 >
                   <div className="flex items-start gap-3">
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-extrabold text-[15px] sm:text-[16.5px] text-white leading-snug">
+                      <h3 className="font-extrabold text-[15px] sm:text-[16.5px] text-[#0E3066] leading-snug">
                         {title}
                       </h3>
-                      <p className="text-[13.5px] sm:text-[14.5px] text-slate-200 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
+                      <p className="text-[13.5px] sm:text-[14.5px] text-[#254A84] mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
                         {description}
                       </p>
                     </div>
@@ -144,15 +144,15 @@ export const MobileAppSection: React.FC = () => {
                     triggerButtonRipple(e);
                     setShowIOSModal(true);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-[13.5px] sm:text-[15px] font-bold bg-[#163D7A] hover:bg-[#1E4F9D] text-white border border-[#60A5FA]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-colors cursor-pointer whitespace-nowrap"
+                  className="mss-btn-royal-blue inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl text-[13.5px] sm:text-[15px] font-bold cursor-pointer whitespace-nowrap"
                 >
-                  <Smartphone className="w-4 h-4 text-[#FDE68A] shrink-0" />
+                  <Smartphone className="w-4 h-4 text-white shrink-0" />
                   <span>App Store / iPhone</span>
                 </button>
               </div>
 
               {/* Scannable Glossy White QR Card */}
-              <div className="flex items-center gap-3 mss-glossy-card text-[#091D42] rounded-2xl p-2.5 pr-4 w-fit shadow-lg">
+              <div className="flex items-center gap-3 mss-glossy-card border-[#FDBA74] text-[#0E3066] rounded-2xl p-2.5 pr-4 w-fit shadow-md">
                 <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-xl overflow-hidden bg-white border border-[#CFE0FA] flex items-center justify-center shrink-0">
                   {qrDataUrl ? (
                     <img
@@ -163,14 +163,14 @@ export const MobileAppSection: React.FC = () => {
                       className="w-full h-full object-contain"
                     />
                   ) : (
-                    <Smartphone className="w-5 h-5 sm:w-6 sm:h-6 text-[#091D42]" />
+                    <Smartphone className="w-5 h-5 sm:w-6 sm:h-6 text-[#0E3066]" />
                   )}
                 </div>
                 <div className="text-left">
-                  <p className="text-[13.5px] font-extrabold text-[#091D42] leading-tight">
+                  <p className="text-[13.5px] font-extrabold text-[#0E3066] leading-tight">
                     QR स्कॅन करा
                   </p>
-                  <p className="text-xs text-[#253858] mt-0.5 leading-snug">
+                  <p className="text-xs text-[#254A84] mt-0.5 leading-snug">
                     मोबाईल कॅमेऱ्याने थेट ॲप उघडा
                   </p>
                 </div>
@@ -181,47 +181,47 @@ export const MobileAppSection: React.FC = () => {
           {/* Right Column: Interactive 3D Mobile App Mockup */}
           <RevealOnScroll delayMs={120} className="lg:col-span-5 flex justify-center">
             <div className="mss-phone-stage py-1 sm:py-4">
-              <div className="mss-phone-3d relative w-[268px] sm:w-[290px] rounded-[36px] bg-[#06132B] p-3 border-[4px] border-[#2563EB]/45 shadow-[0_28px_60px_-15px_rgba(0,0,0,0.65)]">
+              <div className="mss-phone-3d relative w-[268px] sm:w-[290px] rounded-[36px] bg-[#1E3A6E] p-3 border-[4px] border-[#FDBA74] shadow-[0_24px_50px_-15px_rgba(37,99,235,0.32)]">
                 {/* Speaker notch */}
                 <div
                   aria-hidden="true"
-                  className="mx-auto mb-2.5 w-20 h-4 rounded-full bg-[#030B1A] flex items-center justify-center"
+                  className="mx-auto mb-2.5 w-20 h-4 rounded-full bg-[#0F244A] flex items-center justify-center"
                 >
-                  <span className="w-8 h-1 rounded-full bg-[#1E3A6E]" />
+                  <span className="w-8 h-1 rounded-full bg-[#60A5FA]/60" />
                 </div>
 
                 {/* Inner Screen Preview */}
-                <div className="rounded-[24px] overflow-hidden bg-[#FBF5EA] text-[#091D42] border border-[#CFE0FA]">
+                <div className="rounded-[24px] overflow-hidden bg-[#FFFDF9] text-[#0E3066] border border-[#CFE0FA]">
                   {/* Mock App Header */}
-                  <div className="bg-gradient-to-r from-[#091D42] to-[#143F80] text-white px-3.5 py-2.5 border-b border-[#FBBF24]/50 flex items-center justify-between gap-2">
+                  <div className="bg-gradient-to-r from-[#EBF4FF] to-[#D6E8FF] text-[#0E3066] px-3.5 py-2.5 border-b-2 border-[#FB923C] flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <img
                         src={resolvePublicUrl('/mss-logo.svg')}
                         alt="मराठा सेवा संघ"
                         width="28"
                         height="28"
-                        className="w-7 h-7 rounded-lg bg-[#F8D200] border border-[#FBBF24] object-contain shrink-0"
+                        className="w-7 h-7 rounded-lg bg-[#F8D200] border border-[#F97316] object-contain shrink-0"
                       />
                       <div className="min-w-0">
-                        <p className="text-[11px] font-extrabold text-white truncate leading-tight">
+                        <p className="text-[11px] font-extrabold text-[#0E3066] truncate leading-tight">
                           मराठा सेवा संघ
                         </p>
-                        <p className="text-[9px] font-semibold text-[#FDE68A] leading-tight">
+                        <p className="text-[9px] font-bold text-[#C2410C] leading-tight">
                           महाराष्ट्र राज्य
                         </p>
                       </div>
                     </div>
-                    <Bell className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                    <Bell className="w-4 h-4 text-[#EA580C] shrink-0" />
                   </div>
 
                   {/* Mock Digital ID Card Preview */}
                   <div className="p-3 space-y-2.5">
-                    <div className="rounded-xl mss-sapphire-showcase text-white p-3 shadow-md">
-                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
-                        <span className="text-[9px] font-bold text-[#FDE68A] tracking-wide">
+                    <div className="rounded-xl mss-sapphire-showcase p-3 shadow-sm">
+                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#FDBA74]/60">
+                        <span className="text-[9px] font-extrabold text-[#C2410C] tracking-wide">
                           डिजिटल सदस्यत्व ओळखपत्र
                         </span>
-                        <span className="text-[9px] font-mono text-slate-200">
+                        <span className="text-[9px] font-mono text-[#254A84]">
                           EST. 1990
                         </span>
                       </div>
@@ -230,10 +230,10 @@ export const MobileAppSection: React.FC = () => {
                           MSS
                         </div>
                         <div className="min-w-0">
-                          <p className="text-[11px] font-bold text-white truncate">
+                          <p className="text-[11px] font-bold text-[#0E3066] truncate">
                             नोंदणीकृत अधिकृत सदस्य
                           </p>
-                          <p className="text-[9px] text-slate-200 truncate">
+                          <p className="text-[9px] text-[#254A84] truncate">
                             QR पडताळणीयुक्त ओळखपत्र
                           </p>
                         </div>
