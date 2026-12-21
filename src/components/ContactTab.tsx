@@ -122,47 +122,51 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
   };
 
   return (
-    <div className="bg-[#FDFBF7] pt-2 pb-4 sm:pt-5 sm:pb-12 text-[#0F172A]">
+    <div className="mss-theme-canvas pt-2.5 pb-5 sm:pt-5 sm:pb-12 text-[#081A3B]">
       {/* Page Header */}
-      <div className="max-w-[1240px] mx-auto px-2 sm:px-6 mb-2.5 sm:mb-5">
-        <div className="border-b border-[#E7E5E4] pb-2 sm:pb-4">
-          <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">
+      <div className="max-w-[1240px] mx-auto px-2 sm:px-6 mb-3 sm:mb-6">
+        <div className="mss-sapphire-showcase rounded-2xl p-3.5 sm:p-6">
+          <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#FBBF24]">
             थेट संवाद व मार्गदर्शन
           </span>
-          <h1 className="font-serifDevanagari text-xl sm:text-3xl md:text-4xl font-extrabold text-[#0F172A] mt-0.5 sm:mt-1">
+          <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-white mt-0.5 sm:mt-1">
             मराठा सेवा संघ संपर्क व मार्गदर्शन दालन
           </h1>
-          <p className="text-sm sm:text-base text-[#475569] mt-1 sm:mt-2 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-base text-[#E2ECFA] mt-1 sm:mt-2 max-w-2xl leading-relaxed">
             मराठा सेवा संघ महाराष्ट्र राज्यच्या कार्यकर्त्यांच्या, सदस्यांच्या अडीअडचणी व संघटनात्मक मार्गदर्शनासाठी मध्यवर्ती कार्यालयाशी थेट संपर्क साधा.
           </p>
         </div>
       </div>
 
       <div className="max-w-[1240px] mx-auto px-2 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-6 items-start">
           {/* Left Column: Official Administrative Headquarters Information */}
           <div className="lg:col-span-5 space-y-3 sm:space-y-5">
-            <div className="mss-theme-hero text-[#0F172A] p-3 sm:p-7 rounded-2xl border border-[#EFE3D2] shadow-2xs space-y-2.5 sm:space-y-4">
-              <span className="text-xs sm:text-sm tracking-wide font-bold text-[#B45309]">
+            <div className="mss-sapphire-showcase p-3.5 sm:p-7 rounded-2xl space-y-3 sm:space-y-4">
+              <span className="text-xs sm:text-sm tracking-wide font-bold text-[#FBBF24] block">
                 मध्यवर्ती प्रशासकीय कार्यालय
               </span>
-              <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-tight">
+              <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-white leading-tight">
                 मराठा सेवा संघ महाराष्ट्र राज्य
               </h2>
 
-              <div className="space-y-2.5 sm:space-y-4 text-sm sm:text-base text-[#334155] pt-2 sm:pt-3 border-t border-[#EFE3D2]">
+              <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-[#E2ECFA] pt-2.5 sm:pt-3 border-t border-white/15">
                 <div className="flex items-start gap-2.5 sm:gap-3">
-                  <MapPin className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
+                  <div className="w-9 h-9 rounded-xl mss-icon-amber flex items-center justify-center shrink-0 mt-0.5">
+                    <MapPin className="w-5 h-5" />
+                  </div>
                   <div>
-                    <strong className="text-[#0F172A] block text-sm sm:text-base mb-0.5">मुख्य कार्यालय पत्ता:</strong>
-                    <span>{ORG_DETAILS.officeAddress}</span>
+                    <strong className="text-white block text-sm sm:text-base mb-0.5">मुख्य कार्यालय पत्ता:</strong>
+                    <span className="text-[#E2ECFA]">{ORG_DETAILS.officeAddress}</span>
                   </div>
                 </div>
 
-                <div className="space-y-2 sm:space-y-3">
-                  <div className="flex items-center gap-2 sm:gap-2.5">
-                    <Phone className="w-5 h-5 text-[#B45309] shrink-0" />
-                    <strong className="text-[#0F172A] text-[15px] sm:text-lg font-extrabold leading-snug">
+                <div className="space-y-2.5 sm:space-y-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl mss-icon-blue flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </div>
+                    <strong className="text-white text-base sm:text-lg font-extrabold leading-snug">
                       तक्रार निवारण व समन्वय कक्ष:
                     </strong>
                   </div>
@@ -170,21 +174,21 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                     {ORG_DETAILS.directContacts.map((contact, idx) => (
                       <div
                         key={idx}
-                        className="px-2.5 py-2 sm:px-3.5 sm:py-3 rounded-xl bg-white border border-[#E7E5E4] hover:border-[#D97706]/50 transition-colors flex items-center justify-between gap-2 sm:gap-3 shadow-2xs"
+                        className="px-3 py-2.5 sm:px-3.5 sm:py-3 rounded-xl bg-white/10 border border-white/20 hover:border-[#FBBF24]/60 transition-colors flex items-center justify-between gap-2 sm:gap-3"
                       >
                         <div className="min-w-0">
-                          <span className="text-[#0F172A] text-sm sm:text-base font-bold block leading-snug font-serifDevanagari">
+                          <span className="text-white text-[15px] sm:text-base font-bold block leading-snug font-serifDevanagari">
                             {contact.name}
                           </span>
-                          <span className="text-xs sm:text-sm text-[#B45309] font-medium block mt-0.5">
+                          <span className="text-xs sm:text-sm text-[#FDE68A] font-medium block mt-0.5">
                             {contact.designation}
                           </span>
                         </div>
                         <a
                           href={`tel:${contact.phone}`}
-                          className="shrink-0 inline-flex items-center gap-1.5 py-1.5 px-2.5 sm:px-3 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white font-mono text-xs sm:text-sm font-bold whitespace-nowrap transition-colors"
+                          className="shrink-0 inline-flex items-center gap-1.5 py-1.5 px-3 rounded-lg mss-btn-saffron font-mono text-xs sm:text-sm font-extrabold whitespace-nowrap"
                         >
-                          <Phone className="w-3.5 h-3.5 text-white shrink-0" />
+                          <Phone className="w-3.5 h-3.5 shrink-0" />
                           <span>{contact.phone}</span>
                         </a>
                       </div>
@@ -196,43 +200,44 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
           </div>
 
           {/* Right Column: Direct Message / Suggestion Form */}
-          <div className="lg:col-span-7 bg-white p-3 sm:p-7 rounded-2xl border border-[#E7E5E4] shadow-xs">
-            <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0F172A] mb-1">
+          <div className="lg:col-span-7 mss-glossy-card p-3.5 sm:p-7 rounded-2xl">
+            <div className="w-10 h-[3.5px] rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] mb-2.5" />
+            <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#081A3B] mb-1">
               आपला संदेश किंवा प्रश्न पाठवा
             </h2>
-            <p className="text-sm sm:text-base text-[#475569] mb-3 sm:mb-5 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#4B5E7C] mb-3.5 sm:mb-5 leading-relaxed">
               मराठा सेवा संघाच्या कामकाजाबाबत सूचना, सामाजिक उपक्रम, सदस्यत्व किंवा मार्गदर्शनासाठी खालील फॉर्म भरा. मध्यवर्ती कार्यालयाकडून लवकरच संपर्क केला जाईल.
             </p>
 
             {submitted ? (
-              <div className="p-4 sm:p-5 bg-[#FDFBF7] border border-[#E7E5E4] rounded-xl text-center space-y-2.5">
-                <CheckCircle2 className="w-9 h-9 sm:w-10 sm:h-10 text-[#B45309] mx-auto" />
-                <h3 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#0F172A]">
+              <div className="p-4 sm:p-5 mss-glossy-emerald rounded-xl text-center space-y-2.5">
+                <CheckCircle2 className="w-10 h-10 text-[#10945D] mx-auto" />
+                <h3 className="font-serifDevanagari text-lg sm:text-xl font-extrabold text-[#081A3B]">
                   आपला संदेश यशस्वीपणे पाठवण्यात आला आहे!
                 </h3>
-                <p className="text-sm sm:text-base text-[#334155] leading-relaxed max-w-md mx-auto">
+                <p className="text-sm sm:text-base text-[#253858] leading-relaxed max-w-md mx-auto">
                   आपल्या संदेशाची नोंद घेण्यात आली असून मराठा सेवा संघ महाराष्ट्र राज्य कार्यालयाकडून लवकरच आपल्याशी संपर्क साधला जाईल. धन्यवाद!
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="bg-[#F97316] text-white font-bold text-sm px-4 py-2 rounded-lg mt-1.5 hover:bg-[#EA580C] transition-colors cursor-pointer"
+                  className="mss-btn-royal-blue font-bold text-sm px-5 py-2.5 rounded-xl mt-1.5 cursor-pointer"
                 >
                   आणखी एक संदेश पाठवा
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-2.5 sm:space-y-4 text-sm sm:text-base">
+              <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 text-sm sm:text-base">
                 {formError && (
-                  <div className="p-2.5 sm:p-3 bg-[#FDECE8] border border-[#D97706]/40 text-[#B45309] rounded-lg font-medium text-sm">
+                  <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-semibold text-sm">
                     {formError}
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div>
-                    <label className="font-bold text-[#0F172A] block mb-1">
-                      आपले पूर्ण नाव <span className="text-[#B45309]">*</span>
+                    <label className="font-bold text-[#081A3B] block mb-1">
+                      आपले पूर्ण नाव <span className="text-[#D97706]">*</span>
                     </label>
                     <input
                       type="text"
@@ -240,13 +245,13 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                       placeholder="उदा. श्री. संतोष पाटील"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full p-2 sm:p-2.5 bg-[#FDFBF7] border border-[#E7E5E4] rounded-lg focus:outline-none focus:border-[#D97706] text-[#0F172A] text-sm sm:text-base"
+                      className="w-full p-2.5 bg-[#F7FAFF] border border-[#CFE0FA] rounded-xl focus:outline-none focus:border-[#2563EB] text-[#081A3B] text-sm sm:text-base"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-[#0F172A] block mb-1">
-                      मोबाईल नंबर <span className="text-[#B45309]">*</span>
+                    <label className="font-bold text-[#081A3B] block mb-1">
+                      मोबाईल नंबर <span className="text-[#D97706]">*</span>
                     </label>
                     <input
                       type="tel"
@@ -255,15 +260,15 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                       placeholder="10 अंकी मोबाईल"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full p-2 sm:p-2.5 bg-[#FDFBF7] border border-[#E7E5E4] rounded-lg focus:outline-none focus:border-[#D97706] text-[#0F172A] font-mono text-sm sm:text-base"
+                      className="w-full p-2.5 bg-[#F7FAFF] border border-[#CFE0FA] rounded-xl focus:outline-none focus:border-[#2563EB] text-[#081A3B] font-mono text-sm sm:text-base"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div>
-                    <label className="font-bold text-[#0F172A] block mb-1">
-                      ई-मेल पत्ता <span className="text-[#B45309]">*</span>
+                    <label className="font-bold text-[#081A3B] block mb-1">
+                      ई-मेल पत्ता <span className="text-[#D97706]">*</span>
                     </label>
                     <input
                       type="email"
@@ -271,19 +276,19 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                       placeholder="example@gmail.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full p-2 sm:p-2.5 bg-[#FDFBF7] border border-[#E7E5E4] rounded-lg focus:outline-none focus:border-[#D97706] text-[#0F172A] font-mono text-sm sm:text-base"
+                      className="w-full p-2.5 bg-[#F7FAFF] border border-[#CFE0FA] rounded-xl focus:outline-none focus:border-[#2563EB] text-[#081A3B] font-mono text-sm sm:text-base"
                     />
                   </div>
 
                   <div>
-                    <label className="font-bold text-[#0F172A] block mb-1">
-                      आपला जिल्हा <span className="text-[#B45309]">*</span>
+                    <label className="font-bold text-[#081A3B] block mb-1">
+                      आपला जिल्हा <span className="text-[#D97706]">*</span>
                     </label>
                     <select
                       required
                       value={district}
                       onChange={(e) => setDistrict(e.target.value)}
-                      className="w-full p-2 sm:p-2.5 bg-[#FDFBF7] border border-[#E7E5E4] rounded-lg focus:outline-none focus:border-[#D97706] font-medium text-[#0F172A] text-sm sm:text-base"
+                      className="w-full p-2.5 bg-[#F7FAFF] border border-[#CFE0FA] rounded-xl focus:outline-none focus:border-[#2563EB] font-medium text-[#081A3B] text-sm sm:text-base"
                     >
                       <option value="">जिल्हा निवडा *</option>
                       {MAHARASHTRA_DISTRICTS.map((d) => (
@@ -294,8 +299,8 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                 </div>
 
                 <div>
-                  <label className="font-bold text-[#0F172A] block mb-1">
-                    विषय <span className="text-[#B45309]">*</span>
+                  <label className="font-bold text-[#081A3B] block mb-1">
+                    विषय <span className="text-[#D97706]">*</span>
                   </label>
                   <input
                     type="text"
@@ -303,13 +308,13 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                     placeholder="उदा. सभासदत्व, कक्ष सहभाग, किंवा संघटनात्मक सूचना"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full p-2 sm:p-2.5 bg-[#FDFBF7] border border-[#E7E5E4] rounded-lg focus:outline-none focus:border-[#D97706] text-[#0F172A] text-sm sm:text-base"
+                    className="w-full p-2.5 bg-[#F7FAFF] border border-[#CFE0FA] rounded-xl focus:outline-none focus:border-[#2563EB] text-[#081A3B] text-sm sm:text-base"
                   />
                 </div>
 
                 <div>
-                  <label className="font-bold text-[#0F172A] block mb-1">
-                    आपला संदेश किंवा अडचण <span className="text-[#B45309]">*</span>
+                  <label className="font-bold text-[#081A3B] block mb-1">
+                    आपला संदेश किंवा अडचण <span className="text-[#D97706]">*</span>
                   </label>
                   <textarea
                     required
@@ -317,17 +322,17 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                     placeholder="आपला सविस्तर संदेश येथे टाईप करा..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full p-2 sm:p-2.5 bg-[#FDFBF7] border border-[#E7E5E4] rounded-lg focus:outline-none focus:border-[#D97706] text-[#0F172A] resize-none text-sm sm:text-base"
+                    className="w-full p-2.5 bg-[#F7FAFF] border border-[#CFE0FA] rounded-xl focus:outline-none focus:border-[#2563EB] text-[#081A3B] resize-none text-sm sm:text-base"
                   />
                 </div>
 
                 {/* Photo Attachment (Max 3 MB) */}
                 <div>
-                  <label className="font-bold text-[#0F172A] flex items-center gap-1.5 mb-1">
-                    <Paperclip className="w-4 h-4 text-[#B45309]" />
+                  <label className="font-bold text-[#081A3B] flex items-center gap-1.5 mb-1">
+                    <Paperclip className="w-4 h-4 text-[#1D54A6]" />
                     <span>फोटो जोडा (ऐच्छिक, कमाल 3 MB)</span>
                   </label>
-                  <div className="p-2.5 sm:p-3 bg-[#FDFBF7] border border-dashed border-[#E7E5E4] rounded-xl space-y-2">
+                  <div className="p-3 bg-[#F7FAFF] border border-dashed border-[#93C5FD] rounded-xl space-y-2">
                     <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
                       <input
                         ref={photoInputRef}
@@ -335,46 +340,46 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                         accept="image/*"
                         onChange={handlePhotoChange}
                         disabled={isUploadingPhoto}
-                        className="w-full text-xs sm:text-sm text-[#334155] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs sm:file:text-sm file:font-bold file:bg-[#0F172A] file:text-[#F5D38E] hover:file:bg-[#F97316] cursor-pointer"
+                        className="w-full text-xs sm:text-sm text-[#253858] file:mr-3 file:py-1.5 file:px-3.5 file:rounded-lg file:border-0 file:text-xs sm:file:text-sm file:font-bold file:bg-[#133B76] file:text-[#FDE68A] hover:file:bg-[#1D54A6] cursor-pointer"
                       />
                     </div>
-                    <p className="text-xs text-[#475569]">
+                    <p className="text-xs sm:text-sm text-[#4B5E7C]">
                       निवेदन, कागदपत्र किंवा संबंधित फोटो (3 MB पेक्षा कमी आकाराचा) येथे जोडू शकता.
                     </p>
 
                     {isUploadingPhoto && (
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#0F172A] bg-[#FDFBF7] border border-[#E7E5E4] rounded-lg px-3 py-2">
-                        <RefreshCw className="w-4 h-4 animate-spin text-[#B45309]" />
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#081A3B] bg-white border border-[#CFE0FA] rounded-lg px-3 py-2">
+                        <RefreshCw className="w-4 h-4 animate-spin text-[#1D54A6]" />
                         <span>फोटो तयार होत आहे...</span>
                       </div>
                     )}
 
                     {photoError && (
-                      <div className="p-2.5 bg-[#FDECE8] border border-[#D97706]/40 text-[#B45309] rounded-lg font-bold text-xs sm:text-sm">
+                      <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-lg font-bold text-xs sm:text-sm">
                         {photoError}
                       </div>
                     )}
 
                     {photo && !isUploadingPhoto && (
-                      <div className="flex items-center justify-between gap-3 bg-white p-2.5 rounded-lg border border-[#E7E5E4]">
+                      <div className="flex items-center justify-between gap-3 bg-white p-2.5 rounded-xl border border-[#CFE0FA]">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <img
                             src={photo}
                             alt="जोडलेला फोटो"
-                            className="w-14 h-14 rounded-lg object-cover border border-[#E7E5E4] shrink-0"
+                            className="w-14 h-14 rounded-lg object-cover border border-[#CFE0FA] shrink-0"
                           />
                           <div className="min-w-0">
-                            <div className="flex items-center gap-1 text-xs font-bold text-[#0F172A]">
-                              <ImageIcon className="w-3.5 h-3.5 shrink-0 text-[#B45309]" />
+                            <div className="flex items-center gap-1 text-xs sm:text-sm font-bold text-[#081A3B]">
+                              <ImageIcon className="w-3.5 h-3.5 shrink-0 text-[#1D54A6]" />
                               <span>फोटो जोडला गेला</span>
                             </div>
-                            <p className="text-xs text-[#475569] truncate">{photoName || 'फोटो संलग्न'}</p>
+                            <p className="text-xs text-[#4B5E7C] truncate">{photoName || 'फोटो संलग्न'}</p>
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={handleClearPhoto}
-                          className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-[#B45309] hover:text-white bg-[#FEF3C7]/60 hover:bg-[#F97316] px-2.5 py-1.5 rounded-lg border border-[#FDE68A] cursor-pointer transition-colors"
+                          className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-rose-700 hover:text-white bg-rose-50 hover:bg-rose-600 px-2.5 py-1.5 rounded-lg border border-rose-200 cursor-pointer transition-colors"
                         >
                           <X className="w-3.5 h-3.5" />
                           <span>काढा</span>
@@ -387,9 +392,9 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
                 <button
                   type="submit"
                   disabled={isUploadingPhoto}
-                  className="bg-[#F97316] hover:bg-[#EA580C] disabled:opacity-60 text-white font-bold px-6 py-2.5 rounded-lg text-sm sm:text-base flex items-center justify-center gap-2 transition-all shadow-sm active:scale-98 cursor-pointer"
+                  className="mss-btn-royal-blue disabled:opacity-60 font-bold px-6 py-2.5 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Send className="w-4 h-4 text-[#FDE5B0]" />
+                  <Send className="w-4 h-4 text-[#FDE68A]" />
                   <span>संदेश पाठवा</span>
                 </button>
               </form>
@@ -398,55 +403,58 @@ export const ContactTab: React.FC<ContactTabProps> = ({ onSaveContact }) => {
         </div>
 
         {/* Website Information Manager */}
-        <div className="mt-3.5 sm:mt-8 pt-3 sm:pt-6 border-t border-[#E7E5E4]">
-          <div className="mss-theme-hero text-[#0F172A] rounded-2xl p-3 sm:p-7 border border-[#EFE3D2] shadow-2xs relative overflow-hidden">
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-6 items-center">
+        <div className="mt-4 sm:mt-8 pt-3 sm:pt-6 border-t border-[#DCE7F7]">
+          <div className="mss-glossy-blue text-[#081A3B] rounded-2xl p-3.5 sm:p-7 relative overflow-hidden">
+            <div className="w-12 h-[3.5px] rounded-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#F59E0B] mb-3" />
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-center">
               <div className="lg:col-span-7 space-y-1.5 sm:space-y-2.5">
-                <div className="inline-flex items-center gap-2 text-[#B45309] text-xs sm:text-sm font-bold">
-                  <Globe className="w-4 h-4 text-[#B45309]" />
+                <div className="inline-flex items-center gap-2 text-[#1D54A6] text-xs sm:text-sm font-bold">
+                  <span className="w-7 h-7 rounded-lg mss-icon-blue flex items-center justify-center shrink-0">
+                    <Globe className="w-4 h-4" />
+                  </span>
                   <span>Website Information Manager · संकेतस्थळ कक्ष</span>
                 </div>
 
-                <h3 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
+                <h3 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#081A3B] tracking-tight">
                   संकेतस्थळ माहिती व्यवस्थापक
                 </h3>
 
-                <p className="text-sm sm:text-base text-[#334155] leading-relaxed font-normal">
+                <p className="text-sm sm:text-base text-[#253858] leading-relaxed font-normal">
                   संकेतस्थळावरील सामग्री, दुवे किंवा माहिती अद्ययावत किंवा अचूकतेबाबत काही सूचना अथवा तक्रारी असल्यास खालील तपशीलावर संपर्क साधावा.
                 </p>
               </div>
 
               <div className="lg:col-span-5">
-                <div className="bg-white border border-[#E7E5E4] rounded-xl p-2.5 sm:p-5 space-y-2 sm:space-y-3 shadow-2xs">
+                <div className="mss-glossy-card rounded-xl p-3 sm:p-5 space-y-2 sm:space-y-3">
                   <div className="space-y-2 text-sm sm:text-base">
                     <div className="flex items-start gap-2">
-                      <span className="text-[#64748B] font-semibold min-w-[70px]">नाव :</span>
+                      <span className="text-[#4B5E7C] font-semibold min-w-[70px]">नाव :</span>
                       <div className="flex-1">
-                        <strong className="text-[#0F172A] font-bold text-base sm:text-lg block leading-snug">
+                        <strong className="text-[#081A3B] font-extrabold text-[17px] sm:text-lg block leading-snug">
                           शिवश्री पुरुषोत्तम संदीपान जाधव
                         </strong>
-                        <span className="text-[#B45309] font-semibold text-sm block mt-0.5 font-sans">
+                        <span className="text-[#1D54A6] font-bold text-sm block mt-0.5 font-sans">
                           मराठा सेवा संघ - माहिती तंत्रज्ञान कक्ष
                         </span>
                       </div>
                     </div>
 
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[#64748B] font-semibold min-w-[70px]">पद :</span>
-                      <span className="text-[#0F172A] font-bold">संकेतस्थळ माहिती व्यवस्थापक</span>
+                      <span className="text-[#4B5E7C] font-semibold min-w-[70px]">पद :</span>
+                      <span className="text-[#081A3B] font-bold">संकेतस्थळ माहिती व्यवस्थापक</span>
                     </div>
 
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[#64748B] font-semibold min-w-[70px]">विभाग :</span>
-                      <span className="text-[#334155] font-medium">माहिती तंत्रज्ञान विभाग</span>
+                      <span className="text-[#4B5E7C] font-semibold min-w-[70px]">विभाग :</span>
+                      <span className="text-[#253858] font-medium">माहिती तंत्रज्ञान विभाग</span>
                     </div>
                   </div>
 
-                  <div className="pt-2.5 border-t border-[#F1EFEA] flex items-center gap-2 flex-wrap">
-                    <span className="text-[#64748B] text-sm sm:text-base font-semibold">संपर्क ईमेल :</span>
+                  <div className="pt-2.5 border-t border-[#DCE7F7] flex items-center gap-2 flex-wrap">
+                    <span className="text-[#4B5E7C] text-sm sm:text-base font-semibold">संपर्क ईमेल :</span>
                     <a
                       href="mailto:contact@marathasewasangh.org"
-                      className="text-[#B45309] hover:text-[#F97316] font-mono font-bold text-base sm:text-lg tracking-wide break-all transition-colors"
+                      className="text-[#1D54A6] hover:text-[#B45309] font-mono font-bold text-base sm:text-lg tracking-wide break-all transition-colors"
                     >
                       contact@marathasewasangh.org
                     </a>

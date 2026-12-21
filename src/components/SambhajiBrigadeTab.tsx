@@ -181,14 +181,14 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
   };
 
   return (
-    <div className="mss-theme-canvas min-h-[75vh] py-2 sm:py-10 px-2 sm:px-6 text-[#0F172A]">
+    <div className="mss-theme-canvas min-h-[75vh] py-2.5 sm:py-9 px-2 sm:px-6 text-[#081A3B]">
       <div className="max-w-5xl mx-auto space-y-3 sm:space-y-7">
         {/* Hero Section */}
-        <header className="mss-theme-hero rounded-2xl border border-[#EFE3D2] shadow-sm overflow-hidden">
-          <div className="p-3 sm:p-8 lg:p-10">
+        <header className="mss-sapphire-showcase rounded-2xl overflow-hidden">
+          <div className="p-3.5 sm:p-8 lg:p-10">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-3.5 sm:gap-8 lg:gap-10">
               <figure className="shrink-0 flex flex-col items-center">
-                <div className="p-1.5 sm:p-2.5 rounded-full bg-white border-2 border-[#EFE3D2] shadow-md">
+                <div className="p-1.5 sm:p-2 rounded-full mss-medallion-ring">
                   <img
                     src={resolvePublicUrl('/assets/aistudio/_______1b91237d.jpg')}
                     alt="संभाजी ब्रिगेड अधिकृत मानचिन्ह"
@@ -204,20 +204,20 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
               </figure>
 
               <div className="flex-1 text-center md:text-left space-y-2 sm:space-y-4">
-                <div className="inline-flex items-center gap-2 text-[#B45309] text-xs sm:text-sm font-bold">
-                  <ShieldCheck className="w-4 h-4 text-[#B45309] shrink-0" />
+                <div className="inline-flex items-center gap-2 text-[#FBBF24] text-xs sm:text-sm font-bold">
+                  <ShieldCheck className="w-4 h-4 text-[#FBBF24] shrink-0" />
                   <span>मराठा सेवा संघाची युवक चळवळ · सामाजिक, वैचारिक व लोकशाही व्यासपीठ</span>
                 </div>
 
-                <h1 className="font-serifDevanagari text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] leading-tight tracking-tight">
+                <h1 className="font-serifDevanagari text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-white leading-tight tracking-tight">
                   संभाजी ब्रिगेड: संपूर्ण परिचय, इतिहास आणि कार्यप्रणाली
                 </h1>
 
-                <p className="text-sm sm:text-lg text-[#334155] leading-relaxed max-w-3xl">
+                <p className="text-[14.5px] sm:text-lg text-[#E2ECFF] leading-relaxed max-w-3xl">
                   संभाजी ब्रिगेड ही महाराष्ट्रातील एक प्रमुख सामाजिक, वैचारिक आणि राजकीय चळवळ आहे. छत्रपती संभाजी महाराज यांच्या प्रखर शौर्य आणि वैचारिक वारशापासून प्रेरणा घेऊन स्थापन झालेली ही संघटना बहुजन समाजाचे प्रबोधन, सामाजिक न्याय आणि लोकशाही मूल्यांच्या रक्षणासाठी कार्य करते.
                 </p>
 
-                <div className="pt-0.5 flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#475569] font-medium">
+                <div className="pt-0.5 flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#CBD8F0] font-medium">
                   <span>मातृसंस्था: मराठा सेवा संघ (1 सप्टेंबर 1990)</span>
                   <span aria-hidden="true">·</span>
                   <span>प्रेरणास्थान: छत्रपती संभाजी महाराज</span>
@@ -231,7 +231,7 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
           {/* Interactive Chapter Jump Bar */}
           <nav
             aria-label="संभाजी ब्रिगेड विभाग नेव्हिगेशन"
-            className="bg-white/90 border-t border-[#EFE3D2] px-2.5 sm:px-8 py-2 sm:py-3"
+            className="bg-[#081A3B]/75 border-t border-white/15 px-2.5 sm:px-8 py-2 sm:py-3"
           >
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {SECTION_LINKS.map((link) => {
@@ -241,10 +241,10 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
                     key={link.id}
                     type="button"
                     onClick={() => scrollToSection(link.id)}
-                    className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                    className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#FEF3C7] text-[#B45309] border border-[#F59E0B]/40'
-                        : 'text-[#334155] hover:text-[#0F172A] hover:bg-[#FDFBF7] border border-transparent'
+                        ? 'bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#081A3B] shadow-xs'
+                        : 'text-[#E2ECFF] hover:text-white hover:bg-white/10 border border-white/10'
                     }`}
                   >
                     {link.label}
@@ -258,12 +258,14 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 1. स्थापना आणि पार्श्वभूमी */}
         <section
           id="sb-history"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
+          className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1">
-            <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 01 · इतिहास</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
-              <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
+          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1">
+            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 01 · इतिहास</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-blue flex items-center justify-center shrink-0">
+                <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />
+              </span>
               <span>1. स्थापना आणि पार्श्वभूमी</span>
             </h2>
           </div>
@@ -272,15 +274,20 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
             {HISTORY_POINTS.map((item, idx) => (
               <div
                 key={item.title}
-                className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-3 sm:p-5 space-y-1.5 sm:space-y-2.5"
+                className={`${idx % 2 === 0 ? 'mss-glossy-blue' : 'mss-glossy-amber'} rounded-xl p-3.5 sm:p-5 space-y-1.5 sm:space-y-2.5`}
               >
-                <span className="block font-mono tabular-nums text-xs font-bold text-[#B45309]">
+                <div
+                  className={`w-9 h-[3.5px] rounded-full ${
+                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8]' : 'bg-gradient-to-r from-[#D97706] to-[#FBBF24]'
+                  }`}
+                />
+                <span className="block font-mono tabular-nums text-xs sm:text-sm font-bold text-[#1D54A6]">
                   0{idx + 1}.
                 </span>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#0F172A]">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#081A3B]">
                   {item.title}
                 </h3>
-                <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed">
+                <p className="text-[14.5px] sm:text-base text-[#253858] leading-relaxed">
                   {item.text}
                 </p>
               </div>
@@ -291,32 +298,39 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 2. वैचारिक भूमिका आणि ध्येयधोरणे */}
         <section
           id="sb-ideology"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
+          className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1.5">
-            <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 02 · विचारधारा</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
-              <Compass className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
+          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1.5">
+            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 02 · विचारधारा</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
+                <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
+              </span>
               <span>2. वैचारिक भूमिका आणि ध्येयधोरणे</span>
             </h2>
-            <p className="text-sm sm:text-base text-[#475569] leading-relaxed max-w-3xl">
-              संभाजी ब्रिगेडची विचारधारा <strong className="text-[#0F172A]">शिव-फुले-शाहू-आंबेडकर</strong> यांच्या समतावादी आणि परिवर्तनवादी तत्त्वांवर आधारित आहे:
+            <p className="text-[14.5px] sm:text-base text-[#4B5E7C] leading-relaxed max-w-3xl">
+              संभाजी ब्रिगेडची विचारधारा <strong className="text-[#081A3B]">शिव-फुले-शाहू-आंबेडकर</strong> यांच्या समतावादी आणि परिवर्तनवादी तत्त्वांवर आधारित आहे:
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-4">
-            {IDEOLOGY_POINTS.map((item) => (
+            {IDEOLOGY_POINTS.map((item, idx) => (
               <div
                 key={item.num}
-                className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-3 sm:p-5 space-y-1.5 sm:space-y-2"
+                className={`${idx % 2 === 0 ? 'mss-glossy-blue' : 'mss-glossy-amber'} rounded-xl p-3.5 sm:p-5 space-y-1.5 sm:space-y-2`}
               >
-                <h3 className="text-base font-extrabold text-[#0F172A] flex items-baseline gap-2">
-                  <span className="font-mono tabular-nums text-xs font-bold text-[#B45309]">
+                <div
+                  className={`w-9 h-[3.5px] rounded-full ${
+                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8]' : 'bg-gradient-to-r from-[#D97706] to-[#FBBF24]'
+                  }`}
+                />
+                <h3 className="text-base sm:text-lg font-extrabold text-[#081A3B] flex items-baseline gap-2">
+                  <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#1D54A6]">
                     {item.num}
                   </span>
                   <span>{item.title}</span>
                 </h3>
-                <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed">
+                <p className="text-[14.5px] sm:text-base text-[#253858] leading-relaxed">
                   {item.text}
                 </p>
               </div>
@@ -327,35 +341,40 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 3. प्रमुख कार्ये आणि सामाजिक उपक्रम */}
         <section
           id="sb-initiatives"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
+          className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1">
-            <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 03 · कार्य विभाग</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
-              <Briefcase className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
+          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1">
+            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 03 · कार्य विभाग</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-emerald flex items-center justify-center shrink-0">
+                <Briefcase className="w-4 h-4 sm:w-5 sm:h-5" />
+              </span>
               <span>3. प्रमुख कार्ये आणि सामाजिक उपक्रम</span>
             </h2>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-[#E7E5E4]">
+          <div className="overflow-x-auto rounded-xl border border-[#CFE0FA]">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#FDFBF7] border-b border-[#E7E5E4]">
-                  <th className="py-2.5 px-2.5 sm:py-3.5 sm:px-5 text-xs sm:text-sm font-extrabold text-[#B45309] w-32 sm:w-56">
+                <tr className="bg-[#EEF5FF] border-b border-[#CFE0FA]">
+                  <th className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-xs sm:text-sm font-extrabold text-[#133B76] w-32 sm:w-56">
                     क्षेत्र
                   </th>
-                  <th className="py-2.5 px-2.5 sm:py-3.5 sm:px-5 text-xs sm:text-sm font-extrabold text-[#0F172A]">
+                  <th className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-xs sm:text-sm font-extrabold text-[#081A3B]">
                     प्रमुख उपक्रम आणि योगदान
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1EFEA] bg-white">
-                {KEY_INITIATIVES.map((row) => (
-                  <tr key={row.area} className="hover:bg-[#FDFBF7]/70 transition-colors">
-                    <td className="py-2.5 px-2.5 sm:py-4 sm:px-5 text-sm sm:text-[15px] font-bold text-[#0F172A] align-top">
+              <tbody className="divide-y divide-[#DCE7F7] bg-white">
+                {KEY_INITIATIVES.map((row, idx) => (
+                  <tr
+                    key={row.area}
+                    className={`${idx % 2 === 1 ? 'bg-[#F8FBFF]' : 'bg-white'} hover:bg-[#EEF5FF]/70 transition-colors`}
+                  >
+                    <td className="py-2.5 px-3 sm:py-4 sm:px-5 text-[14.5px] sm:text-base font-extrabold text-[#081A3B] align-top">
                       {row.area}
                     </td>
-                    <td className="py-2.5 px-2.5 sm:py-4 sm:px-5 text-sm sm:text-[15px] text-[#334155] leading-relaxed align-top">
+                    <td className="py-2.5 px-3 sm:py-4 sm:px-5 text-[14.5px] sm:text-base text-[#253858] leading-relaxed align-top">
                       {row.contribution}
                     </td>
                   </tr>
@@ -368,33 +387,35 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 4. प्रमुख आंदोलने आणि ऐतिहासिक टप्पे */}
         <section
           id="sb-milestones"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
+          className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1">
-            <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 04 · ठळक घडामोडी</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
-              <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
+          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1">
+            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 04 · ठळक घडामोडी</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-blue flex items-center justify-center shrink-0">
+                <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
+              </span>
               <span>4. प्रमुख आंदोलने आणि ऐतिहासिक टप्पे</span>
             </h2>
           </div>
 
-          <ol className="divide-y divide-[#F1EFEA]">
+          <ol className="divide-y divide-[#DCE7F7]">
             {MILESTONES.map((item, idx) => (
               <li
                 key={item.title}
                 className="py-2.5 sm:py-4 first:pt-1 last:pb-1 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-1 md:gap-6 items-baseline"
               >
                 <div className="flex items-baseline gap-2.5">
-                  <span className="font-mono tabular-nums text-xs font-semibold text-[#94A3B8]">
+                  <span className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[#4B5E7C]">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <span className="text-sm sm:text-[15px] font-extrabold text-[#B45309] tabular-nums">
+                  <span className="text-sm sm:text-base font-extrabold text-[#1D54A6] tabular-nums">
                     {item.year}
                   </span>
                 </div>
                 <div className="space-y-0.5 sm:space-y-1">
-                  <h3 className="text-base font-extrabold text-[#0F172A]">{item.title}</h3>
-                  <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#081A3B]">{item.title}</h3>
+                  <p className="text-[14.5px] sm:text-base text-[#253858] leading-relaxed">
                     {item.detail}
                   </p>
                 </div>
@@ -406,32 +427,39 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 5. संघटनात्मक रचना */}
         <section
           id="sb-structure"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
+          className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1.5">
-            <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 05 · कार्यकारिणी विभाग</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
-              <Network className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
+          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1.5">
+            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 05 · कार्यकारिणी विभाग</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
+                <Network className="w-4 h-4 sm:w-5 sm:h-5" />
+              </span>
               <span>5. संघटनात्मक रचना</span>
             </h2>
-            <p className="text-sm sm:text-base text-[#475569]">
+            <p className="text-[14.5px] sm:text-base text-[#4B5E7C]">
               संभाजी ब्रिगेडचे कार्य लोकशाही पद्धतीने आणि विकेंद्रित स्वरूपात चालते:
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
-            {STRUCTURE_LEVELS.map((level) => (
+            {STRUCTURE_LEVELS.map((level, idx) => (
               <div
                 key={level.num}
-                className="rounded-xl bg-[#FDFBF7] border border-[#E7E5E4] p-3 sm:p-5 space-y-1"
+                className={`${idx % 2 === 0 ? 'mss-glossy-blue' : 'mss-glossy-amber'} rounded-xl p-3.5 sm:p-5 space-y-1.5`}
               >
-                <h3 className="text-base font-extrabold text-[#0F172A] flex items-baseline gap-2">
-                  <span className="font-mono tabular-nums text-xs font-bold text-[#B45309]">
+                <div
+                  className={`w-9 h-[3.5px] rounded-full ${
+                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8]' : 'bg-gradient-to-r from-[#D97706] to-[#FBBF24]'
+                  }`}
+                />
+                <h3 className="text-base sm:text-lg font-extrabold text-[#081A3B] flex items-baseline gap-2">
+                  <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#1D54A6]">
                     {level.num}
                   </span>
                   <span>{level.title}</span>
                 </h3>
-                <p className="text-sm sm:text-[15px] text-[#334155] leading-relaxed">
+                <p className="text-[14.5px] sm:text-base text-[#253858] leading-relaxed">
                   {level.detail}
                 </p>
               </div>
@@ -442,17 +470,19 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
         {/* 6. वारंवार विचारले जाणारे प्रश्न (FAQs) */}
         <section
           id="sb-faq"
-          className="scroll-mt-32 bg-white border border-[#E7E5E4] rounded-2xl p-3 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
+          className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#EFE3D2] pb-2.5 sm:pb-4 space-y-1">
-            <p className="text-xs font-bold text-[#B45309] tracking-wide">विभाग 06 · प्रश्नोत्तरे</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#0F172A] flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 sm:w-6 sm:h-6 text-[#B45309] shrink-0" />
+          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1">
+            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 06 · प्रश्नोत्तरे</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+              <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-blue flex items-center justify-center shrink-0">
+                <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+              </span>
               <span>6. वारंवार विचारले जाणारे प्रश्न (FAQs)</span>
             </h2>
           </div>
 
-          <div className="divide-y divide-[#EFE3D2] border border-[#E7E5E4] rounded-xl overflow-hidden">
+          <div className="divide-y divide-[#DCE7F7] border border-[#CFE0FA] rounded-xl overflow-hidden">
             {FAQS.map((faq, index) => {
               const isOpen = openFaqIndex === index;
               return (
@@ -461,20 +491,20 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : index)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-3 px-3 py-2.5 sm:px-5 sm:py-4 text-left hover:bg-[#FDFBF7] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between gap-3 px-3.5 py-3 sm:px-5 sm:py-4 text-left hover:bg-[#F5F9FF] transition-colors cursor-pointer"
                   >
-                    <span className="text-sm sm:text-base font-extrabold text-[#0F172A]">
+                    <span className="text-[14.5px] sm:text-base font-extrabold text-[#081A3B]">
                       {faq.q}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#B45309] shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-[#1D54A6] shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-3 pb-3 sm:px-5 sm:pb-4 pt-0.5 text-sm sm:text-[15px] text-[#334155] leading-relaxed bg-[#FDFBF7]/60">
-                      <strong className="text-[#0F172A]">उत्तर:</strong> {faq.a}
+                    <div className="px-3.5 pb-3.5 sm:px-5 sm:pb-4 pt-1 text-[14.5px] sm:text-base text-[#253858] leading-relaxed bg-[#F7FAFF] border-t border-[#DCE7F7]">
+                      <strong className="text-[#081A3B]">उत्तर:</strong> {faq.a}
                     </div>
                   )}
                 </div>
@@ -483,23 +513,23 @@ export const SambhajiBrigadeTab: React.FC<SambhajiBrigadeTabProps> = ({ setCurre
           </div>
 
           {/* Action Footer */}
-          <div className="pt-2.5 sm:pt-4 border-t border-[#E7E5E4] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
-            <p className="text-sm text-[#475569]">
+          <div className="pt-2.5 sm:pt-4 border-t border-[#DCE7F7] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+            <p className="text-[14.5px] sm:text-base text-[#4B5E7C] font-medium">
               मराठा सेवा संघ व संलग्न चळवळींमध्ये सहभागी होण्यासाठी अधिकृत नोंदणी करा.
             </p>
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => navigate('women_leadership')}
-                className="inline-flex items-center gap-2 rounded-lg bg-white hover:bg-[#FDFBF7] text-[#0F172A] border border-[#E7E5E4] font-bold text-sm px-3.5 py-2 sm:px-4 sm:py-2.5 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl mss-glossy-blue hover:border-[#2563EB] text-[#081A3B] font-bold text-sm px-4 py-2 sm:py-2.5 transition-colors cursor-pointer"
               >
-                <Users className="w-4 h-4 text-[#B45309]" />
+                <Users className="w-4 h-4 text-[#1D54A6]" />
                 <span>जिजाऊ ब्रिगेड पहा</span>
               </button>
               <button
                 type="button"
                 onClick={() => navigate('membership')}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl mss-btn-royal-blue font-bold text-sm px-4 py-2 sm:py-2.5 cursor-pointer"
               >
                 <UserPlus className="w-4 h-4 text-white" />
                 <span>ऑनलाईन सदस्यत्व नोंदणी</span>

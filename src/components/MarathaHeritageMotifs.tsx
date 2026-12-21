@@ -25,8 +25,8 @@ export const RoyalMedallionPortrait: React.FC<RoyalMedallionPortraitProps> = ({
       className="flex flex-col items-center shrink-0 select-none group"
       title={title}
     >
-      <div className="relative w-12 h-[60px] min-[390px]:w-[54px] min-[390px]:h-[66px] sm:w-16 sm:h-[78px] md:w-[72px] md:h-[88px] rounded-xl p-[2px] bg-gradient-to-br from-[#FCD34D] via-[#D97706] to-[#B45309] shadow-[0_4px_12px_-3px_rgba(180,83,9,0.34)] transition-transform duration-200 group-hover:scale-[1.03]">
-        <div className="w-full h-full rounded-[10px] overflow-hidden bg-[#FFFBF5] ring-1 ring-white">
+      <div className="relative w-12 h-[60px] min-[390px]:w-[54px] min-[390px]:h-[66px] sm:w-16 sm:h-[78px] md:w-[72px] md:h-[88px] rounded-xl p-[2px] bg-gradient-to-br from-[#FDE68A] via-[#F59E0B] to-[#B45309] shadow-[0_6px_16px_-4px_rgba(0,0,0,0.45)] transition-transform duration-200 group-hover:scale-[1.03]">
+        <div className="w-full h-full rounded-[10px] overflow-hidden bg-[#FFFBF5] ring-1 ring-white/80">
           {!imgFailed ? (
             <img
               src={src}
@@ -47,7 +47,7 @@ export const RoyalMedallionPortrait: React.FC<RoyalMedallionPortraitProps> = ({
         </div>
       </div>
 
-      <span className="hidden md:block mt-1 text-[11px] font-bold text-[#0F172A] leading-none whitespace-nowrap">
+      <span className="hidden md:block mt-1 text-[11.5px] font-bold text-[#F8FAFC] leading-none whitespace-nowrap">
         {caption}
       </span>
     </div>
@@ -57,14 +57,14 @@ export const RoyalMedallionPortrait: React.FC<RoyalMedallionPortraitProps> = ({
 export const KanguraBorderStrip: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div
     aria-hidden="true"
-    className={`w-full h-[2px] bg-gradient-to-r from-[#EA580C]/20 via-[#EA580C] to-[#0F172A]/30 ${className}`}
+    className={`w-full h-[2.5px] bg-gradient-to-r from-[#F59E0B]/35 via-[#1D54A6] to-[#38BDF8]/40 ${className}`}
   />
 );
 
 export const MarathaMehraabCrest: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div
     aria-hidden="true"
-    className={`w-full h-[3px] rounded-full bg-gradient-to-r from-[#EA580C] via-[#C2410C] to-[#0F172A]/20 ${className}`}
+    className={`w-full h-[3px] rounded-full bg-gradient-to-r from-[#0B2350] via-[#1D54A6] to-[#F59E0B] ${className}`}
   />
 );
 
@@ -72,8 +72,8 @@ export const RajmudraCornerAccents: React.FC = () => null;
 
 export const MarathaSectionDivider: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div aria-hidden="true" className={`flex items-center gap-3 w-full ${className}`}>
-    <div className="flex-1 h-px bg-[#E7DFD4]" />
-    <span className="w-1.5 h-1.5 rotate-45 bg-[#EA580C] shrink-0" />
-    <div className="flex-1 h-px bg-[#E7DFD4]" />
+    <div className="flex-1 h-px bg-[#CFE0FA]" />
+    <span className="w-1.5 h-1.5 rotate-45 bg-[#1D54A6] shrink-0" />
+    <div className="flex-1 h-px bg-[#CFE0FA]" />
   </div>
 );

@@ -40,13 +40,13 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
   }, [currentTab]);
 
   return (
-    <header className="sticky top-0 z-50 mss-glass-header shadow-[0_6px_22px_-10px_rgba(15,23,42,0.22)]">
-      {/* Royal Saffron to Deep Navy Brand Accent Strip */}
-      <div className="h-[4px] sm:h-[5px] w-full bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#0F172A]" />
+    <header className="sticky top-0 z-50 mss-glass-header shadow-[0_8px_28px_-10px_rgba(8,26,59,0.52)]">
+      {/* Luminous Amber-Gold to Sky Brand Accent Strip */}
+      <div className="h-[3.5px] sm:h-[4px] w-full bg-gradient-to-r from-[#D97706] via-[#FBBF24] to-[#38BDF8]" />
 
       {/* Main Identity Row */}
-      <div className="border-b border-[#D97706]/25">
-        <div className="max-w-[1320px] mx-auto px-1.5 sm:px-5 lg:px-6 py-2.5 sm:py-4 md:py-5 flex items-center justify-between gap-1.5 sm:gap-3.5 md:gap-5">
+      <div className="border-b border-white/15">
+        <div className="max-w-[1320px] mx-auto px-2 sm:px-5 lg:px-6 py-2.5 sm:py-3.5 md:py-4 flex items-center justify-between gap-2 sm:gap-3.5 md:gap-5">
           {/* Left: Rajmata Jijau rectangular rounded portrait */}
           <div className="flex items-center shrink-0">
             <RoyalMedallionPortrait
@@ -64,17 +64,17 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
             onClick={() => handleNavClick('home')}
             className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-0.5 focus:outline-none group cursor-pointer"
           >
-            <span className="block font-serifDevanagari font-extrabold text-[18px] min-[370px]:text-[20px] min-[420px]:text-[23px] sm:text-[30px] md:text-[36px] lg:text-[40px] text-[#0F172A] group-hover:text-[#C2410C] transition-colors tracking-tight leading-[1.18]">
+            <span className="block font-serifDevanagari font-extrabold text-[19px] min-[370px]:text-[21px] min-[420px]:text-[24px] sm:text-[31px] md:text-[37px] lg:text-[41px] text-white group-hover:text-[#FDE68A] transition-colors tracking-tight leading-[1.18] drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]">
               मराठा सेवा संघ महाराष्ट्र राज्य
             </span>
 
-            <span className="hidden sm:block text-xs sm:text-[13px] text-[#334155] font-semibold tracking-wide leading-tight truncate max-w-full mt-1">
+            <span className="hidden sm:block text-xs sm:text-[14px] text-[#E2E8F0] font-semibold tracking-wide leading-tight truncate max-w-full mt-1">
               नोंदणी क्र. {ORG_DETAILS.registrationShort} · मुख्यालय: अकोला
             </span>
           </button>
 
           {/* Right: Notification Bell + Chhatrapati Shivaji Maharaj rectangular rounded portrait */}
-          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <HeaderPushBellButton
               onNavigatePath={(path) => {
                 const targetTab = resolveTabFromLocation(path, '');
@@ -93,10 +93,10 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
         </div>
       </div>
 
-      {/* Navigation Bar: Clean Single-Line Typography on Desktop */}
-      <div className="max-w-[1320px] mx-auto px-1.5 sm:px-4">
+      {/* Navigation Bar: Glossy Royal Navy + Amber-Gold Active Pill */}
+      <div className="max-w-[1320px] mx-auto px-2 sm:px-4">
         <nav
-          className="hidden lg:flex flex-nowrap items-center justify-center gap-1.5 xl:gap-2.5 py-2.5 overflow-x-auto no-scrollbar"
+          className="hidden lg:flex flex-nowrap items-center justify-center gap-1.5 xl:gap-2 py-2.5 overflow-x-auto no-scrollbar"
           aria-label="मुख्य नेव्हिगेशन"
         >
           {navItems.map((item) => {
@@ -110,29 +110,23 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                 onMouseEnter={() => onPrefetchTab?.(item.id)}
                 onFocus={() => onPrefetchTab?.(item.id)}
                 onClick={() => handleNavClick(item.id)}
-                className={`mhs-btn-press relative whitespace-nowrap shrink-0 text-[14px] px-3 xl:px-3.5 py-2 rounded-lg transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
+                className={`mhs-btn-press relative whitespace-nowrap shrink-0 text-[14.5px] xl:text-[15px] px-3.5 py-2 rounded-xl transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] ${
                   isActive
-                    ? 'bg-white text-[#C2410C] font-bold shadow-xs border border-[#FDBA74]'
-                    : 'text-[#0F172A] hover:text-[#C2410C] hover:bg-white/75 font-semibold'
+                    ? 'bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#081A3B] font-extrabold border-[#FDE68A] shadow-[0_4px_14px_-3px_rgba(245,158,11,0.55)]'
+                    : 'bg-[#153C7A]/85 hover:bg-[#1E4F9D] text-white border-[#60A5FA]/25 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
                 }`}
               >
                 {item.label}
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0.5 left-3 right-3 h-[2.5px] rounded-full bg-[#EA580C]"
-                  />
-                )}
               </button>
             );
           })}
         </nav>
 
         {/* Mobile Scrolling Sub-Nav */}
-        <div className="lg:hidden py-1.5">
+        <div className="lg:hidden py-2">
           <div
             ref={scrollNavRef}
-            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth px-0.5"
+            className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth px-0.5"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {navItems.map((item) => {
@@ -146,10 +140,10 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                   data-active={isActive ? 'true' : 'false'}
                   onTouchStart={() => onPrefetchTab?.(item.id)}
                   onClick={() => handleNavClick(item.id)}
-                  className={`mhs-btn-press shrink-0 text-[13px] px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap border ${
+                  className={`mhs-btn-press shrink-0 text-[14px] px-3.5 py-1.5 rounded-xl transition-all whitespace-nowrap border ${
                     isActive
-                      ? 'bg-[#EA580C] text-white font-bold border-[#C2410C] shadow-xs'
-                      : 'text-[#0F172A] bg-white/90 border-[#E2C9A6] font-semibold'
+                      ? 'bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#081A3B] font-extrabold border-[#FDE68A] shadow-[0_4px_12px_-3px_rgba(245,158,11,0.5)]'
+                      : 'bg-[#153C7A]/90 text-white border-[#60A5FA]/25 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
                   }`}
                 >
                   {item.label}
@@ -163,7 +157,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
       {/* Prominent Bottom Divider Line Between Header & Website Body */}
       <div
         aria-hidden="true"
-        className="h-[3.5px] sm:h-[4px] w-full bg-gradient-to-r from-[#0F172A] via-[#EA580C] to-[#B45309]"
+        className="h-[3.5px] sm:h-[4px] w-full bg-gradient-to-r from-[#D97706] via-[#FBBF24] to-[#38BDF8]"
       />
     </header>
   );

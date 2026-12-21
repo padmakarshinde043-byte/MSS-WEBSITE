@@ -22,47 +22,42 @@ interface CapsuleMeta {
   count?: number;
 }
 
-// Ultra-light royal golden + soft pastel palettes (pure Tailwind classes, fast load)
+// Light glossy royal pastel palettes (pure Tailwind GPU-friendly classes, fast load)
 const ROYAL_CARD_THEMES = [
   {
-    card: 'bg-[#FFFEF9] border-[#F0E2BA]',
-    accentBar: 'bg-gradient-to-r from-[#F6E2A5] via-[#F3C969] to-[#F7E5AE]',
-    badge: 'bg-[#FEF6DC] text-[#92400E] border border-[#EED38A]',
-    roleText: 'text-[#A16207]',
-    footerBorder: 'border-[#F3E7C6]',
-    phoneBg: 'bg-[#FFFBEF] text-[#1E293B] border-[#EFE0B6]',
+    card: 'bg-gradient-to-br from-white via-[#F9FBFF] to-[#EEF4FF] border-[#CFE0FA]',
+    accentBar: 'bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#60A5FA]',
+    badge: 'mss-icon-blue text-[#FDE68A]',
+    roleText: 'text-[#133B76]',
+    phoneBg: 'bg-white/95 text-[#081A3B] border-[#CFE0FA]',
   },
   {
-    card: 'bg-[#FFFCF8] border-[#F4DFCB]',
-    accentBar: 'bg-gradient-to-r from-[#FAD8B8] via-[#F5B783] to-[#FBE2C6]',
-    badge: 'bg-[#FFF1E4] text-[#9A3412] border border-[#F5CCA6]',
+    card: 'bg-gradient-to-br from-white via-[#FFFDF7] to-[#FEF5E4] border-[#F4DFB4]',
+    accentBar: 'bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#FBBF24]',
+    badge: 'mss-icon-amber text-white',
     roleText: 'text-[#B45309]',
-    footerBorder: 'border-[#F6E5D4]',
-    phoneBg: 'bg-[#FFF7EE] text-[#1E293B] border-[#F3D8BE]',
+    phoneBg: 'bg-white/95 text-[#081A3B] border-[#F0D9AA]',
   },
   {
-    card: 'bg-[#FAFBFD] border-[#DDE5F0]',
-    accentBar: 'bg-gradient-to-r from-[#CBD7E6] via-[#E8D5A3] to-[#CBD7E6]',
-    badge: 'bg-[#EFF4FA] text-[#334155] border border-[#CBD7E6]',
-    roleText: 'text-[#334155]',
-    footerBorder: 'border-[#E3EAF2]',
-    phoneBg: 'bg-[#F4F7FB] text-[#1E293B] border-[#D6DFEA]',
+    card: 'bg-gradient-to-br from-white via-[#F7FCF9] to-[#EBF9F1] border-[#BFE8D2]',
+    accentBar: 'bg-gradient-to-r from-[#10945D] via-[#10B981] to-[#34D399]',
+    badge: 'mss-icon-emerald text-white',
+    roleText: 'text-[#065F46]',
+    phoneBg: 'bg-white/95 text-[#081A3B] border-[#BFE8D2]',
   },
   {
-    card: 'bg-[#FFFDF7] border-[#F0E0C2]',
-    accentBar: 'bg-gradient-to-r from-[#F3DFB5] via-[#F0C878] to-[#F6E4BE]',
-    badge: 'bg-[#FDF3E3] text-[#854D0E] border border-[#EBD2A4]',
-    roleText: 'text-[#92400E]',
-    footerBorder: 'border-[#F4E6CC]',
-    phoneBg: 'bg-[#FEF9F0] text-[#1E293B] border-[#EEDBB8]',
+    card: 'bg-gradient-to-br from-white via-[#FCF9FF] to-[#F3EEFF] border-[#DDD6FE]',
+    accentBar: 'bg-gradient-to-r from-[#4F46E5] via-[#6366F1] to-[#818CF8]',
+    badge: 'bg-gradient-to-br from-[#4F46E5] to-[#312E81] text-white shadow-xs',
+    roleText: 'text-[#3730A3]',
+    phoneBg: 'bg-white/95 text-[#081A3B] border-[#DDD6FE]',
   },
   {
-    card: 'bg-[#FEF9F7] border-[#EEDAD2]',
-    accentBar: 'bg-gradient-to-r from-[#F2CEC2] via-[#E8BE96] to-[#F4D8CD]',
-    badge: 'bg-[#FCEEE9] text-[#9A3412] border border-[#EBCBC0]',
-    roleText: 'text-[#9A3412]',
-    footerBorder: 'border-[#F3E2DB]',
-    phoneBg: 'bg-[#FDF4F0] text-[#1E293B] border-[#ECD5CC]',
+    card: 'bg-gradient-to-br from-white via-[#FFF9FA] to-[#FFF0F2] border-[#FECDD3]',
+    accentBar: 'bg-gradient-to-r from-[#E11D48] via-[#F43F5E] to-[#FB7185]',
+    badge: 'bg-gradient-to-br from-[#E11D48] to-[#9F1239] text-white shadow-xs',
+    roleText: 'text-[#9F1239]',
+    phoneBg: 'bg-white/95 text-[#081A3B] border-[#FECDD3]',
   },
 ] as const;
 
@@ -87,22 +82,22 @@ const RoyalMemberCard: React.FC<RoyalMemberCardProps> = ({
 
   return (
     <article
-      className={`rounded-lg sm:rounded-xl border ${theme.card} overflow-hidden flex flex-col justify-between shadow-[0_1px_5px_-4px_rgba(146,64,14,0.14)] hover:border-[#E5C158] transition-colors`}
+      className={`rounded-xl sm:rounded-2xl border ${theme.card} overflow-hidden flex flex-col justify-between shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_6px_16px_-10px_rgba(9,29,66,0.16)] hover:border-[#2563EB]/60 transition-colors`}
     >
-      {/* Delicate Soft Golden Top Accent */}
-      <div className={`h-[2px] w-full ${theme.accentBar}`} />
+      {/* Glossy Top Colored Accent Bar */}
+      <div className={`h-[3px] w-full ${theme.accentBar}`} />
 
-      <div className="px-2.5 py-1.5 sm:px-3 sm:py-2 flex-1 flex flex-col justify-between gap-1">
+      <div className="px-3 py-2 sm:px-3.5 sm:py-2.5 flex-1 flex flex-col justify-between gap-1.5">
         {/* Full-Width Extra-Bold Name */}
-        <h3 className="font-serifDevanagari w-full text-[18.5px] sm:text-[21px] font-black text-[#0F172A] leading-[1.12] tracking-[-0.015em] break-words">
+        <h3 className="font-serifDevanagari w-full text-[19.5px] sm:text-[22px] font-black text-[#081A3B] leading-[1.15] tracking-[-0.015em] break-words">
           {name}
         </h3>
 
-        {/* Compact Single-Band Metadata + Digits-Only Phone (no empty footer strip) */}
+        {/* Compact Single-Band Metadata + Digits-Only Phone (no phone icon/label) */}
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-0.5">
-          <div className="min-w-0 flex-1 flex items-start gap-1.5">
+          <div className="min-w-0 flex-1 flex items-start gap-2">
             <span
-              className={`w-[19px] h-[19px] sm:w-6 sm:h-6 rounded-full shrink-0 flex items-center justify-center font-mono tabular-nums text-[10px] sm:text-[11px] font-bold mt-[1px] ${theme.badge}`}
+              className={`w-[22px] h-[22px] sm:w-[26px] sm:h-[26px] rounded-lg shrink-0 flex items-center justify-center font-mono tabular-nums text-[11px] sm:text-xs font-extrabold mt-[1px] ${theme.badge}`}
             >
               {srNo}
             </span>
@@ -110,14 +105,14 @@ const RoyalMemberCard: React.FC<RoyalMemberCardProps> = ({
             {(role || region) && (
               <div className="min-w-0 flex-1 space-y-0.5">
                 {role && (
-                  <p className={`flex items-start gap-1 text-[13.5px] sm:text-[15.5px] font-bold leading-tight ${theme.roleText}`}>
-                    <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D4A037] shrink-0 mt-[1px]" />
+                  <p className={`flex items-start gap-1 text-[14.5px] sm:text-[16px] font-bold leading-tight ${theme.roleText}`}>
+                    <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#D97706] shrink-0 mt-[2px]" />
                     <span className="min-w-0 break-words">{role}</span>
                   </p>
                 )}
                 {region && (
-                  <p className="flex items-start gap-1 text-[12.5px] sm:text-[14px] font-semibold text-slate-700 leading-tight">
-                    <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0 mt-[1px]" />
+                  <p className="flex items-start gap-1 text-[13.5px] sm:text-[15px] font-semibold text-[#253858] leading-tight">
+                    <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#4B5E7C] shrink-0 mt-[2px]" />
                     <span className="min-w-0 break-words">{region}</span>
                   </p>
                 )}
@@ -126,7 +121,7 @@ const RoyalMemberCard: React.FC<RoyalMemberCardProps> = ({
           </div>
 
           <span
-            className={`ml-auto shrink-0 font-mono tabular-nums text-[13px] sm:text-[14.5px] font-extrabold tracking-wide px-2 py-[1px] sm:px-2.5 sm:py-0.5 rounded-md border allow-copy select-text ${theme.phoneBg}`}
+            className={`ml-auto shrink-0 font-mono tabular-nums text-[14px] sm:text-[15px] font-extrabold tracking-wide px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg border shadow-2xs allow-copy select-text ${theme.phoneBg}`}
           >
             {phone || '-'}
           </span>
@@ -227,24 +222,24 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
   };
 
   return (
-    <div className="bg-[#FFFBF5] text-[#0F172A] min-h-[65vh] py-1.5 sm:py-7 px-1 sm:px-5">
-      <div className="max-w-[1240px] mx-auto space-y-1.5 sm:space-y-4">
+    <div className="mss-theme-canvas text-[#091D42] min-h-[65vh] py-2 sm:py-7 px-1.5 sm:px-5">
+      <div className="max-w-[1240px] mx-auto space-y-2 sm:space-y-4">
         {/* Compact Page Heading */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE0B9] pb-1.5 sm:pb-3.5 px-1 sm:px-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CFE0FA] pb-2 sm:pb-3.5 px-1 sm:px-0">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-[#B45309] tracking-wide">
-              <Crown className="w-3.5 h-3.5 text-[#D4A037] shrink-0" />
+            <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13.5px] font-bold text-[#1D54A6] tracking-wide">
+              <Crown className="w-4 h-4 text-[#D97706] shrink-0" />
               <span>शाही संपर्क निर्देशिका</span>
             </span>
-            <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#1E293B] leading-tight">
+            <h1 className="font-serifDevanagari text-[22px] sm:text-3xl font-extrabold text-[#081A3B] leading-tight">
               सर्व पदाधिकारी
             </h1>
-            <p className="hidden sm:block text-sm text-slate-600 mt-1 max-w-2xl leading-snug">
+            <p className="hidden sm:block text-[15px] text-[#253858] mt-1 max-w-2xl leading-snug">
               खालील विभागांपैकी कोणताही एक विभाग निवडा — संबंधित कार्यकारिणी, विभाग, व्यक्तींची नावे व मोबाईल क्रमांक येथेच त्वरित दिसतील.
             </p>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#92400E] bg-[#FFFEF8] border border-[#EED9A4] px-2.5 py-1 rounded-full shrink-0">
-            <Users className="w-3.5 h-3.5 text-[#D4A037]" />
+          <div className="flex items-center gap-1.5 text-xs sm:text-[13.5px] font-extrabold text-[#133B76] mss-glossy-blue px-3 py-1.5 rounded-full shrink-0">
+            <Users className="w-4 h-4 text-[#1D54A6]" />
             <span>{capsules.length} विभाग</span>
           </div>
         </div>
@@ -253,7 +248,7 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
         <div
           role="tablist"
           aria-label="पदाधिकारी विभाग निवडा"
-          className="flex flex-wrap items-center gap-1 sm:gap-2"
+          className="flex flex-wrap items-center gap-1.5 sm:gap-2"
         >
           {capsules.map((cap) => {
             const isActive = activeCapsule === cap.id;
@@ -264,17 +259,17 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => handleCapsuleClick(cap.id)}
-                className={`mhs-btn-press inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11.5px] sm:text-sm font-bold border transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158] ${
+                className={`mhs-btn-press inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[12.5px] sm:text-[14.5px] font-bold border transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#FEF3C7] via-[#FDE68A] to-[#FCD977] text-[#78350F] border-[#E5B84B] shadow-[0_2px_8px_-4px_rgba(180,83,9,0.28)]'
-                    : 'bg-white text-[#334155] border-[#EFE2BF] hover:border-[#E5C158] hover:bg-[#FFF9E8] hover:text-[#92400E]'
+                    ? 'bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#081A3B] border-[#FDE68A] shadow-[0_4px_12px_-3px_rgba(245,158,11,0.45)] font-extrabold'
+                    : 'mss-glossy-card text-[#091D42] hover:border-[#2563EB]/60 hover:text-[#133B76]'
                 }`}
               >
                 <span>{cap.label}</span>
                 {typeof cap.count === 'number' && (
                   <span
-                    className={`font-mono tabular-nums text-[10px] sm:text-[11px] px-1.5 py-0.5 rounded-full leading-none ${
-                      isActive ? 'bg-white/75 text-[#92400E]' : 'bg-[#FEF6DC] text-[#92400E]'
+                    className={`font-mono tabular-nums text-[11px] sm:text-xs px-1.5 py-0.5 rounded-lg leading-none ${
+                      isActive ? 'bg-[#081A3B]/12 text-[#081A3B]' : 'bg-[#EAF2FF] text-[#133B76]'
                     }`}
                   >
                     {cap.count}
@@ -289,16 +284,13 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
         <section
           role="tabpanel"
           key={activeCapsule}
-          className="mhs-tab-enter bg-[#FFFDF9] border border-[#EFE0B9] rounded-xl sm:rounded-2xl shadow-[0_6px_18px_-12px_rgba(146,64,14,0.14)] overflow-hidden"
+          className="mhs-tab-enter mss-glossy-card rounded-2xl overflow-hidden"
         >
-          {/* Thin Soft Golden Top Frame Line */}
-          <div className="h-[2.5px] w-full bg-gradient-to-r from-[#F6E2A5] via-[#EAB308]/75 to-[#F6E2A5]" />
-
           {activeCapsule === 'district_officials' ? (
-            <div className="p-1 sm:p-3 bg-white">
+            <div className="p-1.5 sm:p-3 bg-white">
               <Suspense
                 fallback={
-                  <div className="py-10 text-center text-sm font-semibold text-slate-600">
+                  <div className="py-10 text-center text-[15px] font-semibold text-[#253858]">
                     जिल्हा पदाधिकारी यादी उघडत आहे...
                   </div>
                 }
@@ -308,43 +300,43 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
             </div>
           ) : activeCapsule === 'jijau_brigade' ? (
             <div>
-              {/* Soft Ivory & Gold Panel Header */}
-              <div className="bg-gradient-to-r from-[#FFFDF7] via-[#FEF8E8] to-[#FFFBF2] text-[#1E293B] px-2 sm:px-5 py-1.5 sm:py-3.5 border-b border-[#EFE0B9] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[#FEF3C7] border border-[#EED38A] text-[#B45309] flex items-center justify-center shrink-0">
-                    <Crown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              {/* Luminous Royal Sapphire Panel Header */}
+              <div className="mss-sapphire-showcase border-0 border-b border-white/15 px-3 sm:px-5 py-2.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
+                    <Crown className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div className="min-w-0">
-                    <h2 className="font-serifDevanagari text-[15px] sm:text-xl font-extrabold text-[#78350F] leading-tight">
+                    <h2 className="font-serifDevanagari text-[17px] sm:text-xl font-extrabold text-white leading-tight">
                       जिजाऊ ब्रिगेड — राज्य कार्यकारिणी
                     </h2>
-                    <p className="text-[11px] sm:text-sm text-slate-600 leading-tight">
+                    <p className="text-xs sm:text-sm text-slate-200 leading-tight mt-0.5">
                       एकूण{' '}
-                      <span className="font-mono tabular-nums text-[#92400E] font-bold">
+                      <span className="font-mono tabular-nums text-[#FDE68A] font-bold">
                         {filteredWomenLeaders.length}
                       </span>{' '}
                       पदाधिकारी
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="flex items-center gap-2">
                   <div className="relative flex-1 sm:flex-initial">
-                    <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B45309]/70 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Search className="w-4 h-4 text-[#1D54A6] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="नाव, पद किंवा जिल्हा शोधा..."
-                      className="pl-8 pr-7 py-1.5 sm:py-2 rounded-lg bg-white border border-[#EBD6A0] text-[#1E293B] placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E5C158] w-full sm:w-64"
+                      className="pl-8 pr-7 py-2 rounded-xl bg-white border border-[#CFE0FA] text-[#081A3B] placeholder:text-slate-400 text-[13.5px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#FBBF24] w-full sm:w-64"
                     />
                     {searchQuery && (
                       <button
                         type="button"
                         onClick={() => setSearchQuery('')}
                         aria-label="शोध पुसा"
-                        className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#081A3B] cursor-pointer"
                       >
-                        <X className="w-3.5 h-3.5" />
+                        <X className="w-4 h-4" />
                       </button>
                     )}
                   </div>
@@ -354,7 +346,7 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
                       setCurrentTab('women_leadership');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#E5C158] text-[#78350F] text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                    className="mss-btn-saffron inline-flex items-center gap-1 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap"
                   >
                     <span>माहिती</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -362,13 +354,13 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
                 </div>
               </div>
 
-              {/* Ultra-Light Royal Golden & Soft Pastel Card Grid */}
+              {/* Light Glossy Royal Pastel Card Grid */}
               {filteredWomenLeaders.length === 0 ? (
-                <div className="py-8 px-3 text-center text-sm text-slate-600">
+                <div className="py-8 px-3 text-center text-[15px] text-[#253858]">
                   या शोधासाठी कोणतेही पदाधिकारी आढळले नाहीत.
                 </div>
               ) : (
-                <div className="p-1 sm:p-3.5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1 sm:gap-2.5">
+                <div className="p-1.5 sm:p-3.5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5 sm:gap-3">
                   {filteredWomenLeaders.map((m, idx) => (
                     <RoyalMemberCard
                       key={`${m.id || m.name}-${idx}`}
@@ -385,19 +377,19 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
             </div>
           ) : activeStaticGroup ? (
             <div>
-              {/* Soft Ivory & Gold Panel Header */}
-              <div className="bg-gradient-to-r from-[#FFFDF7] via-[#FEF8E8] to-[#FFFBF2] text-[#1E293B] px-2 sm:px-5 py-1.5 sm:py-3.5 border-b border-[#EFE0B9] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[#FEF3C7] border border-[#EED38A] text-[#B45309] flex items-center justify-center shrink-0">
-                    <Crown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              {/* Luminous Royal Sapphire Panel Header */}
+              <div className="mss-sapphire-showcase border-0 border-b border-white/15 px-3 sm:px-5 py-2.5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
+                    <Crown className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div className="min-w-0">
-                    <h2 className="font-serifDevanagari text-[15px] sm:text-xl font-extrabold text-[#78350F] leading-tight">
+                    <h2 className="font-serifDevanagari text-[17px] sm:text-xl font-extrabold text-white leading-tight">
                       {activeStaticGroup.title}
                     </h2>
-                    <p className="text-[11px] sm:text-sm text-slate-600 leading-tight">
+                    <p className="text-xs sm:text-sm text-slate-200 leading-tight mt-0.5">
                       {activeStaticGroup.subtitle} · एकूण{' '}
-                      <span className="font-mono tabular-nums text-[#92400E] font-bold">
+                      <span className="font-mono tabular-nums text-[#FDE68A] font-bold">
                         {filteredStaticMembers.length}
                       </span>{' '}
                       पदाधिकारी
@@ -405,24 +397,24 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 sm:gap-2">
+                <div className="flex items-center gap-2">
                   <div className="relative flex-1 sm:flex-initial">
-                    <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B45309]/70 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Search className="w-4 h-4 text-[#1D54A6] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="नाव, विभाग किंवा नंबर शोधा..."
-                      className="pl-8 pr-7 py-1.5 sm:py-2 rounded-lg bg-white border border-[#EBD6A0] text-[#1E293B] placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E5C158] w-full sm:w-64"
+                      className="pl-8 pr-7 py-2 rounded-xl bg-white border border-[#CFE0FA] text-[#081A3B] placeholder:text-slate-400 text-[13.5px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#FBBF24] w-full sm:w-64"
                     />
                     {searchQuery && (
                       <button
                         type="button"
                         onClick={() => setSearchQuery('')}
                         aria-label="शोध पुसा"
-                        className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#081A3B] cursor-pointer"
                       >
-                        <X className="w-3.5 h-3.5" />
+                        <X className="w-4 h-4" />
                       </button>
                     )}
                   </div>
@@ -434,7 +426,7 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
                         setCurrentTab('sambhaji_brigade');
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#E5C158] text-[#78350F] text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                      className="mss-btn-saffron inline-flex items-center gap-1 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap"
                     >
                       <span>माहिती</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -443,13 +435,13 @@ export const AllOfficeBearersTab: React.FC<AllOfficeBearersTabProps> = ({
                 </div>
               </div>
 
-              {/* Ultra-Light Royal Golden & Soft Pastel Card Grid — Plain-text digits only */}
+              {/* Light Glossy Royal Pastel Card Grid — Plain-text digits only */}
               {filteredStaticMembers.length === 0 ? (
-                <div className="py-8 px-3 text-center text-sm text-slate-600">
+                <div className="py-8 px-3 text-center text-[15px] text-[#253858]">
                   "{searchQuery}" साठी कोणतेही पदाधिकारी आढळले नाहीत.
                 </div>
               ) : (
-                <div className="p-1 sm:p-3.5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1 sm:gap-2.5">
+                <div className="p-1.5 sm:p-3.5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5 sm:gap-3">
                   {filteredStaticMembers.map((m, idx) => (
                     <RoyalMemberCard
                       key={`${activeStaticGroup.id}-${m.srNo}-${m.name}`}

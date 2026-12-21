@@ -86,9 +86,9 @@ const prefetchTabChunk = (tabId: string) => {
 };
 
 const TabLoadingFallback: React.FC = () => (
-  <div className="min-h-[52vh] flex flex-col items-center justify-center py-16 px-4 bg-[#FDFBF7] text-[#0F172A]">
-    <div className="w-9 h-9 rounded-full border-[3px] border-[#EFE3D2] border-t-[#D97706] animate-spin mb-3" />
-    <p className="text-sm font-semibold text-[#475569]">विभाग उघडत आहे...</p>
+  <div className="min-h-[52vh] flex flex-col items-center justify-center py-16 px-4 bg-[#FBF5EA] text-[#091D42]">
+    <div className="w-9 h-9 rounded-full border-[3px] border-[#CFE0FA] border-t-[#133B76] animate-spin mb-3" />
+    <p className="text-[15px] font-bold text-[#1E3A6E]">विभाग उघडत आहे...</p>
   </div>
 );
 import {
@@ -813,7 +813,7 @@ export function App() {
   // Public Website View
   // =========================================================================
   return (
-    <div className="min-h-screen flex flex-col mss-theme-canvas text-[#0F172A] overflow-x-clip">
+    <div className="min-h-screen flex flex-col mss-theme-canvas text-[#091D42] overflow-x-clip">
       <Header
         currentTab={currentTab}
         setCurrentTab={navigateToTab}
@@ -824,7 +824,7 @@ export function App() {
       {bookSwipe.previewPage && bookSwipe.direction && (
         <div
           aria-hidden="true"
-          className={`fixed top-1/2 -translate-y-1/2 z-40 pointer-events-none flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#0F172A]/90 text-white shadow-lg border border-[#F59E0B]/60 text-xs font-bold ${
+          className={`fixed top-1/2 -translate-y-1/2 z-40 pointer-events-none flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#091D42]/95 text-white shadow-lg border border-[#FBBF24]/70 text-[13px] font-bold ${
             bookSwipe.direction === 'next' ? 'right-2.5' : 'left-2.5'
           }`}
         >

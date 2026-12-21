@@ -3,60 +3,59 @@
 @tailwind utilities;
 
 :root {
-  --ink: #0f172a;
-  --ink-navy: #1e293b;
-  --ink-body: #334155;
-  --ink-muted: #64748b;
-  --saffron-primary: #ea580c;
-  --saffron-deep: #c2410c;
-  --saffron-vivid: #f97316;
-  --amber-gold: #d97706;
-  --cream-bg: #fffbf5;
-  --cream-alt: #f7f0e6;
+  --ink: #091d42;
+  --ink-navy: #0f2957;
+  --ink-body: #253858;
+  --ink-muted: #4b5e7c;
+  --sapphire-dark: #081a3b;
+  --sapphire-primary: #133b76;
+  --sapphire-bright: #1d54a6;
+  --amber-gold: #f59e0b;
+  --amber-deep: #d97706;
+  --cream-bg: #fbf5ea;
+  --cream-alt: #f3ead8;
   --surface-white: #ffffff;
-  --line-subtle: #e7dfd4;
-  --line-slate: #e2e8f0;
+  --line-subtle: #dbe4f0;
+  --line-slate: #cbd8ea;
 }
 
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
   margin: 0;
-  background-color: #fffbf5;
-  color: #0f172a;
+  background-color: #fbf5ea;
+  color: #091d42;
   font-family: 'Noto Sans Devanagari', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.68;
   user-select: none;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Warm off-white / cream page canvas */
+/* Warm Ivory-Sand Page Canvas so glossy white/pastel cards pop cleanly */
 .mss-theme-canvas {
-  background-color: #fffbf5;
+  background-color: #fbf5ea;
+  background-image: linear-gradient(180deg, #fcf7ee 0%, #f5ecdc 100%);
 }
 
-/* Dynamic Hero Surface: Subtle warm saffron glow over cream canvas */
+/* Hero Surface: Luminous white-to-sky sheen fading softly into warm sand */
 .mss-theme-hero {
-  background-color: #fffbf5;
+  background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 60% 60% at 8% 12%, rgba(254, 215, 170, 0.45), transparent 62%),
-    radial-gradient(ellipse 50% 55% at 92% 18%, rgba(255, 237, 213, 0.55), transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #fffbf5 65%, #fff6ea 100%);
+    radial-gradient(ellipse 65% 55% at 10% 8%, rgba(56, 189, 248, 0.14), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 92% 14%, rgba(251, 191, 36, 0.15), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f5f9ff 58%, #fbf5ea 100%);
 }
 
-/* Warm Saffron-Amber Tinted Header for Clear Separation from Body Canvas */
+/* Fast Opaque Luminous Royal Sapphire Header (zero backdrop-blur for 60 FPS scroll) */
 .mss-glass-header {
-  background-color: #fde8c8;
-  background-image: linear-gradient(
-    135deg,
-    rgba(255, 232, 198, 0.97) 0%,
-    rgba(254, 241, 214, 0.96) 50%,
-    rgba(253, 224, 180, 0.97) 100%
-  );
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background-color: #0c2654;
+  background-image:
+    radial-gradient(ellipse 70% 85% at 50% 0%, rgba(56, 189, 248, 0.18), transparent 68%),
+    linear-gradient(135deg, #081a3b 0%, #133b76 52%, #0a224d 100%);
 }
 
 .mss-royal-header-strip {
@@ -69,34 +68,124 @@ body {
 
 /* Active Nav Highlight */
 .mss-nav-pill-active {
-  background-color: #fff7ed;
-  color: #c2410c;
-  border-color: #fdba74;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #081a3b;
+  border-color: #fde68a;
 }
 
-/* Circular Golden Portrait Frame */
+/* Luminous Sapphire Showcase Block (Header Hero / App Showcase / Sub-page Banners) */
+.mss-sapphire-showcase {
+  background-color: #0b224d;
+  background-image:
+    radial-gradient(ellipse 70% 85% at 18% 0%, rgba(56, 189, 248, 0.22), transparent 62%),
+    radial-gradient(ellipse 55% 65% at 92% 95%, rgba(245, 158, 11, 0.14), transparent 60%),
+    linear-gradient(140deg, #091d42 0%, #143f80 54%, #0a2048 100%);
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 32px -14px rgba(8, 26, 59, 0.45);
+  color: #ffffff;
+}
+
+/* Signature Glossy White & Pastel Card Surfaces (Fast GPU-only gradients + specular top highlight) */
+.mss-glossy-card,
+.mss-stat-plaque,
+.mss-founder-card,
+.mss-heritage-card {
+  background-color: #ffffff;
+  background-image: linear-gradient(160deg, #ffffff 0%, #f6f9ff 100%);
+  border: 1px solid #d7e3f4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 8px 22px -14px rgba(9, 29, 66, 0.16);
+}
+
+.mss-heritage-card:hover {
+  border-color: rgba(29, 84, 166, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 14px 28px -14px rgba(19, 59, 118, 0.22);
+}
+
+.mss-glossy-blue {
+  background-color: #f7faff;
+  background-image: linear-gradient(155deg, #ffffff 0%, #eef5ff 100%);
+  border: 1px solid #cfe0fa;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 8px 22px -14px rgba(19, 59, 118, 0.16);
+}
+
+.mss-glossy-amber {
+  background-color: #fffcf5;
+  background-image: linear-gradient(155deg, #ffffff 0%, #fef6e4 100%);
+  border: 1px solid #f4dfb4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 8px 22px -14px rgba(180, 83, 9, 0.14);
+}
+
+.mss-glossy-emerald {
+  background-color: #f5fcf8;
+  background-image: linear-gradient(155deg, #ffffff 0%, #ebf9f1 100%);
+  border: 1px solid #bfe8d2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 8px 22px -14px rgba(8, 90, 56, 0.14);
+}
+
+/* Glossy 3D Rounded-Square Icon Tiles (Matched to Screenshot) */
+.mss-icon-blue {
+  background: linear-gradient(145deg, #2563eb 0%, #164085 55%, #0c2654 100%);
+  color: #fde68a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 6px 14px -5px rgba(19, 59, 118, 0.45);
+}
+
+.mss-icon-amber {
+  background: linear-gradient(145deg, #d97706 0%, #b45309 58%, #853b05 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 6px 14px -5px rgba(180, 83, 9, 0.42);
+}
+
+.mss-icon-emerald {
+  background: linear-gradient(145deg, #10945d 0%, #0b7347 58%, #064e30 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 14px -5px rgba(6, 78, 48, 0.4);
+}
+
+/* Rectangular Golden Portrait Frame */
 .mss-medallion-ring {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
-  box-shadow: 0 4px 12px -4px rgba(180, 83, 9, 0.35);
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #b45309 100%);
+  box-shadow: 0 4px 12px -4px rgba(245, 158, 11, 0.45);
 }
 
-/* Primary Royal Saffron Gradient Button with Ripple */
+/* Primary Luminous Amber-Saffron Action Button */
 .mss-btn-royal-gold,
 .mss-btn-saffron {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-  color: #ffffff;
-  border: 1px solid #c2410c;
-  box-shadow: 0 6px 18px -6px rgba(234, 88, 12, 0.5);
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, filter 160ms ease;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #081a3b;
+  border: 1px solid #fbbf24;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 8px 20px -6px rgba(217, 119, 6, 0.48);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 }
 
 .mss-btn-royal-gold:hover,
 .mss-btn-saffron:hover {
-  filter: brightness(1.04);
+  filter: brightness(1.05);
   transform: translate3d(0, -1px, 0);
-  box-shadow: 0 10px 24px -6px rgba(194, 65, 12, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 12px 24px -6px rgba(217, 119, 6, 0.55);
 }
 
 .mss-btn-royal-gold:active,
@@ -104,25 +193,32 @@ body {
   transform: scale(0.98);
 }
 
-/* Secondary Deep Navy Authority Button */
+/* Primary Royal Sapphire Authority Button */
+.mss-btn-royal-blue,
 .mss-btn-royal-crimson,
 .mss-btn-navy {
   position: relative;
   overflow: hidden;
-  background-color: #0f172a;
+  background: linear-gradient(135deg, #1b4f9c 0%, #0d2b5b 100%);
   color: #ffffff;
-  border: 1px solid #0f172a;
-  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.28);
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, box-shadow 160ms ease;
+  border: 1px solid #2563eb;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 6px 16px -4px rgba(13, 43, 91, 0.42);
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
 }
 
+.mss-btn-royal-blue:hover,
 .mss-btn-royal-crimson:hover,
 .mss-btn-navy:hover {
-  background-color: #1e293b;
+  filter: brightness(1.08);
   transform: translate3d(0, -1px, 0);
-  box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 10px 22px -4px rgba(13, 43, 91, 0.48);
 }
 
+.mss-btn-royal-blue:active,
 .mss-btn-royal-crimson:active,
 .mss-btn-navy:active {
   transform: scale(0.98);
@@ -145,31 +241,18 @@ body {
   }
 }
 
-/* Clean Elevated White Cards */
-.mss-stat-plaque,
-.mss-founder-card,
-.mss-heritage-card {
-  background-color: #ffffff;
-  border: 1px solid #e7dfd4;
-  box-shadow: 0 6px 24px -12px rgba(15, 23, 42, 0.1);
-}
-
-.mss-heritage-card:hover {
-  border-color: rgba(234, 88, 12, 0.45);
-  box-shadow: 0 14px 32px -14px rgba(15, 23, 42, 0.16);
-}
-
 .mss-theme-ribbon {
   background-color: #ffffff;
 }
 
 .mss-theme-panel {
-  background-color: #f7f0e6;
+  background-color: #f3ead8;
 }
 
-/* Deep Navy Footer */
+/* Deep Royal Sapphire Blue Footer */
 .mss-royal-footer {
-  background-color: #0f172a;
+  background-color: #081938;
+  background-image: linear-gradient(180deg, #0d2754 0%, #071633 100%);
   color: #f8fafc;
 }
 

@@ -70,42 +70,42 @@ export const NewsTab: React.FC<NewsTabProps> = ({
   });
 
   return (
-    <div className="bg-[#FDFBF7] pt-2 pb-4 sm:pt-5 sm:pb-12 text-[#0F172A]">
+    <div className="mss-theme-canvas pt-2.5 pb-5 sm:pt-5 sm:pb-12 text-[#081A3B]">
       {/* Page Header */}
-      <div className="max-w-[1240px] mx-auto px-2 sm:px-6 mb-2.5 sm:mb-5">
-        <div className="border-b border-[#E7E5E4] pb-2.5 sm:pb-4 flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-4">
+      <div className="max-w-[1240px] mx-auto px-2 sm:px-6 mb-3 sm:mb-6">
+        <div className="mss-sapphire-showcase rounded-2xl p-3.5 sm:p-6 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
           <div>
-            <span className="text-[11px] sm:text-sm uppercase tracking-widest font-bold text-[#B45309]">
+            <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#FBBF24]">
               संघटना प्रसिद्धी दालन
             </span>
-            <h1 className="font-serifDevanagari text-xl sm:text-3xl md:text-4xl font-extrabold text-[#0F172A] mt-0.5 sm:mt-1">
+            <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-white mt-0.5 sm:mt-1">
               बातम्या व घडामोडी
             </h1>
-            <p className="text-xs sm:text-base text-[#475569] mt-1 sm:mt-2 max-w-2xl leading-snug sm:leading-relaxed">
+            <p className="text-xs sm:text-base text-[#E2ECFA] mt-1 sm:mt-2 max-w-2xl leading-snug sm:leading-relaxed">
               मराठा सेवा संघ महाराष्ट्र राज्यच्या राज्यातील बैठका, अधिवेशने, जिजाऊ जन्मोत्सव सोहळा व संघटनात्मक घडामोडी.
             </p>
           </div>
 
           {/* Search Box & Refresh Button */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <div className="relative w-full sm:w-64">
-              <Search className="w-4 h-4 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#1D54A6] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="बातमी किंवा शब्द शोधा..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full text-xs sm:text-sm pl-9 pr-3 py-1.5 sm:py-2 bg-white border border-[#E7E5E4] rounded-lg focus:outline-none focus:border-[#D97706] text-[#0F172A] placeholder:text-[#64748B] shadow-2xs"
+                className="w-full text-sm pl-9 pr-3 py-2 bg-white border border-[#CFE0FA] rounded-xl focus:outline-none focus:border-[#FBBF24] text-[#081A3B] placeholder:text-[#64748B] shadow-xs"
               />
             </div>
             {onRefreshNews && (
               <button
                 onClick={onRefreshNews}
                 disabled={isRefreshing}
-                className="p-1.5 sm:p-2 bg-white border border-[#E7E5E4] hover:bg-[#FDFBF7] text-[#0F172A] rounded-lg text-xs font-medium transition-colors disabled:opacity-50 shadow-2xs"
+                className="p-2.5 bg-white border border-[#CFE0FA] hover:bg-[#EAF2FF] text-[#081A3B] rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 shadow-xs cursor-pointer"
                 title="ताजी माहिती लोड करा"
               >
-                <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-[#B45309]' : ''}`} />
+                <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin text-[#1D54A6]' : 'text-[#133B76]'}`} />
               </button>
             )}
           </div>
@@ -114,30 +114,30 @@ export const NewsTab: React.FC<NewsTabProps> = ({
 
       {/* Main Content */}
       <div className="max-w-[1240px] mx-auto px-2 sm:px-6 space-y-3 sm:space-y-8">
-        <section className="bg-white p-2.5 sm:p-7 rounded-xl sm:rounded-2xl border border-[#E7E5E4] shadow-xs">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4 pb-2.5 sm:pb-4 border-b border-[#E7E5E4]">
+        <section className="mss-glossy-card p-3 sm:p-7 rounded-2xl">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-4 pb-3 sm:pb-4 border-b border-[#DCE7F7]">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] mb-0.5 sm:mb-1">
-                <Megaphone className="w-3.5 h-3.5 text-[#B45309]" />
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1D54A6] mb-1">
+                <Megaphone className="w-3.5 h-3.5 text-[#1D54A6]" />
                 <span>अधिकृत प्रसिद्धी</span>
               </div>
-              <h2 className="font-serifDevanagari text-lg sm:text-2xl font-black text-[#0F172A] tracking-tight">
+              <h2 className="font-serifDevanagari text-lg sm:text-2xl font-black text-[#081A3B] tracking-tight">
                 संघटना बातम्या व घडामोडी
               </h2>
-              <p className="text-xs sm:text-base text-[#475569] mt-0.5 sm:mt-1">
+              <p className="text-xs sm:text-base text-[#4B5E7C] mt-0.5 sm:mt-1">
                 मराठा सेवा संघ महाराष्ट्र राज्यच्या अधिकृत घोषणा, मेळावे, बैठका व राज्यस्तरीय संघटनात्मक घडामोडी.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 p-1 bg-[#FDFBF7] border border-[#E7E5E4] rounded-xl shrink-0">
+            <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#EAF2FF] border border-[#CFE0FA] rounded-xl shrink-0">
               {section1Categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setSec1Category(cat)}
-                  className={`text-[11.5px] sm:text-sm font-bold px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg transition-all cursor-pointer ${
+                  className={`text-xs sm:text-sm font-bold px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                     sec1Category === cat
-                      ? 'bg-[#F97316] text-white shadow-xs'
-                      : 'text-[#475569] hover:text-[#0F172A] hover:bg-white'
+                      ? 'bg-gradient-to-b from-[#FBBF24] to-[#F59E0B] text-[#081A3B] shadow-xs'
+                      : 'text-[#133B76] hover:text-[#081A3B] hover:bg-white/80'
                   }`}
                 >
                   {cat}
@@ -146,13 +146,13 @@ export const NewsTab: React.FC<NewsTabProps> = ({
             </div>
           </div>
 
-          <div className="mt-2.5 sm:mt-5">
+          <div className="mt-3 sm:mt-5">
             {section1Items.length === 0 ? (
-              <div className="p-4 sm:p-6 text-center text-[#475569] bg-[#FDFBF7] rounded-xl border border-dashed border-[#E7E5E4] text-sm sm:text-base">
+              <div className="p-5 sm:p-6 text-center text-[#4B5E7C] mss-glossy-blue rounded-xl border border-dashed border-[#CFE0FA] text-sm sm:text-base">
                 या वर्गात सध्या कोणतीही बातमी उपलब्ध नाही.
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
                 {section1Items.map((news, index) => {
                   const imgUrl = news.imageUrl || news.image;
                   const isPhotoOnly = !news.content || news.content.trim() === '';
@@ -160,11 +160,11 @@ export const NewsTab: React.FC<NewsTabProps> = ({
                     <article
                       key={news.id ? `${news.id}-${index}` : `news-s1-${index}`}
                       onClick={() => setSelectedNews(news)}
-                      className="bg-white hover:bg-white rounded-xl border border-[#E7E5E4] hover:border-[#D97706] shadow-2xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between overflow-hidden group"
+                      className="mss-glossy-card hover:border-[#2563EB] rounded-2xl transition-all cursor-pointer flex flex-col justify-between overflow-hidden group"
                     >
                       <div>
                         {imgUrl && (
-                          <div className="w-full h-36 sm:h-44 bg-[#0F172A]/5 relative overflow-hidden border-b border-[#E7E5E4]">
+                          <div className="w-full h-36 sm:h-44 bg-[#EAF2FF] relative overflow-hidden border-b border-[#DCE7F7]">
                             <img
                               src={optimizeCloudinaryImageUrl(imgUrl, 640)}
                               alt={news.title}
@@ -172,34 +172,35 @@ export const NewsTab: React.FC<NewsTabProps> = ({
                               loading="lazy"
                               decoding="async"
                             />
-                            <div className="absolute top-2 right-2 bg-[#0F172A]/80 backdrop-blur-xs text-[#FDFBF7] text-[11px] font-bold px-2 py-0.5 rounded flex items-center gap-1 shadow-sm">
-                              <ImageIcon className="w-3 h-3 text-[#B45309]" />
+                            <div className="absolute top-2 right-2 bg-[#081A3B]/90 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-md border border-white/20 flex items-center gap-1 shadow-sm">
+                              <ImageIcon className="w-3 h-3 text-[#FBBF24]" />
                               <span>छायाचित्र</span>
                             </div>
                           </div>
                         )}
 
-                        <div className="p-2.5 sm:p-5">
-                          <div className="flex items-center justify-between text-xs sm:text-sm text-[#475569] mb-1.5 sm:mb-2">
-                            <span className="font-bold text-[#B45309] bg-[#FEF3C7]/60 border border-[#FDE68A] px-2 py-0.5 rounded">
+                        <div className="p-3 sm:p-5">
+                          <div className="w-9 h-[3.5px] rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8] mb-2" />
+                          <div className="flex items-center justify-between text-xs sm:text-sm text-[#4B5E7C] mb-1.5 sm:mb-2">
+                            <span className="font-bold text-[#133B76] bg-[#EAF2FF] border border-[#CFE0FA] px-2.5 py-0.5 rounded-md">
                               {news.category}
                             </span>
-                            <span className="font-mono text-[#475569]">{toEnglishDigits(news.date)}</span>
+                            <span className="font-mono text-[#4B5E7C] font-semibold">{toEnglishDigits(news.date)}</span>
                           </div>
 
-                          <h3 className="font-serifDevanagari text-base sm:text-xl font-bold text-[#0F172A] group-hover:text-[#B45309] transition-colors line-clamp-2 leading-snug">
+                          <h3 className="font-serifDevanagari text-[17px] sm:text-xl font-extrabold text-[#081A3B] group-hover:text-[#1D54A6] transition-colors line-clamp-2 leading-snug">
                             {toEnglishDigits(news.title)}
                           </h3>
 
                           {news.summary && (
-                            <p className="text-[13.5px] sm:text-base text-[#334155] mt-1 sm:mt-2 line-clamp-3 leading-snug sm:leading-relaxed">
+                            <p className="text-[14.5px] sm:text-base text-[#253858] mt-1.5 sm:mt-2 line-clamp-3 leading-snug sm:leading-relaxed">
                               {toEnglishDigits(news.summary)}
                             </p>
                           )}
                         </div>
                       </div>
 
-                      <div className="px-2.5 py-2 sm:px-4 sm:py-2.5 bg-[#FDFBF7] group-hover:bg-[#FEF3C7]/60 border-t border-[#E7E5E4] flex items-center justify-between text-xs sm:text-sm font-bold text-[#0F172A] group-hover:text-[#B45309] transition-colors">
+                      <div className="px-3 py-2.5 sm:px-4 sm:py-3 bg-[#F3F8FF] group-hover:bg-[#E7F0FF] border-t border-[#DCE7F7] flex items-center justify-between text-xs sm:text-sm font-extrabold text-[#081A3B] group-hover:text-[#1D54A6] transition-colors">
                         <span>{isPhotoOnly ? 'छायाचित्र पहा' : 'सविस्तर वाचा'}</span>
                         <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </div>
@@ -218,20 +219,20 @@ export const NewsTab: React.FC<NewsTabProps> = ({
           onClick={(e) => {
             if (e.target === e.currentTarget) setSelectedNews(null);
           }}
-          className="mhs-modal-enter fixed inset-0 z-[120] bg-[#241003]/75 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4"
+          className="mhs-modal-enter fixed inset-0 z-[120] bg-[#081A3B]/80 flex items-center justify-center p-2.5 sm:p-4"
         >
-          <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] max-h-[90dvh] flex flex-col overflow-hidden relative border border-[#E7E5E4]">
-            <div className="p-4 sm:p-5 bg-[#0F172A] text-white flex items-center justify-between shrink-0 shadow-md border-b border-[#D97706]/40">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] max-h-[90dvh] flex flex-col overflow-hidden relative border border-[#CFE0FA]">
+            <div className="p-4 sm:p-5 mss-sapphire-showcase text-white flex items-center justify-between shrink-0 border-b border-[#F59E0B]/50">
               <div className="flex items-center gap-2 min-w-0">
-                <FileText className="w-5 h-5 text-[#B45309] shrink-0" />
-                <span className="text-xs sm:text-sm font-semibold text-[#F6E3C5] truncate">
+                <FileText className="w-5 h-5 text-[#FBBF24] shrink-0" />
+                <span className="text-xs sm:text-sm font-semibold text-[#E2ECFA] truncate">
                   {selectedNews.category} · {toEnglishDigits(selectedNews.date)}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedNews(null)}
-                className="text-white bg-white/15 hover:bg-[#F97316] p-1.5 rounded-full transition-colors cursor-pointer shrink-0 ml-2"
+                className="text-white bg-white/15 hover:bg-[#F59E0B] hover:text-[#081A3B] p-1.5 rounded-full transition-colors cursor-pointer shrink-0 ml-2"
                 title="बंद करा"
                 aria-label="बंद करा"
               >
@@ -241,24 +242,24 @@ export const NewsTab: React.FC<NewsTabProps> = ({
 
             <div ref={modalBodyRef} className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-4 flex-1 bg-white">
               {(selectedNews.imageUrl || selectedNews.image) && (
-                <div className="rounded-xl overflow-hidden border border-[#E7E5E4] bg-[#FDFBF7] shadow-xs">
+                <div className="rounded-xl overflow-hidden border border-[#CFE0FA] bg-[#F7FAFF] shadow-xs">
                   <img
                     src={optimizeCloudinaryImageUrl(selectedNews.imageUrl || selectedNews.image, 1100)}
                     alt={selectedNews.title}
-                    className="w-full max-h-[440px] object-contain mx-auto bg-[#FDFBF7]/60"
+                    className="w-full max-h-[440px] object-contain mx-auto bg-[#F7FAFF]"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="p-2.5 bg-[#FDFBF7] border-t border-[#E7E5E4] flex items-center justify-between text-xs sm:text-sm text-[#0F172A]">
-                    <span className="font-semibold text-[#475569] flex items-center gap-1.5">
-                      <ImageIcon className="w-3.5 h-3.5 text-[#B45309]" />
+                  <div className="p-2.5 bg-[#F3F8FF] border-t border-[#DCE7F7] flex items-center justify-between text-xs sm:text-sm text-[#081A3B]">
+                    <span className="font-semibold text-[#4B5E7C] flex items-center gap-1.5">
+                      <ImageIcon className="w-3.5 h-3.5 text-[#1D54A6]" />
                       <span>अधिकृत छायाचित्र</span>
                     </span>
                     <a
                       href={selectedNews.imageUrl || selectedNews.image}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#B45309] hover:text-[#0F172A] font-bold underline flex items-center gap-1 text-xs sm:text-sm"
+                      className="text-[#1D54A6] hover:text-[#081A3B] font-bold underline flex items-center gap-1 text-xs sm:text-sm"
                     >
                       <span>मोठ्या आकारात पहा</span>
                       <ExternalLink className="w-3 h-3" />
@@ -267,31 +268,31 @@ export const NewsTab: React.FC<NewsTabProps> = ({
                 </div>
               )}
 
-              <h2 className="font-serifDevanagari text-xl sm:text-2xl font-bold text-[#0F172A] leading-snug">
+              <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#081A3B] leading-snug">
                 {toEnglishDigits(selectedNews.title)}
               </h2>
 
               {selectedNews.summary && (
-                <div className="p-3 bg-[#FEF3C7]/60 border border-[#FDE68A] rounded-lg text-sm sm:text-base font-semibold text-[#0F172A] leading-relaxed">
+                <div className="p-3 mss-glossy-amber rounded-xl text-[15px] sm:text-base font-semibold text-[#081A3B] leading-relaxed">
                   {toEnglishDigits(selectedNews.summary)}
                 </div>
               )}
 
               {selectedNews.content && (
-                <div className="text-base text-[#0F172A] leading-relaxed space-y-3 whitespace-pre-line font-normal">
+                <div className="text-base text-[#253858] leading-relaxed space-y-3 whitespace-pre-line font-normal">
                   {toEnglishDigits(selectedNews.content)}
                 </div>
               )}
             </div>
 
-            <div className="p-3.5 sm:p-4 bg-[#FDFBF7] border-t border-[#E7E5E4] flex items-center justify-between shrink-0">
-              <span className="text-[11px] text-[#475569] font-mono truncate mr-2">
+            <div className="p-3.5 sm:p-4 bg-[#F3F8FF] border-t border-[#DCE7F7] flex items-center justify-between shrink-0">
+              <span className="text-xs text-[#4B5E7C] font-mono truncate mr-2">
                 {selectedNews.id}
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedNews(null)}
-                className="bg-[#0F172A] hover:bg-[#F97316] text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-lg shrink-0 cursor-pointer transition-colors"
+                className="mss-btn-royal-blue text-xs sm:text-sm font-bold px-5 py-2 rounded-xl shrink-0 cursor-pointer"
               >
                 बंद करा
               </button>
