@@ -3,20 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --ink: #0e3066;
-  --ink-navy: #144085;
-  --ink-body: #254678;
-  --ink-muted: #4b6894;
-  --sapphire-dark: #1d4ed8;
-  --sapphire-primary: #3b82f6;
-  --sapphire-bright: #60a5fa;
+  --ink: #3a0e1e;
+  --ink-navy: #6b1d3a;
+  --ink-body: #522434;
+  --ink-muted: #7d4c5d;
+  --sapphire-dark: #9d174d;
+  --sapphire-primary: #db2777;
+  --sapphire-bright: #f472b6;
   --amber-gold: #fb923c;
   --amber-deep: #ea580c;
-  --cream-bg: #fffdf9;
-  --cream-alt: #f5faff;
+  --saffron-core: #e24a16;
+  --cream-bg: #fffdfb;
+  --cream-alt: #fff5f0;
   --surface-white: #ffffff;
-  --line-subtle: #dbeafe;
-  --line-slate: #fed7aa;
+  --line-subtle: #f5d0c5;
+  --line-slate: #fbcfe8;
 }
 
 html {
@@ -26,8 +27,8 @@ html {
 
 body {
   margin: 0;
-  background-color: #fffdf9;
-  color: #0e3066;
+  background-color: #fffdfb;
+  color: #3a0e1e;
   font-family: 'Noto Sans Devanagari', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.68;
@@ -35,32 +36,33 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Feather-light Glossy Pearl-Ivory Canvas */
+/* Feather-light Glossy Saffron-Ivory & Rose-Petal Canvas */
 .mss-theme-canvas {
-  background-color: #fffdf9;
-  background-image: linear-gradient(180deg, #fffdfa 0%, #f4f9ff 52%, #fff8ee 100%);
+  background-color: #fffdfb;
+  background-image: linear-gradient(180deg, #fffdfb 0%, #fff7f2 52%, #fdf2f8 100%);
 }
 
-/* Hero Surface: Luminous airy sunlight & sky-ice gradient */
+/* Hero Surface: Clean White Center with Luminous Orchid-Rose & Saffron Warmth */
 .mss-theme-hero {
   background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse 65% 55% at 10% 8%, rgba(125, 211, 252, 0.22), transparent 62%),
-    radial-gradient(ellipse 55% 50% at 92% 14%, rgba(251, 146, 60, 0.14), transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #eff6ff 58%, #fffaf2 100%);
+    radial-gradient(ellipse 62% 55% at 10% 8%, rgba(244, 114, 182, 0.16), transparent 62%),
+    radial-gradient(ellipse 58% 52% at 92% 14%, rgba(234, 88, 12, 0.16), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #fff7f2 58%, #fdf2f8 100%);
 }
 
-/* Fast Opaque Glossy Light Sky-Blue Header with Subtle Saffron Warmth */
+/* Fast Opaque Glossy Saffron-Peach & Soft Rose Header */
 .mss-glass-header {
-  background-color: #e6f2ff;
+  background-color: #fff4ee;
   background-image:
-    radial-gradient(ellipse 75% 85% at 50% 0%, rgba(255, 255, 255, 0.94), transparent 68%),
-    radial-gradient(ellipse 55% 70% at 90% 95%, rgba(251, 146, 60, 0.12), transparent 62%),
-    linear-gradient(180deg, #f4f9ff 0%, #e1efff 54%, #cfe4ff 100%);
+    radial-gradient(ellipse 75% 85% at 50% 0%, rgba(255, 255, 255, 0.96), transparent 68%),
+    radial-gradient(ellipse 55% 70% at 90% 95%, rgba(236, 72, 153, 0.13), transparent 62%),
+    radial-gradient(ellipse 50% 70% at 12% 90%, rgba(251, 146, 60, 0.16), transparent 62%),
+    linear-gradient(180deg, #fffaf7 0%, #ffede4 54%, #fce7f3 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 6px 22px -10px rgba(59, 130, 246, 0.22);
-  color: #0e3066;
+    0 6px 22px -10px rgba(190, 24, 93, 0.18);
+  color: #3a0e1e;
 }
 
 .mss-royal-header-strip {
@@ -73,66 +75,90 @@ body {
 
 /* Active Nav Highlight */
 .mss-nav-pill-active {
-  background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 45%, #fb923c 100%);
-  color: #0e3066;
-  border-color: #f97316;
+  background: linear-gradient(180deg, #fef3c7 0%, #fed7aa 44%, #fb923c 100%);
+  color: #3a0e1e;
+  border-color: #ea580c;
 }
 
-/* Luminous Glossy Light-Sky Showcase Block with Soft Saffron Border */
-.mss-sapphire-showcase {
-  background-color: #e8f3ff;
+/* Ornate Bowl-Rim Mosaic Pattern (Gold, Crimson-Saffron & Emerald Geometric Trim) */
+.mss-ornate-mosaic {
+  background-color: #f59e0b;
   background-image:
-    radial-gradient(ellipse 75% 85% at 18% 0%, rgba(255, 255, 255, 0.95), transparent 62%),
-    radial-gradient(ellipse 55% 65% at 92% 95%, rgba(251, 146, 60, 0.15), transparent 60%),
-    linear-gradient(150deg, #f6faff 0%, #e2efff 54%, #d1e6ff 100%);
-  border: 1.5px solid rgba(249, 115, 22, 0.45);
+    repeating-linear-gradient(
+      60deg,
+      rgba(185, 28, 28, 0.78) 0 4px,
+      rgba(253, 230, 138, 0.95) 4px 6px,
+      rgba(21, 128, 61, 0.76) 6px 10px,
+      rgba(253, 230, 138, 0.95) 10px 12px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(234, 88, 12, 0.72) 0 4px,
+      rgba(254, 243, 199, 0.85) 4px 6px,
+      rgba(190, 24, 93, 0.68) 6px 10px,
+      rgba(254, 243, 199, 0.85) 10px 12px
+    );
+  background-blend-mode: multiply;
+}
+
+/* Luminous Glossy Soft Rose-Saffron Showcase Banner with Ornate Warm Border */
+.mss-sapphire-showcase {
+  background-color: #fff3ed;
+  background-image:
+    radial-gradient(ellipse 75% 85% at 18% 0%, rgba(255, 255, 255, 0.96), transparent 62%),
+    radial-gradient(ellipse 55% 65% at 92% 95%, rgba(236, 72, 153, 0.14), transparent 60%),
+    linear-gradient(150deg, #fffaf7 0%, #ffece3 54%, #fce7f3 100%);
+  border: 1.5px solid rgba(234, 88, 12, 0.42);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    0 10px 24px -14px rgba(59, 130, 246, 0.22);
-  color: #0e3066;
+    0 10px 24px -14px rgba(190, 24, 93, 0.16);
+  color: #3a0e1e;
 }
 
-/* Signature Glossy White & Pastel Card Surfaces */
+/* Clean White Inner Card Surfaces (Preserved Crisp White Core + Subtle Saffron-Rose Rim) */
 .mss-glossy-card,
 .mss-stat-plaque,
 .mss-founder-card,
 .mss-heritage-card {
   background-color: #ffffff;
-  background-image: linear-gradient(160deg, #ffffff 0%, #f4f9ff 100%);
-  border: 1px solid #d5e6fb;
+  background-image: linear-gradient(165deg, #ffffff 0%, #fffcfa 100%);
+  border: 1px solid #f2d5cd;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    0 8px 22px -14px rgba(59, 130, 246, 0.14);
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 8px 22px -14px rgba(190, 24, 93, 0.11);
 }
 
 .mss-heritage-card:hover {
-  border-color: rgba(249, 115, 22, 0.52);
+  border-color: rgba(234, 88, 12, 0.52);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    0 14px 28px -14px rgba(59, 130, 246, 0.2);
+    0 14px 28px -14px rgba(219, 39, 119, 0.18);
 }
 
+/* Soft Orchid-Rose Tint Card (clean white top fading to delicate rose-blush) */
 .mss-glossy-blue {
-  background-color: #f2f8ff;
-  background-image: linear-gradient(155deg, #ffffff 0%, #e5f1ff 100%);
-  border: 1.25px solid #fdba74;
+  background-color: #fff9fb;
+  background-image: linear-gradient(155deg, #ffffff 0%, #fdf2f8 100%);
+  border: 1.25px solid #f9a8d4;
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    0 8px 22px -14px rgba(59, 130, 246, 0.16);
+    0 8px 22px -14px rgba(219, 39, 119, 0.14);
 }
 
+/* Soft Saffron-Peach Tint Card */
 .mss-glossy-amber {
-  background-color: #fffcf7;
-  background-image: linear-gradient(155deg, #ffffff 0%, #fff3e0 100%);
+  background-color: #fffdf9;
+  background-image: linear-gradient(155deg, #ffffff 0%, #fff1e6 100%);
   border: 1.25px solid #fdba74;
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
     0 8px 22px -14px rgba(234, 88, 12, 0.14);
 }
 
+/* Soft Bowl-Rim Emerald Accent Card */
 .mss-glossy-emerald {
-  background-color: #f5fcf8;
-  background-image: linear-gradient(155deg, #ffffff 0%, #ebf9f1 100%);
+  background-color: #f6fcf8;
+  background-image: linear-gradient(155deg, #ffffff 0%, #ecfdf5 100%);
   border: 1.25px solid #a7f3d0;
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
@@ -141,47 +167,49 @@ body {
 
 /* Glossy 3D Rounded-Square Icon Tiles */
 .mss-icon-blue {
-  background: linear-gradient(145deg, #7dd3fc 0%, #3b82f6 56%, #2563eb 100%);
+  background: linear-gradient(145deg, #f9a8d4 0%, #ec4899 54%, #be185d 100%);
   color: #ffffff;
-  border: 1px solid rgba(251, 146, 60, 0.55);
+  border: 1px solid rgba(253, 230, 138, 0.72);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
-    0 6px 14px -5px rgba(59, 130, 246, 0.38);
+    0 6px 14px -5px rgba(219, 39, 119, 0.36);
 }
 
 .mss-icon-amber {
-  background: linear-gradient(145deg, #fdba74 0%, #f97316 58%, #ea580c 100%);
+  background: linear-gradient(145deg, #fdba74 0%, #f97316 54%, #d93814 100%);
   color: #ffffff;
+  border: 1px solid rgba(253, 230, 138, 0.72);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
-    0 6px 14px -5px rgba(249, 115, 22, 0.38);
+    0 6px 14px -5px rgba(234, 88, 12, 0.38);
 }
 
 .mss-icon-emerald {
-  background: linear-gradient(145deg, #34d399 0%, #10b981 58%, #059669 100%);
+  background: linear-gradient(145deg, #34d399 0%, #15803d 58%, #065f46 100%);
   color: #ffffff;
+  border: 1px solid rgba(253, 230, 138, 0.6);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.5),
-    0 6px 14px -5px rgba(16, 185, 129, 0.35);
+    0 6px 14px -5px rgba(21, 128, 61, 0.34);
 }
 
-/* Rectangular Golden-Saffron Portrait Frame */
+/* Rectangular Ornate Gold-Saffron-Crimson Portrait Frame */
 .mss-medallion-ring {
-  background: linear-gradient(135deg, #fed7aa 0%, #fb923c 52%, #f59e0b 100%);
-  box-shadow: 0 4px 12px -4px rgba(249, 115, 22, 0.38);
+  background: linear-gradient(135deg, #fde68a 0%, #ea580c 52%, #be185d 100%);
+  box-shadow: 0 4px 12px -4px rgba(234, 88, 12, 0.38);
 }
 
-/* Primary Glossy Light Saffron Action Button */
+/* Primary Glossy Saffron-Gold Action Button */
 .mss-btn-royal-gold,
 .mss-btn-saffron {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 44%, #fb923c 100%);
-  color: #0e3066;
-  border: 1.5px solid #f97316;
+  background: linear-gradient(180deg, #fef3c7 0%, #fed7aa 44%, #fb923c 100%);
+  color: #3a0e1e;
+  border: 1.5px solid #ea580c;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.85),
-    0 6px 16px -6px rgba(249, 115, 22, 0.42);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+    0 6px 16px -6px rgba(234, 88, 12, 0.4);
   transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 }
 
@@ -190,8 +218,8 @@ body {
   filter: brightness(1.03);
   transform: translate3d(0, -1px, 0);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-    0 10px 20px -6px rgba(249, 115, 22, 0.48);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    0 10px 20px -6px rgba(234, 88, 12, 0.46);
 }
 
 .mss-btn-royal-gold:active,
@@ -199,18 +227,18 @@ body {
   transform: scale(0.98);
 }
 
-/* Primary Glossy Sky-Azure Authority Button with Soft Saffron Trim */
+/* Secondary Glossy Orchid-Rose & Crimson-Saffron Authority Button */
 .mss-btn-royal-blue,
 .mss-btn-royal-crimson,
 .mss-btn-navy {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #7cc4ff 0%, #3b82f6 52%, #2563eb 100%);
+  background: linear-gradient(180deg, #f472b6 0%, #db2777 52%, #9d174d 100%);
   color: #ffffff;
-  border: 1.5px solid #fdba74;
+  border: 1.5px solid #fde68a;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
-    0 6px 16px -5px rgba(59, 130, 246, 0.38);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+    0 6px 16px -5px rgba(190, 24, 93, 0.36);
   transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
 }
 
@@ -220,8 +248,8 @@ body {
   filter: brightness(1.05);
   transform: translate3d(0, -1px, 0);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
-    0 10px 20px -5px rgba(59, 130, 246, 0.45);
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+    0 10px 20px -5px rgba(190, 24, 93, 0.44);
 }
 
 .mss-btn-royal-blue:active,
@@ -252,16 +280,37 @@ body {
 }
 
 .mss-theme-panel {
-  background-color: #f4f9ff;
+  background-color: #fff7f2;
 }
 
-/* Light Glossy Sky-Blue Footer with Saffron Accent */
+/* Light Glossy Saffron-Rose Footer */
 .mss-royal-footer {
-  background-color: #e8f3ff;
+  background-color: #fff4ee;
   background-image:
-    radial-gradient(ellipse 70% 80% at 20% 0%, rgba(255, 255, 255, 0.9), transparent 65%),
-    linear-gradient(180deg, #f2f8ff 0%, #dbeafe 100%);
-  color: #0e3066;
+    radial-gradient(ellipse 70% 80% at 20% 0%, rgba(255, 255, 255, 0.92), transparent 65%),
+    linear-gradient(180deg, #fff8f4 0%, #fce8ee 100%);
+  color: #3a0e1e;
+}
+
+/* Organic Bhagwa Dhwaj Cloth-Wave Sheen Animation */
+@keyframes mssFlagSheenTravel {
+  0% {
+    transform: translate3d(-44px, 0, 0);
+  }
+  100% {
+    transform: translate3d(54px, 0, 0);
+  }
+}
+
+.mss-flag-sheen-anim {
+  animation: mssFlagSheenTravel 3.6s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mss-flag-sheen-anim {
+    animation: none !important;
+  }
 }
 
 /* Active Notification Pulse Ring (only shown when unread notifications > 0) */

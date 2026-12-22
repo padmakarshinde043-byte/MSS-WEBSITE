@@ -16,6 +16,7 @@ import { Leader, DEFAULT_AUTHORITATIVE_LEADERS } from '../data/mahasanghData';
 import { fetchDynamicLeaders } from '../services/rkFirebaseService';
 import { useFounderPhoto, DEFAULT_FOUNDER_PHOTO } from '../utils/founderPhoto';
 import { resolvePublicUrl } from '../utils/publicUrl';
+import { MarathaMehraabCrest, MarathaFortBackdrop } from './MarathaHeritageMotifs';
 
 interface JijauBrigadeTabProps {
   setCurrentTab: (tab: string) => void;
@@ -234,11 +235,13 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
   };
 
   return (
-    <div className="mss-theme-canvas min-h-[75vh] py-2.5 sm:py-9 px-2 sm:px-6 text-[#081A3B]">
+    <div className="mss-theme-canvas min-h-[75vh] py-2.5 sm:py-9 px-2 sm:px-6 text-[#3A0E1E]">
       <div className="max-w-5xl mx-auto space-y-3 sm:space-y-7">
         {/* Hero Section */}
-        <header className="mss-sapphire-showcase rounded-2xl overflow-hidden">
-          <div className="p-3.5 sm:p-8 lg:p-10">
+        <header className="mss-sapphire-showcase rounded-2xl overflow-hidden relative">
+          <MarathaMehraabCrest />
+          <MarathaFortBackdrop />
+          <div className="relative z-10 p-3.5 sm:p-8 lg:p-10">
             <div className="flex flex-col md:flex-row items-center md:items-start gap-3.5 sm:gap-8 lg:gap-10">
               <figure className="shrink-0 flex flex-col items-center">
                 <div className="p-1.5 sm:p-2 rounded-2xl mss-medallion-ring">
@@ -262,15 +265,15 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
                   <span>मराठा सेवा संघाची महिला आघाडी · स्त्री सक्षमीकरण व प्रबोधन चळवळ</span>
                 </div>
 
-                <h1 className="font-serifDevanagari text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0E3066] leading-tight tracking-tight">
+                <h1 className="font-serifDevanagari text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-[#3A0E1E] leading-tight tracking-tight">
                   जिजाऊ ब्रिगेड: स्त्री सक्षमीकरण, प्रबोधन आणि नेतृत्व चळवळ
                 </h1>
 
-                <p className="text-[14.5px] sm:text-lg text-[#1E3F74] leading-relaxed max-w-3xl">
+                <p className="text-[14.5px] sm:text-lg text-[#522434] leading-relaxed max-w-3xl">
                   जिजाऊ ब्रिगेड ही राष्ट्रमाता जिजाऊ माँसाहेब यांच्या दूरदृष्टी, प्रशासन कौशल्य आणि स्वराज्यनिर्मितीच्या प्रेरणेतून उभी राहिलेली महाराष्ट्रातील एक अग्रगण्य महिला चळवळ आहे. मराठा सेवा संघाची महिला आघाडी म्हणून कार्यरत असलेली ही संघटना महिलांचे वैचारिक प्रबोधन, सामाजिक सुरक्षा, आर्थिक स्वावलंबन आणि नेतृत्व विकासासाठी समर्पित आहे.
                 </p>
 
-                <div className="pt-0.5 flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#254A84] font-semibold">
+                <div className="pt-0.5 flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-sm text-[#6B1D3A] font-semibold">
                   <span>मातृसंस्था: मराठा सेवा संघ (1 सप्टेंबर 1990)</span>
                   <span aria-hidden="true">·</span>
                   <span>स्थापना: 1998 च्या सुमारास</span>
@@ -284,7 +287,7 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
           {/* Interactive Chapter Jump Bar */}
           <nav
             aria-label="जिजाऊ ब्रिगेड विभाग नेव्हिगेशन"
-            className="bg-white/75 border-t border-[#FDBA74] px-2.5 sm:px-8 py-2 sm:py-3"
+            className="relative z-10 bg-white/80 border-t border-[#F5CFC7] px-2.5 sm:px-8 py-2 sm:py-3"
           >
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {SECTION_LINKS.map((link) => {
@@ -296,8 +299,8 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
                     onClick={() => scrollToSection(link.id)}
                     className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-gradient-to-b from-[#FFEDD5] via-[#FED7AA] to-[#FB923C] text-[#0E3066] border border-[#F97316] shadow-xs'
-                        : 'text-[#123873] hover:text-[#0E3066] hover:bg-white border border-[#FDBA74]/70'
+                        ? 'bg-gradient-to-b from-[#FEF3C7] via-[#FED7AA] to-[#FB923C] text-[#3A0E1E] border border-[#EA580C] shadow-xs'
+                        : 'text-[#6B1D3A] hover:text-[#3A0E1E] hover:bg-white border border-[#F5CFC7]'
                     }`}
                   >
                     {link.label}
@@ -313,9 +316,9 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
           id="jb-history"
           className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1">
-            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 01 · इतिहास</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+          <div className="border-b border-[#F5CFC7] pb-2.5 sm:pb-4 space-y-1">
+            <p className="text-xs sm:text-sm font-bold text-[#BE185D] tracking-wide">विभाग 01 · इतिहास</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#3A0E1E] flex items-center gap-2.5">
               <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-blue flex items-center justify-center shrink-0">
                 <BookOpen className="w-4 h-4 sm:w-5 sm:h-5" />
               </span>
@@ -331,16 +334,16 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
               >
                 <div
                   className={`w-9 h-[3.5px] rounded-full ${
-                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8]' : 'bg-gradient-to-r from-[#D97706] to-[#FBBF24]'
+                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#DB2777] to-[#EA580C]' : 'bg-gradient-to-r from-[#EA580C] to-[#FBBF24]'
                   }`}
                 />
-                <span className="block font-mono tabular-nums text-xs sm:text-sm font-bold text-[#1D54A6]">
+                <span className="block font-mono tabular-nums text-xs sm:text-sm font-bold text-[#BE185D]">
                   0{idx + 1}.
                 </span>
-                <h3 className="text-base sm:text-lg font-extrabold text-[#081A3B]">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#3A0E1E]">
                   {item.title}
                 </h3>
-                <p className="text-[14.5px] sm:text-base text-[#253858] leading-relaxed">
+                <p className="text-[14.5px] sm:text-base text-[#522434] leading-relaxed">
                   {item.text}
                 </p>
               </div>
@@ -353,17 +356,17 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
           id="jb-ideology"
           className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1.5">
-            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 02 · विचारधारा</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+          <div className="border-b border-[#F5CFC7] pb-2.5 sm:pb-4 space-y-1.5">
+            <p className="text-xs sm:text-sm font-bold text-[#BE185D] tracking-wide">विभाग 02 · विचारधारा</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#3A0E1E] flex items-center gap-2.5">
               <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
                 <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
               </span>
               <span>2. वैचारिक भूमिका आणि ध्येयधोरणे</span>
             </h2>
-            <p className="text-[14.5px] sm:text-base text-[#4B5E7C] leading-relaxed max-w-3xl">
-              जिजाऊ ब्रिगेडची विचारधारा <strong className="text-[#081A3B]">जिजाऊ-सावित्री-रमाई-ताराबाई</strong> आणि{' '}
-              <strong className="text-[#081A3B]">शिव-फुले-शाहू-आंबेडकर</strong> यांच्या समतावादी आणि पुरोगामी विचारांवर आधारित आहे:
+            <p className="text-[14.5px] sm:text-base text-[#7D4C5D] leading-relaxed max-w-3xl">
+              जिजाऊ ब्रिगेडची विचारधारा <strong className="text-[#3A0E1E]">जिजाऊ-सावित्री-रमाई-ताराबाई</strong> आणि{' '}
+              <strong className="text-[#3A0E1E]">शिव-फुले-शाहू-आंबेडकर</strong> यांच्या समतावादी आणि पुरोगामी विचारांवर आधारित आहे:
             </p>
           </div>
 
@@ -375,16 +378,16 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
               >
                 <div
                   className={`w-9 h-[3.5px] rounded-full ${
-                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8]' : 'bg-gradient-to-r from-[#D97706] to-[#FBBF24]'
+                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#DB2777] to-[#EA580C]' : 'bg-gradient-to-r from-[#EA580C] to-[#FBBF24]'
                   }`}
                 />
-                <h3 className="text-base sm:text-lg font-extrabold text-[#081A3B] flex items-baseline gap-2">
-                  <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#1D54A6]">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#3A0E1E] flex items-baseline gap-2">
+                  <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#BE185D]">
                     {item.num}
                   </span>
                   <span>{item.title}</span>
                 </h3>
-                <p className="text-[14.5px] sm:text-base text-[#253858] leading-relaxed">
+                <p className="text-[14.5px] sm:text-base text-[#522434] leading-relaxed">
                   {item.text}
                 </p>
               </div>
@@ -397,9 +400,9 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
           id="jb-initiatives"
           className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1">
-            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 03 · कार्य विभाग</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+          <div className="border-b border-[#F5CFC7] pb-2.5 sm:pb-4 space-y-1">
+            <p className="text-xs sm:text-sm font-bold text-[#BE185D] tracking-wide">विभाग 03 · कार्य विभाग</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#3A0E1E] flex items-center gap-2.5">
               <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-emerald flex items-center justify-center shrink-0">
                 <Briefcase className="w-4 h-4 sm:w-5 sm:h-5" />
               </span>
@@ -407,28 +410,28 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
             </h2>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-[#CFE0FA]">
+          <div className="overflow-x-auto rounded-xl border border-[#F5CFC7]">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#EEF5FF] border-b border-[#CFE0FA]">
-                  <th className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-xs sm:text-sm font-extrabold text-[#133B76] w-32 sm:w-56">
+                <tr className="bg-[#FFF7F2] border-b border-[#F5CFC7]">
+                  <th className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-xs sm:text-sm font-extrabold text-[#6B1D3A] w-32 sm:w-56">
                     क्षेत्र
                   </th>
-                  <th className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-xs sm:text-sm font-extrabold text-[#081A3B]">
+                  <th className="py-2.5 px-3 sm:py-3.5 sm:px-5 text-xs sm:text-sm font-extrabold text-[#3A0E1E]">
                     प्रमुख उपक्रम आणि योगदान
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE7F7] bg-white">
+              <tbody className="divide-y divide-[#F5CFC7] bg-white">
                 {KEY_INITIATIVES.map((row, idx) => (
                   <tr
                     key={row.area}
-                    className={`${idx % 2 === 1 ? 'bg-[#F8FBFF]' : 'bg-white'} hover:bg-[#EEF5FF]/70 transition-colors`}
+                    className={`${idx % 2 === 1 ? 'bg-[#FFFBF9]' : 'bg-white'} hover:bg-[#FFF7F2]/70 transition-colors`}
                   >
-                    <td className="py-2.5 px-3 sm:py-4 sm:px-5 text-[14.5px] sm:text-base font-extrabold text-[#081A3B] align-top">
+                    <td className="py-2.5 px-3 sm:py-4 sm:px-5 text-[14.5px] sm:text-base font-extrabold text-[#3A0E1E] align-top">
                       {row.area}
                     </td>
-                    <td className="py-2.5 px-3 sm:py-4 sm:px-5 text-[14.5px] sm:text-base text-[#253858] leading-relaxed align-top">
+                    <td className="py-2.5 px-3 sm:py-4 sm:px-5 text-[14.5px] sm:text-base text-[#522434] leading-relaxed align-top">
                       {row.contribution}
                     </td>
                   </tr>
@@ -443,9 +446,9 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
           id="jb-milestones"
           className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1">
-            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 04 · ठळक घडामोडी</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+          <div className="border-b border-[#F5CFC7] pb-2.5 sm:pb-4 space-y-1">
+            <p className="text-xs sm:text-sm font-bold text-[#BE185D] tracking-wide">विभाग 04 · ठळक घडामोडी</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#3A0E1E] flex items-center gap-2.5">
               <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
                 <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
               </span>
@@ -461,18 +464,18 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
               >
                 <div
                   className={`w-9 h-[3.5px] rounded-full ${
-                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#D97706] to-[#FBBF24]' : 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8]'
+                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#EA580C] to-[#FBBF24]' : 'bg-gradient-to-r from-[#DB2777] to-[#EA580C]'
                   }`}
                 />
                 <div className="flex items-baseline gap-2">
-                  <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#1D54A6]">
+                  <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#BE185D]">
                     0{idx + 1}.
                   </span>
-                  <h3 className="text-base sm:text-lg font-extrabold text-[#081A3B] leading-snug">
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#3A0E1E] leading-snug">
                     {item.title}
                   </h3>
                 </div>
-                <p className="text-[14.5px] sm:text-base text-[#253858] leading-relaxed">
+                <p className="text-[14.5px] sm:text-base text-[#522434] leading-relaxed">
                   {item.detail}
                 </p>
               </div>
@@ -485,15 +488,15 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
           id="jb-structure"
           className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1.5">
-            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 05 · कार्यकारिणी विभाग</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+          <div className="border-b border-[#F5CFC7] pb-2.5 sm:pb-4 space-y-1.5">
+            <p className="text-xs sm:text-sm font-bold text-[#BE185D] tracking-wide">विभाग 05 · कार्यकारिणी विभाग</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#3A0E1E] flex items-center gap-2.5">
               <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-blue flex items-center justify-center shrink-0">
                 <Network className="w-4 h-4 sm:w-5 sm:h-5" />
               </span>
               <span>5. संघटनात्मक रचना</span>
             </h2>
-            <p className="text-[14.5px] sm:text-base text-[#4B5E7C]">
+            <p className="text-[14.5px] sm:text-base text-[#7D4C5D]">
               जिजाऊ ब्रिगेडचे कार्य लोकशाही पद्धतीने आणि सुसूत्रतेने चालण्यासाठी खालीलप्रमाणे रचना करण्यात आली आहे:
             </p>
           </div>
@@ -506,16 +509,16 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
               >
                 <div
                   className={`w-9 h-[3.5px] rounded-full ${
-                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#2563EB] to-[#38BDF8]' : 'bg-gradient-to-r from-[#10945D] to-[#34D399]'
+                    idx % 2 === 0 ? 'bg-gradient-to-r from-[#DB2777] to-[#EA580C]' : 'bg-gradient-to-r from-[#10945D] to-[#34D399]'
                   }`}
                 />
-                <h3 className="text-base sm:text-lg font-extrabold text-[#081A3B] flex items-baseline gap-2">
-                  <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#1D54A6]">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#3A0E1E] flex items-baseline gap-2">
+                  <span className="font-mono tabular-nums text-xs sm:text-sm font-bold text-[#BE185D]">
                     {level.num}
                   </span>
                   <span>{level.title}</span>
                 </h3>
-                <p className="text-[14.5px] sm:text-base text-[#253858] leading-relaxed">
+                <p className="text-[14.5px] sm:text-base text-[#522434] leading-relaxed">
                   {level.detail}
                 </p>
               </div>
@@ -528,9 +531,9 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
           id="jb-faq"
           className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="border-b border-[#DCE7F7] pb-2.5 sm:pb-4 space-y-1">
-            <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">विभाग 06 · प्रश्नोत्तरे</p>
-            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+          <div className="border-b border-[#F5CFC7] pb-2.5 sm:pb-4 space-y-1">
+            <p className="text-xs sm:text-sm font-bold text-[#BE185D] tracking-wide">विभाग 06 · प्रश्नोत्तरे</p>
+            <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#3A0E1E] flex items-center gap-2.5">
               <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-blue flex items-center justify-center shrink-0">
                 <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5" />
               </span>
@@ -538,7 +541,7 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
             </h2>
           </div>
 
-          <div className="divide-y divide-[#DCE7F7] border border-[#CFE0FA] rounded-xl overflow-hidden">
+          <div className="divide-y divide-[#F5CFC7] border border-[#F5CFC7] rounded-xl overflow-hidden">
             {FAQS.map((faq, index) => {
               const isOpen = openFaqIndex === index;
               return (
@@ -547,20 +550,20 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : index)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-3 px-3.5 py-3 sm:px-5 sm:py-4 text-left hover:bg-[#F5F9FF] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between gap-3 px-3.5 py-3 sm:px-5 sm:py-4 text-left hover:bg-[#FFF7F2] transition-colors cursor-pointer"
                   >
-                    <span className="text-[14.5px] sm:text-base font-extrabold text-[#081A3B]">
+                    <span className="text-[14.5px] sm:text-base font-extrabold text-[#3A0E1E]">
                       {faq.q}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#1D54A6] shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-[#BE185D] shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-3.5 pb-3.5 sm:px-5 sm:pb-4 pt-1 text-[14.5px] sm:text-base text-[#253858] leading-relaxed bg-[#F7FAFF] border-t border-[#DCE7F7]">
-                      <strong className="text-[#081A3B]">उत्तर:</strong> {faq.a}
+                    <div className="px-3.5 pb-3.5 sm:px-5 sm:pb-4 pt-1 text-[14.5px] sm:text-base text-[#522434] leading-relaxed bg-[#FFFBF9] border-t border-[#F5CFC7]">
+                      <strong className="text-[#3A0E1E]">उत्तर:</strong> {faq.a}
                     </div>
                   )}
                 </div>
@@ -574,19 +577,19 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
           id="jb-committee"
           className="scroll-mt-32 mss-glossy-card rounded-2xl p-3.5 sm:p-8 lg:p-10 space-y-3 sm:space-y-5"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 sm:pb-4 border-b border-[#DCE7F7]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 sm:pb-4 border-b border-[#F5CFC7]">
             <div className="space-y-1">
-              <p className="text-xs sm:text-sm font-bold text-[#1D54A6] tracking-wide">अधिकृत पदाधिकारी</p>
-              <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#081A3B] flex items-center gap-2.5">
+              <p className="text-xs sm:text-sm font-bold text-[#BE185D] tracking-wide">अधिकृत पदाधिकारी</p>
+              <h2 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#3A0E1E] flex items-center gap-2.5">
                 <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
                   <Users className="w-4 h-4 sm:w-5 sm:h-5" />
                 </span>
                 <span>जिजाऊ ब्रिगेड राज्य कार्यकारिणी</span>
               </h2>
             </div>
-            <span className="text-xs sm:text-sm text-[#4B5E7C] font-bold mss-glossy-blue px-3 py-1 rounded-lg">
+            <span className="text-xs sm:text-sm text-[#7D4C5D] font-bold mss-glossy-blue px-3 py-1 rounded-lg">
               एकूण:{' '}
-              <strong className="font-mono tabular-nums text-[#1D54A6]">
+              <strong className="font-mono tabular-nums text-[#BE185D]">
                 {womenLeaders.length}
               </strong>
             </span>
@@ -606,9 +609,9 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
                 return (
                   <div
                     key={(leader.id || leader.name) + (leader.region || '')}
-                    className={`${idx % 2 === 0 ? 'mss-glossy-blue' : 'mss-glossy-amber'} rounded-xl hover:border-[#2563EB] transition-all flex flex-col items-center p-2.5 sm:p-4 text-center group overflow-hidden`}
+                    className={`${idx % 2 === 0 ? 'mss-glossy-blue' : 'mss-glossy-amber'} rounded-xl hover:border-[#DB2777] transition-all flex flex-col items-center p-2.5 sm:p-4 text-center group overflow-hidden`}
                   >
-                    <div className="w-full aspect-[4/3.6] sm:aspect-[4/4.2] bg-white flex items-center justify-center mb-2 sm:mb-3 rounded-lg overflow-hidden border border-[#CFE0FA] relative shrink-0">
+                    <div className="w-full aspect-[4/3.6] sm:aspect-[4/4.2] bg-white flex items-center justify-center mb-2 sm:mb-3 rounded-lg overflow-hidden border border-[#F5CFC7] relative shrink-0">
                       {resolvedPhoto ? (
                         <img
                           src={resolvedPhoto}
@@ -618,18 +621,18 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
                           className="w-full h-full object-cover object-top"
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center text-[#64748B] bg-[#F7FAFF]">
+                        <div className="w-full h-full flex flex-col items-center justify-center text-[#7D4C5D] bg-[#FFFBF9]">
                           <ImageIcon className="w-7 h-7 sm:w-8 sm:h-8 opacity-50" />
-                          <span className="text-xs font-bold mt-1 text-[#4B5E7C]">फोटो नाही</span>
+                          <span className="text-xs font-bold mt-1 text-[#7D4C5D]">फोटो नाही</span>
                         </div>
                       )}
                     </div>
                     <div className="flex-1 w-full space-y-0.5 flex flex-col justify-center">
-                      <h3 className="font-serifDevanagari text-[15px] sm:text-base font-extrabold text-[#081A3B] leading-snug group-hover:text-[#1D54A6] transition-colors">
+                      <h3 className="font-serifDevanagari text-[15px] sm:text-base font-extrabold text-[#3A0E1E] leading-snug group-hover:text-[#BE185D] transition-colors">
                         {leader.name}
                       </h3>
-                      <p className="text-xs sm:text-sm font-bold text-[#1D54A6]">{leader.role}</p>
-                      <p className="text-xs sm:text-sm font-semibold text-[#4B5E7C]">
+                      <p className="text-xs sm:text-sm font-bold text-[#BE185D]">{leader.role}</p>
+                      <p className="text-xs sm:text-sm font-semibold text-[#7D4C5D]">
                         {leader.region}
                       </p>
                     </div>
@@ -637,24 +640,24 @@ export const JijauBrigadeTab: React.FC<JijauBrigadeTabProps> = ({ setCurrentTab 
                 );
               })
             ) : (
-              <div className="col-span-full py-5 text-center text-sm sm:text-base text-[#4B5E7C]">
+              <div className="col-span-full py-5 text-center text-sm sm:text-base text-[#7D4C5D]">
                 जिजाऊ ब्रिगेड राज्य कार्यकारिणीचे पदाधिकारी लवकरच जोडले जातील.
               </div>
             )}
           </div>
 
           {/* Action Footer */}
-          <div className="pt-3 sm:pt-5 border-t border-[#DCE7F7] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
-            <p className="text-[14.5px] sm:text-base text-[#4B5E7C] font-medium">
+          <div className="pt-3 sm:pt-5 border-t border-[#F5CFC7] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+            <p className="text-[14.5px] sm:text-base text-[#7D4C5D] font-medium">
               जिजाऊ ब्रिगेड व मराठा सेवा संघाच्या सामाजिक कार्यात सहभागी होण्यासाठी सदस्यत्व नोंदणी करा.
             </p>
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => navigate('district_leadership')}
-                className="inline-flex items-center gap-2 rounded-xl mss-glossy-blue hover:border-[#2563EB] text-[#081A3B] font-bold text-sm px-4 py-2 sm:py-2.5 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl mss-glossy-blue hover:border-[#DB2777] text-[#3A0E1E] font-bold text-sm px-4 py-2 sm:py-2.5 transition-colors cursor-pointer"
               >
-                <Users className="w-4 h-4 text-[#1D54A6]" />
+                <Users className="w-4 h-4 text-[#BE185D]" />
                 <span>जिल्हा नेतृत्व पहा</span>
               </button>
               <button

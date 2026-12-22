@@ -23,7 +23,7 @@ export const PageNavigationBar: React.FC<PageNavigationBarProps> = ({
   return (
     <nav
       aria-label="मागील व पुढील पान नेव्हिगेशन"
-      className="bg-[#FBF5EA] border-t border-[#D7E3F4] text-[#091D42]"
+      className="bg-[#FFF8F4] border-t border-[#F5CFC7] text-[#3A0E1E]"
     >
       <div className="max-w-[1240px] mx-auto px-2 sm:px-6 py-2.5 sm:py-4">
         <div className="grid grid-cols-2 gap-2 sm:gap-4 items-stretch">
@@ -34,7 +34,7 @@ export const PageNavigationBar: React.FC<PageNavigationBarProps> = ({
             onTouchStart={() => onPrefetchTab?.(prev.id)}
             onClick={() => handleSelect(prev.id)}
             aria-label={`मागील पान: ${prev.label}`}
-            className="mss-glossy-blue hover:border-[#2563EB]/60 group min-h-[48px] sm:min-h-[56px] w-full flex items-center justify-start gap-2.5 sm:gap-3.5 px-2.5 sm:px-4 py-2 rounded-2xl text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D54A6]"
+            className="mss-glossy-blue hover:border-[#DB2777]/60 group min-h-[48px] sm:min-h-[56px] w-full flex items-center justify-start gap-2.5 sm:gap-3.5 px-2.5 sm:px-4 py-2 rounded-2xl text-left transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DB2777]"
           >
             <span
               className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl mss-icon-blue flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105"
@@ -43,10 +43,10 @@ export const PageNavigationBar: React.FC<PageNavigationBarProps> = ({
               <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-white transition-transform duration-150 group-hover:-translate-x-0.5" />
             </span>
             <span className="min-w-0 flex-1 flex flex-col">
-              <span className="text-[11.5px] sm:text-xs font-bold text-[#1D54A6] leading-tight whitespace-nowrap">
+              <span className="text-[11.5px] sm:text-xs font-bold text-[#BE185D] leading-tight whitespace-nowrap">
                 मागील पान
               </span>
-              <span className="text-[14px] sm:text-[15.5px] font-extrabold text-[#091D42] leading-snug truncate">
+              <span className="text-[14px] sm:text-[15.5px] font-extrabold text-[#3A0E1E] leading-snug truncate">
                 {prev.label}
               </span>
             </span>
@@ -59,13 +59,13 @@ export const PageNavigationBar: React.FC<PageNavigationBarProps> = ({
             onTouchStart={() => onPrefetchTab?.(next.id)}
             onClick={() => handleSelect(next.id)}
             aria-label={`पुढील पान: ${next.label}`}
-            className="mss-glossy-amber hover:border-[#D97706]/60 group min-h-[48px] sm:min-h-[56px] w-full flex items-center justify-end gap-2.5 sm:gap-3.5 px-2.5 sm:px-4 py-2 rounded-2xl text-right transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+            className="mss-glossy-amber hover:border-[#EA580C]/60 group min-h-[48px] sm:min-h-[56px] w-full flex items-center justify-end gap-2.5 sm:gap-3.5 px-2.5 sm:px-4 py-2 rounded-2xl text-right transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
           >
             <span className="min-w-0 flex-1 flex flex-col items-end">
-              <span className="text-[11.5px] sm:text-xs font-bold text-[#B45309] leading-tight whitespace-nowrap">
+              <span className="text-[11.5px] sm:text-xs font-bold text-[#C2410C] leading-tight whitespace-nowrap">
                 पुढील पान
               </span>
-              <span className="text-[14px] sm:text-[15.5px] font-extrabold text-[#091D42] leading-snug truncate max-w-full">
+              <span className="text-[14px] sm:text-[15.5px] font-extrabold text-[#3A0E1E] leading-snug truncate max-w-full">
                 {next.label}
               </span>
             </span>

@@ -4,7 +4,10 @@ import { HeaderPushBellButton } from './PushNotificationPrompt';
 import { resolveTabFromLocation } from '../utils/routes';
 import { MAIN_NAV_PAGES } from '../utils/pageNavigation';
 import { resolvePublicUrl } from '../utils/publicUrl';
-import { RoyalMedallionPortrait } from './MarathaHeritageMotifs';
+import {
+  KanguraBorderStrip,
+  RoyalMedallionPortrait,
+} from './MarathaHeritageMotifs';
 
 interface HeaderProps {
   currentTab: string;
@@ -40,12 +43,12 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
   }, [currentTab]);
 
   return (
-    <header className="sticky top-0 z-50 mss-glass-header shadow-[0_6px_20px_-10px_rgba(59,130,246,0.22)]">
-      {/* Light Luminous Saffron-Amber Trim Strip */}
-      <div className="h-[3.5px] sm:h-[4px] w-full bg-gradient-to-r from-[#FB923C] via-[#FBBF24] to-[#FB923C]" />
+    <header className="sticky top-0 z-50 mss-glass-header shadow-[0_6px_20px_-10px_rgba(190,24,93,0.18)]">
+      {/* Ornate Bowl-Rim Mosaic Trim Strip */}
+      <div className="h-[4px] sm:h-[4.5px] w-full mss-ornate-mosaic" />
 
       {/* Main Identity Row */}
-      <div className="border-b border-[#FDBA74]/55">
+      <div className="border-b border-[#F5CFC7]/80">
         <div className="max-w-[1320px] mx-auto px-2 sm:px-5 lg:px-6 py-2.5 sm:py-3.5 md:py-4 flex items-center justify-between gap-2 sm:gap-3.5 md:gap-5">
           {/* Left: Rajmata Jijau rectangular rounded portrait */}
           <div className="flex items-center shrink-0">
@@ -64,11 +67,11 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
             onClick={() => handleNavClick('home')}
             className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-0.5 focus:outline-none group cursor-pointer"
           >
-            <span className="block font-serifDevanagari font-extrabold text-[19px] min-[370px]:text-[21px] min-[420px]:text-[24px] sm:text-[31px] md:text-[37px] lg:text-[41px] text-[#0E3066] group-hover:text-[#C2410C] transition-colors tracking-tight leading-[1.18] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
+            <span className="block font-serifDevanagari font-extrabold text-[19px] min-[370px]:text-[21px] min-[420px]:text-[24px] sm:text-[31px] md:text-[37px] lg:text-[41px] text-[#3A0E1E] group-hover:text-[#C2410C] transition-colors tracking-tight leading-[1.18] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
               मराठा सेवा संघ महाराष्ट्र राज्य
             </span>
 
-            <span className="hidden sm:block text-xs sm:text-[14px] text-[#254A84] font-bold tracking-wide leading-tight truncate max-w-full mt-1">
+            <span className="hidden sm:block text-xs sm:text-[14px] text-[#6B1D3A] font-bold tracking-wide leading-tight truncate max-w-full mt-1">
               नोंदणी क्र. {ORG_DETAILS.registrationShort} · मुख्यालय: अकोला
             </span>
           </button>
@@ -93,7 +96,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
         </div>
       </div>
 
-      {/* Navigation Bar: Glossy Ice-Sky Buttons with Soft Saffron Borders */}
+      {/* Navigation Bar: Glossy Pearl-White Buttons with Saffron-Rose Trim */}
       <div className="max-w-[1320px] mx-auto px-2 sm:px-4">
         <nav
           className="hidden lg:flex flex-nowrap items-center justify-center gap-1.5 xl:gap-2 py-2.5 overflow-x-auto no-scrollbar"
@@ -110,10 +113,10 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                 onMouseEnter={() => onPrefetchTab?.(item.id)}
                 onFocus={() => onPrefetchTab?.(item.id)}
                 onClick={() => handleNavClick(item.id)}
-                className={`mhs-btn-press relative whitespace-nowrap shrink-0 text-[14.5px] xl:text-[15px] px-3.5 py-2 rounded-xl transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FB923C] ${
+                className={`mhs-btn-press relative whitespace-nowrap shrink-0 text-[14.5px] xl:text-[15px] px-3.5 py-2 rounded-xl transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
                   isActive
-                    ? 'bg-gradient-to-b from-[#FFEDD5] via-[#FED7AA] to-[#FB923C] text-[#0E3066] font-extrabold border-[#F97316] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_12px_-3px_rgba(249,115,22,0.38)]'
-                    : 'bg-white/85 hover:bg-white text-[#123873] border-[#FDBA74]/85 hover:border-[#F97316] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_2px_6px_-3px_rgba(59,130,246,0.16)]'
+                    ? 'bg-gradient-to-b from-[#FEF3C7] via-[#FED7AA] to-[#FB923C] text-[#3A0E1E] font-extrabold border-[#EA580C] shadow-[inset_0_1px_0_rgba(255,255,255,0.88),0_4px_12px_-3px_rgba(234,88,12,0.38)]'
+                    : 'bg-white/90 hover:bg-white text-[#4A1228] border-[#F5CFC7] hover:border-[#DB2777] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_2px_6px_-3px_rgba(190,24,93,0.14)]'
                 }`}
               >
                 {item.label}
@@ -142,8 +145,8 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
                   onClick={() => handleNavClick(item.id)}
                   className={`mhs-btn-press shrink-0 text-[14px] px-3.5 py-1.5 rounded-xl transition-all whitespace-nowrap border ${
                     isActive
-                      ? 'bg-gradient-to-b from-[#FFEDD5] via-[#FED7AA] to-[#FB923C] text-[#0E3066] font-extrabold border-[#F97316] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_4px_10px_-3px_rgba(249,115,22,0.35)]'
-                      : 'bg-white/88 text-[#123873] border-[#FDBA74]/85 font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]'
+                      ? 'bg-gradient-to-b from-[#FEF3C7] via-[#FED7AA] to-[#FB923C] text-[#3A0E1E] font-extrabold border-[#EA580C] shadow-[inset_0_1px_0_rgba(255,255,255,0.88),0_4px_10px_-3px_rgba(234,88,12,0.35)]'
+                      : 'bg-white/90 text-[#4A1228] border-[#F5CFC7] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.98)]'
                   }`}
                 >
                   {item.label}
@@ -154,11 +157,8 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
         </div>
       </div>
 
-      {/* Prominent Saffron Divider Line Between Header & Website Body */}
-      <div
-        aria-hidden="true"
-        className="h-[3.5px] sm:h-[4px] w-full bg-gradient-to-r from-[#FB923C] via-[#FBBF24] to-[#FB923C]"
-      />
+      {/* Ornate Mosaic + Fort Kangura Battlement Divider */}
+      <KanguraBorderStrip />
     </header>
   );
 };
