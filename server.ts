@@ -5312,8 +5312,11 @@ app.delete('/api/mailbox/message/:uid', requireAdminOrSubAdmin('manageContactMes
 // =========================================================================
 async function startServer() {
   const hasDist = fs.existsSync(path.resolve(process.cwd(), 'dist', 'index.html'));
-  const isCloudRunProd = Boolean(process.env.K_SERVICE) && hasDist;
-  let useViteDev = process.env.NODE_ENV !== 'production' && !isCloudRunProd;
+  const kService = String(process.env.K_SERVICE || '').trim();
+  const isDevPreviewContainer =
+    process.env.NODE_ENV === 'development' || kService.startsWith('ais-dev-');
+  const isCloudRunProd = Boolean(kService) && !isDevPreviewContainer && hasDist;
+  let useViteDev = !isDevPreviewContainer ? process.env.NODE_ENV !== 'production' && !isCloudRunProd : true;
 
   // Explicit SEO crawler endpoints (never let SPA fallback serve HTML for robots.txt or sitemap.xml)
   app.get('/robots.txt', (_req, res) => {
@@ -5564,9 +5567,22 @@ async function startServer() {
 
   if (!useViteDev) {
     const distIndexPath = path.resolve(process.cwd(), 'dist', 'index.html');
-    const cachedDistIndexHtml = fs.existsSync(distIndexPath)
-      ? fs.readFileSync(distIndexPath, 'utf8')
-      : null;
+    let cachedDistMtimeMs = 0;
+    let cachedDistIndexHtml: string | null = null;
+
+    const getFreshDistIndexHtml = (): string | null => {
+      try {
+        if (!fs.existsSync(distIndexPath)) return null;
+        const stat = fs.statSync(distIndexPath);
+        if (!cachedDistIndexHtml || stat.mtimeMs !== cachedDistMtimeMs) {
+          cachedDistIndexHtml = fs.readFileSync(distIndexPath, 'utf8');
+          cachedDistMtimeMs = stat.mtimeMs;
+        }
+        return cachedDistIndexHtml;
+      } catch {
+        return cachedDistIndexHtml;
+      }
+    };
 
     app.use(
       express.static(path.resolve(process.cwd(), 'dist'), {
@@ -5591,10 +5607,17 @@ async function startServer() {
     );
     app.use((req, res, next) => {
       if (req.method === 'GET' && !req.path.startsWith('/api')) {
+        // Never serve index.html for missing JS/CSS/font/image asset files (prevents MIME type errors on stale chunks)
+        const reqPathLower = (req.path || '').toLowerCase();
+        if (
+          reqPathLower.startsWith('/assets/') ||
+          /\.(?:js|mjs|css|map|json|webp|png|jpe?g|gif|svg|ico|woff2?|ttf|pdf|mp4|webm)$/i.test(reqPathLower)
+        ) {
+          res.setHeader('Cache-Control', 'no-store');
+          return res.status(404).type('text/plain').send('Asset Not Found');
+        }
         res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-        const baseHtml =
-          cachedDistIndexHtml ??
-          (fs.existsSync(distIndexPath) ? fs.readFileSync(distIndexPath, 'utf8') : null);
+        const baseHtml = getFreshDistIndexHtml();
         if (baseHtml) {
           const seoHtml = applyRouteSeoToHtml(baseHtml, req.path);
           res.setHeader('Content-Type', 'text/html; charset=utf-8');

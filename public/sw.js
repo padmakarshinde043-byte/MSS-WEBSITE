@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mss-pwa-cache-v7';
+const CACHE_NAME = 'mss-pwa-cache-v8';
 const STATIC_ASSETS = [
   './mss-logo.svg',
   './mss-letterhead.svg',

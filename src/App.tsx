@@ -7,6 +7,59 @@ import { OfflineIndicator } from './components/PWAInstallButton';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useBookPageSwipe } from './hooks/useBookPageSwipe';
 
+const CHUNK_RELOAD_GUARD_KEY = 'mss_chunk_reload_at_v1';
+
+function isChunkLoadError(err: unknown): boolean {
+  const msg = String((err as Error)?.message || err || '').toLowerCase();
+  return (
+    msg.includes('failed to fetch dynamically imported module') ||
+    msg.includes('error loading dynamically imported module') ||
+    msg.includes('importing a module script failed') ||
+    msg.includes('chunkloaderror') ||
+    msg.includes('loading chunk')
+  );
+}
+
+async function recoverFromStaleChunk(): Promise<void> {
+  if (typeof window === 'undefined') return;
+  try {
+    const lastReloadRaw = sessionStorage.getItem(CHUNK_RELOAD_GUARD_KEY);
+    const lastReloadAt = lastReloadRaw ? Number(lastReloadRaw) : 0;
+    if (Number.isFinite(lastReloadAt) && Date.now() - lastReloadAt < 15000) {
+      return;
+    }
+    sessionStorage.setItem(CHUNK_RELOAD_GUARD_KEY, String(Date.now()));
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.allSettled(keys.map((k) => caches.delete(k)));
+    }
+  } catch {
+    // ignore storage/cache errors
+  }
+  window.location.reload();
+}
+
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  importer: () => Promise<{ default: T }>
+): React.LazyExoticComponent<T> {
+  return lazy(async () => {
+    try {
+      return await importer();
+    } catch (firstErr) {
+      if (isChunkLoadError(firstErr)) {
+        try {
+          await new Promise((r) => setTimeout(r, 250));
+          return await importer();
+        } catch (secondErr) {
+          await recoverFromStaleChunk();
+          throw secondErr;
+        }
+      }
+      throw firstErr;
+    }
+  });
+}
+
 const loadAboutTab = () => import('./components/AboutTab');
 const loadAllOfficeBearersTab = () => import('./components/AllOfficeBearersTab');
 const loadAdvisoryBoardTab = () => import('./components/AdvisoryBoardTab');
@@ -25,82 +78,100 @@ const loadPublicationsTab = () => import('./components/PublicationsTab');
 const loadGalleryTab = () => import('./components/GalleryTab');
 const loadBlogTab = () => import('./components/BlogTab');
 
-const AboutTab = lazy(() => loadAboutTab().then((m) => ({ default: m.AboutTab })));
-const AllOfficeBearersTab = lazy(() =>
+const AboutTab = lazyWithRetry(() => loadAboutTab().then((m) => ({ default: m.AboutTab })));
+const AllOfficeBearersTab = lazyWithRetry(() =>
   loadAllOfficeBearersTab().then((m) => ({ default: m.AllOfficeBearersTab }))
 );
-const AdvisoryBoardTab = lazy(() => loadAdvisoryBoardTab().then((m) => ({ default: m.AdvisoryBoardTab })));
-const MembershipTab = lazy(() => loadMembershipTab().then((m) => ({ default: m.MembershipTab })));
-const ContactTab = lazy(() => loadContactTab().then((m) => ({ default: m.ContactTab })));
-const AdminTab = lazy(() => loadAdminTab().then((m) => ({ default: m.AdminTab })));
-const PrivacyPolicyTab = lazy(() => loadPrivacyPolicyTab().then((m) => ({ default: m.PrivacyPolicyTab })));
-const CenterUpdatePage = lazy(() => loadCenterUpdatePage().then((m) => ({ default: m.CenterUpdatePage })));
-const FounderProfileTab = lazy(() => loadFounderProfileTab().then((m) => ({ default: m.FounderProfileTab })));
-const PublicAppointmentLetterPage = lazy(() =>
+const AdvisoryBoardTab = lazyWithRetry(() =>
+  loadAdvisoryBoardTab().then((m) => ({ default: m.AdvisoryBoardTab }))
+);
+const MembershipTab = lazyWithRetry(() =>
+  loadMembershipTab().then((m) => ({ default: m.MembershipTab }))
+);
+const ContactTab = lazyWithRetry(() => loadContactTab().then((m) => ({ default: m.ContactTab })));
+const AdminTab = lazyWithRetry(() => loadAdminTab().then((m) => ({ default: m.AdminTab })));
+const PrivacyPolicyTab = lazyWithRetry(() =>
+  loadPrivacyPolicyTab().then((m) => ({ default: m.PrivacyPolicyTab }))
+);
+const CenterUpdatePage = lazyWithRetry(() =>
+  loadCenterUpdatePage().then((m) => ({ default: m.CenterUpdatePage }))
+);
+const FounderProfileTab = lazyWithRetry(() =>
+  loadFounderProfileTab().then((m) => ({ default: m.FounderProfileTab }))
+);
+const PublicAppointmentLetterPage = lazyWithRetry(() =>
   loadPublicAppointmentLetterPage().then((m) => ({ default: m.PublicAppointmentLetterPage }))
 );
-const IdeologyShivdharmaTab = lazy(() =>
+const IdeologyShivdharmaTab = lazyWithRetry(() =>
   loadIdeologyShivdharmaTab().then((m) => ({ default: m.IdeologyShivdharmaTab }))
 );
-const Wings33Tab = lazy(() => loadWings33Tab().then((m) => ({ default: m.Wings33Tab })));
-const InitiativesTab = lazy(() => loadInitiativesTab().then((m) => ({ default: m.InitiativesTab })));
-const PublicationsTab = lazy(() => loadPublicationsTab().then((m) => ({ default: m.PublicationsTab })));
-const GalleryTab = lazy(() => loadGalleryTab().then((m) => ({ default: m.GalleryTab })));
-const BlogTab = lazy(() => loadBlogTab().then((m) => ({ default: m.BlogTab })));
+const Wings33Tab = lazyWithRetry(() => loadWings33Tab().then((m) => ({ default: m.Wings33Tab })));
+const InitiativesTab = lazyWithRetry(() =>
+  loadInitiativesTab().then((m) => ({ default: m.InitiativesTab }))
+);
+const PublicationsTab = lazyWithRetry(() =>
+  loadPublicationsTab().then((m) => ({ default: m.PublicationsTab }))
+);
+const GalleryTab = lazyWithRetry(() => loadGalleryTab().then((m) => ({ default: m.GalleryTab })));
+const BlogTab = lazyWithRetry(() => loadBlogTab().then((m) => ({ default: m.BlogTab })));
+
+const safePrefetch = (loader: () => Promise<unknown>) => {
+  loader().catch(() => {});
+};
 
 const prefetchTabChunk = (tabId: string) => {
   switch (tabId) {
     case 'about':
     case 'objectives':
-      loadAboutTab();
+      safePrefetch(loadAboutTab);
       break;
     case 'office_bearers':
     case 'leadership':
     case 'division_leadership':
     case 'district_leadership':
     case 'appointments':
-      loadAllOfficeBearersTab();
+      safePrefetch(loadAllOfficeBearersTab);
       break;
     case 'ideology_shivdharma':
-      loadIdeologyShivdharmaTab();
+      safePrefetch(loadIdeologyShivdharmaTab);
       break;
     case 'wings_33':
     case 'sambhaji_brigade':
     case 'women_leadership':
-      loadWings33Tab();
+      safePrefetch(loadWings33Tab);
       break;
     case 'initiatives':
-      loadInitiativesTab();
+      safePrefetch(loadInitiativesTab);
       break;
     case 'publications':
-      loadPublicationsTab();
+      safePrefetch(loadPublicationsTab);
       break;
     case 'gallery':
     case 'news':
-      loadGalleryTab();
-      loadNewsTab();
+      safePrefetch(loadGalleryTab);
+      safePrefetch(loadNewsTab);
       break;
     case 'blog':
-      loadBlogTab();
+      safePrefetch(loadBlogTab);
       break;
     case 'advisory':
-      loadAdvisoryBoardTab();
+      safePrefetch(loadAdvisoryBoardTab);
       break;
     case 'membership':
-      loadMembershipTab();
+      safePrefetch(loadMembershipTab);
       fetchApprovedMembersCached(false).catch(() => {});
       break;
     case 'contact':
-      loadContactTab();
+      safePrefetch(loadContactTab);
       break;
     case 'privacy':
-      loadPrivacyPolicyTab();
+      safePrefetch(loadPrivacyPolicyTab);
       break;
     case 'founder_profile':
-      loadFounderProfileTab();
+      safePrefetch(loadFounderProfileTab);
       break;
     case 'admin':
-      loadAdminTab();
+      safePrefetch(loadAdminTab);
       break;
     default:
       break;

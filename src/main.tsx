@@ -26,6 +26,22 @@ class AppErrorBoundary extends React.Component<
 
   componentDidCatch(error: Error) {
     console.error('Maratha Seva Sangh app render error:', error);
+    const msg = String(error?.message || '').toLowerCase();
+    if (
+      msg.includes('failed to fetch dynamically imported module') ||
+      msg.includes('error loading dynamically imported module') ||
+      msg.includes('importing a module script failed')
+    ) {
+      try {
+        const last = Number(sessionStorage.getItem('mss_eb_chunk_reload') || 0);
+        if (!Number.isFinite(last) || Date.now() - last > 15000) {
+          sessionStorage.setItem('mss_eb_chunk_reload', String(Date.now()));
+          this.handleRecover();
+        }
+      } catch {
+        // fallback to manual button
+      }
+    }
   }
 
   handleRecover = async () => {

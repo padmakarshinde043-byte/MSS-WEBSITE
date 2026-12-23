@@ -3,16 +3,12 @@ import {
   UserCheck, ShieldCheck, CheckCircle2, AlertCircle, Phone, Download, Search,
   Upload, Image as ImageIcon, Check, ExternalLink, Mail, CreditCard, Crop, Award
 } from 'lucide-react';
-import { resolvePublicUrl } from '../utils/publicUrl';
 import {
   ORG_DETAILS,
   MAHARASHTRA_DISTRICTS,
   MembershipApplication,
   Leader,
   DEFAULT_AUTHORITATIVE_LEADERS,
-  OFFICIAL_CADRES,
-  TEACHER_PROFESSIONAL_QUALIFICATIONS,
-  MARATHA_SEVA_SANGH_34_CELLS,
   normalizeOfficialCadre,
 } from '../data/mahasanghData';
 import { toEnglishDigits } from '../utils/formatters';
@@ -48,6 +44,23 @@ import {
 } from '../utils/memberChangeRequestLogic';
 import { PassportPhotoCropperModal } from './PassportPhotoCropperModal';
 import { MemberChangeRequestModal } from './MemberChangeRequestModal';
+import { SignaturePadInput } from './SignaturePadInput';
+
+const OCCUPATION_TYPE_OPTIONS = [
+  'शासकीय / निमशासकीय सेवारत',
+  'सेवानिवृत्त अधिकारी / कर्मचारी',
+  'शिक्षक / प्राध्यापक / शिक्षणतज्ज्ञ',
+  'खाजगी नोकरी / कॉर्पोरेट क्षेत्र',
+  'उद्योग / व्यापार / व्यवसाय',
+  'शेती / कृषी क्षेत्र',
+  'विधी / वकील / न्यायदान सेवा',
+  'वैद्यकीय / आरोग्य सेवा',
+  'अभियांत्रिकी / विज्ञान व तंत्रज्ञान',
+  'पत्रकारिता / साहित्य / कला व क्रीडा',
+  'सहकार / बँकिंग व अर्थक्षेत्र',
+  'विद्यार्थी / स्पर्धा परीक्षा अभ्यासक',
+  'गृहिणी / सामाजिक कार्य व इतर',
+] as const;
 
 interface MembershipTabProps {
   onAddApplication: (
@@ -71,24 +84,35 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
   onPurgeLocalContact,
   initialTrackQuery,
 }) => {
-  // Form fields
+  // Form fields (आजीवन सभासद नोंदणी)
   const [salutation, setSalutation] = useState('श्री');
   const [fullName, setFullName] = useState('');
+  const [gender, setGender] = useState<'पुरुष' | 'स्त्री' | 'इतर' | ''>('पुरुष');
+  const [birthDate, setBirthDate] = useState('');
   const [phone, setPhone] = useState('');
+  const [alternatePhone, setAlternatePhone] = useState('');
   const [email, setEmail] = useState('');
   const [address, setAddress] = useState('');
   const [district, setDistrict] = useState('');
   const [taluka, setTaluka] = useState('');
   const [centerName, setCenterName] = useState('');
+  const [occupationType, setOccupationType] = useState('');
+  const [serviceDesignation, setServiceDesignation] = useState('');
+  const [retirementDate, setRetirementDate] = useState('');
   const [familyMembers, setFamilyMembers] = useState('');
-  const [hobby, setHobby] = useState('');
-  const [education, setEducation] = useState('');
-  const [professionalQualification, setProfessionalQualification] = useState('');
-  const [professional, setProfessional] = useState('');
-  const [preferredWing, setPreferredWing] = useState('');
-  const [customProfessional, setCustomProfessional] = useState('');
-  
-  // Passport photo (<200KB base64) with interactive cropper & live ID card preview
+  const [familyDetails, setFamilyDetails] = useState('');
+  const [applicationDate, setApplicationDate] = useState(() => {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  });
+  const [applicationPlace, setApplicationPlace] = useState('');
+  const [witnessRecommender, setWitnessRecommender] = useState('');
+  const [signatureDataUrl, setSignatureDataUrl] = useState<string>('');
+
+  // Passport photo (<200KB base64) with interactive cropper (preview only, no ID card mockup)
   const [photoDataUrl, setPhotoDataUrl] = useState<string>('');
   const [photoSizeKb, setPhotoSizeKb] = useState<number>(0);
   const [photoError, setPhotoError] = useState<string>('');
@@ -96,13 +120,6 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
   const [rawCropPhotoSrc, setRawCropPhotoSrc] = useState<string>('');
   const [showPhotoCropModal, setShowPhotoCropModal] = useState<boolean>(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  // Question: आपण सध्या संघटनेचे पदाधिकारी आहात काय?
-  const [isOfficial, setIsOfficial] = useState<boolean>(false);
-  const [officialDistrict, setOfficialDistrict] = useState<string>('');
-  const [officialPost, setOfficialPost] = useState<string>('');
-  const [officialTaluka, setOfficialTaluka] = useState<string>('');
-  const [selectedOfficialId, setSelectedOfficialId] = useState<string>('');
 
   // Loaded officials & state/district leaders for automatic matching & Official ID card
   const [allOfficials, setAllOfficials] = useState<OfficialMember[]>([]);
@@ -421,44 +438,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialTrackQuery]);
 
-  // Officials belonging to selected officialDistrict
-  const matchingDistrictOfficials = useMemo(() => {
-    if (!officialDistrict) return [];
-    return allOfficials.filter((o) => {
-      if (o.district === officialDistrict) return true;
-      if (
-        (officialDistrict === 'अहिल्यानगर' && o.district === 'अहमदनगर') ||
-        (officialDistrict === 'अहमदनगर' && o.district === 'अहिल्यानगर')
-      ) {
-        return true;
-      }
-      return false;
-    });
-  }, [allOfficials, officialDistrict]);
-
-  // Standard Post options
-  const OFFICIAL_POST_OPTIONS = [
-    'जिल्हाध्यक्ष',
-    'जिल्हा कार्याध्यक्ष',
-    'जिल्हा सरचिटणीस',
-    'जिल्हा उपाध्यक्ष',
-    'जिल्हा सहचिटणीस',
-    'जिल्हा प्रसिद्धीप्रमुख',
-    'जिल्हा कोषाध्यक्ष',
-    'जिल्हा सल्लागार',
-    'जिल्हा संघटक',
-    'तालुका अध्यक्ष',
-    'तालुका सरचिटणीस',
-    'तालुका उपाध्यक्ष',
-    'तालुका प्रतिनिधी',
-    'राज्य कार्यकारिणी सदस्य',
-    'विभागीय समन्वयक'
-  ];
-
-  // Helper to detect any English alphabets in text inputs
-  const hasEnglishLetters = (val: string): boolean => {
-    return /[a-zA-Z]/.test(val || '');
-  };
+  // Keep officials & leaders loaded for automatic official ID card resolution during status check
 
   // Handle Photo selection: open interactive passport cropper locked to exact ID card aspect ratio
   const handlePhotoSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -509,80 +489,86 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
     }
   };
 
-  // When an official is selected from the dropdown, auto-fill details
-  const handleSelectOfficialFromList = (officialId: string) => {
-    setSelectedOfficialId(officialId);
-    if (!officialId) return;
-
-    const matched = matchingDistrictOfficials.find((m) => m.id === officialId);
-    if (matched) {
-      if (matched.salutation) setSalutation(matched.salutation.replace('.', ''));
-      const combinedName = [matched.firstName, matched.middleName, matched.lastName].filter(Boolean).join(' ');
-      setFullName(combinedName);
-      if (matched.mobile) setPhone(matched.mobile);
-      const normalizedCadre = normalizeOfficialCadre(matched.currentCadre);
-      if (
-        normalizedCadre &&
-        (OFFICIAL_CADRES as readonly string[]).includes(normalizedCadre)
-      ) {
-        setProfessional(normalizedCadre);
-      } else {
-        setProfessional('');
-      }
-      if (matched.appointedPost) setOfficialPost(matched.appointedPost);
-      if (matched.taluka) {
-        setOfficialTaluka(matched.taluka);
-        setTaluka(matched.taluka);
-      }
-      if (matched.district) {
-        setDistrict(matched.district);
-        setOfficialDistrict(matched.district);
-      }
-      if (matched.workingPlace) {
-        setAddress(matched.workingPlace);
-      }
-    }
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmittingForm) return;
     setFormAlert('');
     setExistingPendingMatch(null);
 
-    if (!salutation || !fullName.trim() || !phone.trim() || !email.trim() || !address.trim() || !education.trim() || !professionalQualification.trim() || !professional.trim() || !district || !taluka || (taluka && !centerName.trim())) {
-      setFormAlert('कृपया सर्व आवश्यक (*) माहिती (ई-मेल, जिल्हा, तालुका व कार्यक्षेत्र / गावाच्या नावासह) अचूकपणे निवडा व भरा.');
-      window.scrollTo({ top: 380, behavior: 'smooth' });
+    if (
+      !salutation ||
+      !fullName.trim() ||
+      !gender ||
+      !birthDate ||
+      !phone.trim() ||
+      !email.trim() ||
+      !address.trim() ||
+      !district ||
+      !taluka ||
+      !occupationType.trim() ||
+      !applicationDate ||
+      !applicationPlace.trim()
+    ) {
+      setFormAlert('कृपया सर्व आवश्यक (*) माहिती (संपूर्ण नाव, लिंग, जन्मदिनांक, मोबाईल नं, ईमेल, संपूर्ण पत्ता, जिल्हा, तालुका, व्यवसाय प्रकार, दिनांक व ठिकाण) अचूकपणे भरा.');
+      formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
 
     const marathiRegex = /[\u0900-\u097F]/;
-    if (!marathiRegex.test(fullName.trim()) || !marathiRegex.test(centerName.trim())) {
-      setFormAlert('कृपया आपले नाव आणि कार्यक्षेत्राचे नाव मराठीतच भरा (कृपया मराठी देवनागरी लिपीचा वापर करा).');
-      window.scrollTo({ top: 380, behavior: 'smooth' });
+    if (!marathiRegex.test(fullName.trim())) {
+      setFormAlert('कृपया सभासदाचे संपूर्ण नाव मराठी देवनागरी लिपीमध्ये भरा.');
+      formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
 
     const cleanPhone = toEnglishDigits(phone.trim()).replace(/\D/g, '').slice(-10);
-    if (cleanPhone.length !== 10) {
+    if (cleanPhone.length !== 10 || !/^[6-9]\d{9}$/.test(cleanPhone)) {
       setFormAlert('कृपया 10 अंकी वैध मोबाईल नंबर प्रविष्ट करा.');
-      window.scrollTo({ top: 380, behavior: 'smooth' });
+      formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    const cleanAltPhone = alternatePhone.trim()
+      ? toEnglishDigits(alternatePhone.trim()).replace(/\D/g, '').slice(-10)
+      : '';
+    if (alternatePhone.trim() && (cleanAltPhone.length !== 10 || !/^[6-9]\d{9}$/.test(cleanAltPhone))) {
+      setFormAlert('पर्यायी मोबाईल नंबर 10 अंकी वैध असावा किंवा रिकामा ठेवा.');
+      formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
 
     const normalizedName = fullName.trim().replace(/\s+/g, ' ');
-    const normalizedNameLower = normalizedName.toLowerCase();
     const userEnteredEmail = email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userEnteredEmail) || /^\d{10}@marathasevasangh\.in$/i.test(userEnteredEmail)) {
       setFormAlert('कृपया वैध ई-मेल पत्ता (Email) प्रविष्ट करा — आपले सदस्यत्व मंजूर झाल्यावर अभिनंदन व सदस्य क्रमांक या ई-मेलवर पाठवला जाईल.');
-      window.scrollTo({ top: 380, behavior: 'smooth' });
+      formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     const cleanEmail = userEnteredEmail;
 
+    if (!declarationAccepted) {
+      setFormAlert('कृपया "भाग 1 : आदर्श आचारसंहिता व भाग 2 : हमीपत्र" स्वीकारण्यासाठी चौकटीवर (Checkbox) टिक करा.');
+      return;
+    }
+
+    if (isUploadingPhoto) {
+      setFormAlert('फोटो अपलोड होत आहे, कृपया 2 सेकंद थांबा आणि पुन्हा सबमिट करा.');
+      return;
+    }
+
+    if (!photoDataUrl) {
+      setFormAlert('कृपया खालील भागात आपला पासपोर्ट आकाराचा फोटो निवडा व क्रॉप करा.');
+      return;
+    }
+
+    if (!signatureDataUrl) {
+      setFormAlert('कृपया खालील भागात सभासदाची स्वाक्षरी काढा किंवा स्वाक्षरीचा फोटो अपलोड करा.');
+      return;
+    }
+
     setIsSubmittingForm(true);
     try {
-      // 1. Verify against live Firestore server first (absolute source of truth; ignores stale local cache & deleted/rejected docs)
+      // Verify against live server first to prevent duplicate active applications
       const remoteResult = await findExistingApplicationInFirestore({
         phone: cleanPhone,
         email: userEnteredEmail,
@@ -594,11 +580,9 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
 
       if (!matchedApp) {
         if (remoteResult.verifiedFromServer) {
-          // Live Firestore confirmed zero active records -> self-heal any stale local cache/state for this contact
           purgeStaleApplicationFromCachesByContact({ phone: cleanPhone, email: userEnteredEmail });
           onPurgeLocalContact?.({ phone: cleanPhone, email: userEnteredEmail });
         } else {
-          // Offline / network fallback only: check active local records without blocking on rejected/name-only
           const localMatch = pickActiveDuplicateMatch(applications, {
             phone: cleanPhone,
             email: userEnteredEmail,
@@ -622,10 +606,9 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           setFormAlert(
             `${matchLabel} वापरून आपला फॉर्म यापूर्वीच भरलेला असून सदस्यत्व मंजूर आहे (सदस्य क्र.: ${matchedApp.memberNumber || ''}). नवीन फॉर्म भरण्याची आवश्यकता नाही — आपण वरील 'अर्जाची स्थिती तपासा' मधून आपले आय-कार्ड डाऊनलोड करू शकता.`
           );
-          window.scrollTo({ top: 380, behavior: 'smooth' });
+          formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
         } else {
-          // Pending application already exists: block duplicate creation and let user pay for existing app
           setExistingPendingMatch({ app: matchedApp, matchedBy });
           setFormAlert(
             `${matchLabel} वापरून आपला फॉर्म यापूर्वीच भरलेला आहे (अर्ज संदर्भ क्र.: ${matchedApp.applicationNumber}, नाव: ${matchedApp.fullName}), परंतु ₹5,000 पेमेंट अद्याप पूर्ण झालेले नाही. कृपया नवीन फॉर्म न भरता या अर्जाचे पेमेंट पूर्ण करा.`
@@ -636,53 +619,45 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
         }
       }
 
-      if (isUploadingPhoto) {
-        setFormAlert('फोटो अपलोड होत आहे, कृपया 2 सेकंद थांबा आणि पुन्हा सबमिट करा.');
-        window.scrollTo({ top: 420, behavior: 'smooth' });
-        return;
-      }
-
-      if (!photoDataUrl) {
-        setFormAlert('कृपया आपला पासपोर्ट आकाराचा फोटो निवडा.');
-        window.scrollTo({ top: 420, behavior: 'smooth' });
-        return;
-      }
-
-      if (!declarationAccepted) {
-        setFormAlert('कृपया खालील "सदस्यत्व स्वयंघोषणापत्र" या चौकटीवर (Checkbox) टिक करा.');
-        return;
-      }
-
       const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+      const resolvedGender = gender || deriveGenderFromSalutation(salutation);
+      const resolvedCenter = centerName.trim() || applicationPlace.trim();
+      const resolvedDesignation = serviceDesignation.trim() || occupationType.trim() || 'मराठा सेवा संघ सदस्य';
+
       const newApp: MembershipApplication = {
         id: `app-${Date.now()}`,
         applicationNumber: `MS-2026-${randomSuffix}`,
         salutation,
-        gender: deriveGenderFromSalutation(salutation),
+        gender: resolvedGender,
         fullName: normalizedName,
+        birthDate,
         phone: cleanPhone,
+        alternatePhone: cleanAltPhone || undefined,
         email: cleanEmail,
         address: address.trim(),
-        district: district,
-        taluka: taluka,
-        centerName: centerName.trim(),
+        district,
+        taluka,
+        centerName: resolvedCenter,
         familyMembers: toEnglishDigits(familyMembers.trim()),
-        hobby: hobby.trim(),
-        education,
-        professionalQualification,
-        professional: normalizeOfficialCadre(professional),
-        preferredWing: preferredWing.trim() || undefined,
+        familyDetails: familyDetails.trim() || undefined,
+        education: '',
+        professionalQualification: occupationType.trim(),
+        professional: normalizeOfficialCadre(resolvedDesignation),
+        occupationType: occupationType.trim(),
+        serviceDesignation: serviceDesignation.trim() || undefined,
+        retirementDate: retirementDate || undefined,
+        applicationDate,
+        applicationPlace: applicationPlace.trim(),
+        witnessRecommender: witnessRecommender.trim() || undefined,
+        signature: signatureDataUrl,
         status: 'pending',
         createdAt: new Date().toISOString(),
         photo: photoDataUrl,
-        isOfficial,
-        officialPost: isOfficial ? officialPost : undefined,
-        officialDistrict: isOfficial ? officialDistrict : undefined,
-        officialTaluka: isOfficial ? officialTaluka : undefined,
+        isOfficial: false,
         paymentConfirmed: false,
       };
 
-      // Await Firestore save BEFORE opening Razorpay payment modal so record is guaranteed saved
+      // Await save BEFORE opening Razorpay payment modal so record is guaranteed saved
       await onAddApplication(newApp);
       setPendingApp(newApp);
       setShowPaymentModal(true);
@@ -797,28 +772,29 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
     }
 
     // Reset Form
+    setSalutation('श्री');
     setFullName('');
+    setGender('पुरुष');
+    setBirthDate('');
     setPhone('');
+    setAlternatePhone('');
     setEmail('');
     setAddress('');
     setDistrict('');
     setTaluka('');
     setCenterName('');
+    setOccupationType('');
+    setServiceDesignation('');
+    setRetirementDate('');
     setFamilyMembers('');
-    setHobby('');
-    setEducation('');
-    setProfessionalQualification('');
-    setProfessional('');
-    setPreferredWing('');
+    setFamilyDetails('');
+    setApplicationPlace('');
+    setWitnessRecommender('');
+    setSignatureDataUrl('');
     setPhotoDataUrl('');
     setRawCropPhotoSrc('');
     setShowPhotoCropModal(false);
     setPhotoSizeKb(0);
-    setIsOfficial(false);
-    setOfficialDistrict('');
-    setOfficialPost('');
-    setOfficialTaluka('');
-    setSelectedOfficialId('');
     setDeclarationAccepted(false);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
@@ -1421,229 +1397,616 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
           </div>
         </section>
 
-        {/* 3. नवीन सदस्यत्व नोंदणी अर्ज Header */}
-        <div ref={formSectionRef} className="mss-sapphire-showcase border-b-2 border-[#EA580C] rounded-2xl p-3.5 sm:p-5 mb-3 sm:mb-5 shadow-sm">
-          <h2 className="font-serifDevanagari text-lg sm:text-2xl font-bold text-[#1E293B]">
-            नवीन आजीवन सदस्यत्व नोंदणी अर्ज
+        {/* 4. मराठा सेवा संघ — आजीवन सभासद नोंदणी फॉर्म */}
+        <div
+          ref={formSectionRef}
+          className="scroll-mt-24 mss-sapphire-showcase border-b-2 border-[#EA580C] rounded-2xl p-4 sm:p-6 mb-3.5 sm:mb-5 shadow-sm text-center sm:text-left"
+        >
+          <span className="text-xs sm:text-sm font-bold text-[#C2410C] tracking-wide block">
+            मराठा सेवा संघ महाराष्ट्र राज्य
+          </span>
+          <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#1E293B] mt-0.5">
+            आजीवन सभासद नोंदणी
           </h2>
-          <p className="text-sm sm:text-base text-[#334155] mt-1 leading-relaxed">
-            मराठा सेवा संघ महाराष्ट्र राज्यचे अधिकृत आजीवन सभासदत्व मिळवण्यासाठी खालील सर्व आवश्यक माहिती अचूक भरा.
+          <p className="text-sm sm:text-[15px] text-[#334155] mt-1 leading-relaxed">
+            कृपया खालील सर्व वैयक्तिक, पत्ता, व्यवसाय व कौटुंबिक माहिती अचूक भरा आणि आदर्श आचारसंहिता व हमीपत्र वाचून सर्वात शेवटी फोटो व स्वाक्षरी जोडा.
           </p>
         </div>
 
         {/* Main Application Form */}
-        <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
           {formAlert && (
-            <div className="p-2.5 sm:p-3.5 mss-glossy-amber border border-[#F4DFB4] text-[#C2410C] text-sm rounded-xl flex items-center gap-2 font-medium">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+            <div className="p-3 sm:p-4 mss-glossy-amber border border-[#F4DFB4] text-[#C2410C] text-sm sm:text-[15px] rounded-xl flex items-start gap-2 font-semibold">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{formAlert}</span>
             </div>
           )}
 
-          {/* Section 1: Personal Details & Passport Photo Upload with Live Preview */}
-          <div className="mss-glossy-card rounded-2xl border border-[#E2E8F0] p-3 sm:p-6 space-y-3 sm:space-y-4">
-            <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#1E293B] pb-2 border-b border-[#E2E8F0]">
-              1. वैयक्तिक माहिती व पासपोर्ट फोटो
+          {/* 1. वैयक्तिक माहिती */}
+          <div className="mss-glossy-card rounded-2xl border border-[#E2E8F0] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
+            <h2 className="font-serifDevanagari text-lg sm:text-xl font-extrabold text-[#1E293B] pb-2 border-b border-[#E2E8F0]">
+              वैयक्तिक माहिती
             </h2>
 
-            {/* Marathi Language Notice */}
-            <div className="mss-glossy-blue border border-[#E2E8F0] px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl text-sm sm:text-base text-[#1E293B] leading-relaxed">
-              <strong>सूचना:</strong> अर्जातील वैयक्तिक माहिती (नाव, पत्ता, कार्यक्षेत्र / गाव व छंद) <strong>फक्त मराठी भाषेतच</strong> भरावी.
+            <div className="mss-glossy-blue border border-[#E2E8F0] px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs sm:text-sm text-[#1E293B]">
+              <strong>सूचना:</strong> सभासदाचे संपूर्ण नाव व पत्ता <strong>मराठी देवनागरी लिपीत</strong> भरावा.
             </div>
 
-            {/* Passport Photo Upload, Interactive Crop & Live Sample ID Card Preview Section */}
-            <div className="mss-glossy-blue border border-[#E2E8F0] rounded-2xl p-3 sm:p-5 space-y-3 sm:space-y-4">
-              <div>
-                <label className="font-bold text-[#1E293B] block mb-0.5 sm:mb-1 text-sm sm:text-base">
-                  पासपोर्ट फोटो अपलोड व सेट करा <span className="text-[#C2410C]">*</span>
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 text-sm sm:text-base">
+              <div className="sm:col-span-3">
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  पद / आदरार्थी <span className="text-[#C2410C]">*</span>
                 </label>
-                <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
-                  फोटो निवडताच स्क्रीनवर क्रॉप चौकट उघडेल. चेहरा मध्यभागी सेट करून पक्का करा; खालील नमुना आय-कार्डवर आपला फोटो जसाच्या तसा कसा दिसेल हे लगेच पाहता येईल.
-                </p>
+                <select
+                  value={salutation}
+                  onChange={(e) => {
+                    const nextSal = e.target.value;
+                    setSalutation(nextSal);
+                    const derived = deriveGenderFromSalutation(nextSal);
+                    if (derived) setGender(derived);
+                  }}
+                  required
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
+                >
+                  <option value="श्री">श्री</option>
+                  <option value="सौ">सौ</option>
+                  <option value="श्रीमती">श्रीमती</option>
+                  <option value="कुमारी">कुमारी</option>
+                  <option value="डॉ">डॉ</option>
+                </select>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-center">
-                {/* Left: File Upload & Re-crop Controls */}
-                <div className="lg:col-span-5 space-y-2">
-                  <div
-                    onClick={() => fileInputRef.current?.click()}
-                    className="border-2 border-dashed border-[#E2E8F0] hover:border-[#1E40AF] bg-white rounded-xl p-3 sm:p-4 text-center cursor-pointer transition-colors"
-                  >
-                    <Upload className="w-6 h-6 sm:w-7 sm:h-7 text-[#1E40AF] mx-auto mb-1" />
-                    <p className="text-sm font-bold text-[#1E293B]">
-                      {photoDataUrl ? 'दुसरा फोटो निवडण्यासाठी क्लिक करा' : 'फोटो निवडण्यासाठी येथे क्लिक करा'}
-                    </p>
-                    <p className="text-xs text-[#64748B] mt-0.5">
-                      JPG / PNG · निवडल्यावर चेहरा क्रॉप करता येईल
-                    </p>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/*"
-                      onChange={handlePhotoSelect}
-                      className="hidden"
-                    />
-                  </div>
+              <div className="sm:col-span-9">
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  सभासदाचे संपूर्ण नाव <span className="text-[#C2410C]">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="उदा. राजेशराव विनायकराव देशमुख"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl text-[#1E293B] focus:outline-none transition-colors"
+                />
+              </div>
 
-                  {photoDataUrl && (
-                    <div className="flex flex-wrap items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (!rawCropPhotoSrc) setRawCropPhotoSrc(photoDataUrl);
-                          setShowPhotoCropModal(true);
+              <div className="sm:col-span-6">
+                <label className="font-bold text-[#1E293B] block mb-1.5">
+                  लिंग <span className="text-[#C2410C]">*</span>
+                </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {(['पुरुष', 'स्त्री', 'इतर'] as const).map((option) => (
+                    <label
+                      key={option}
+                      className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border text-sm font-bold cursor-pointer transition-colors ${
+                        gender === option
+                          ? 'bg-[#FFF7ED] border-[#EA580C] text-[#C2410C]'
+                          : 'bg-white border-[#E2E8F0] text-[#334155] hover:bg-[#F8FAFC]'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="member-gender"
+                        value={option}
+                        checked={gender === option}
+                        onChange={() => {
+                          setGender(option);
+                          if (option === 'पुरुष' && (salutation === 'सौ' || salutation === 'श्रीमती' || salutation === 'कुमारी')) {
+                            setSalutation('श्री');
+                          } else if (option === 'स्त्री' && salutation === 'श्री') {
+                            setSalutation('सौ');
+                          }
                         }}
-                        className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl mss-btn-royal-blue text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        <Crop className="w-3.5 h-3.5 text-[#FBBF24]" />
-                        <span>फोटो पुन्हा अ‍ॅडजस्ट करा</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className="min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#FFF7ED] border border-[#E2E8F0] text-[#1E293B] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
-                      >
-                        <Upload className="w-3.5 h-3.5 text-[#1E40AF]" />
-                        <span>बदला</span>
-                      </button>
-                    </div>
-                  )}
-
-                  {isUploadingPhoto && (
-                    <p className="text-xs sm:text-sm text-[#1E293B] font-semibold">
-                      फोटो प्रक्रिया सुरू आहे...
-                    </p>
-                  )}
-                  {photoError && (
-                    <p className="text-xs sm:text-sm text-[#C2410C] font-semibold">
-                      {photoError}
-                    </p>
-                  )}
-                  {photoSizeKb > 0 && !photoError && !isUploadingPhoto && (
-                    <p className="text-xs sm:text-sm text-[#10945D] font-semibold flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" />
-                      फोटो सेट झाला (आकार: {photoSizeKb} KB)
-                    </p>
-                  )}
-                </div>
-
-                {/* Right: Live Mini Sample ID Card Preview (Matches Real PDF Layout & Photo Ratio) */}
-                <div className="lg:col-span-7 flex flex-col items-center">
-                  <div className="w-full max-w-[390px] rounded-xl overflow-hidden shadow-md border border-slate-300 bg-white select-none">
-                    {/* Top Navy Header */}
-                    <div className="bg-gradient-to-r from-[#09244f] via-[#133875] to-[#0b2559] px-2.5 py-2 border-b-[2.5px] border-[#d4af37] flex items-center gap-2">
-                      <img
-                        src={resolvePublicUrl('/mss-logo.svg')}
-                        alt="मराठा सेवा संघ मानचिन्ह"
-                        className="w-9 h-9 rounded-lg border-2 border-[#eab308] bg-[#F8D200] object-contain shrink-0"
+                        className="accent-[#EA580C] cursor-pointer"
                       />
-                      <div className="flex-1 text-center leading-tight pr-2">
-                        <div className="text-[9px] font-bold text-amber-300">बहुजन हिताय · बहुजन सुखाय</div>
-                        <div className="font-serifDevanagari text-[13px] sm:text-sm font-black text-white">
-                          मराठा सेवा संघ महाराष्ट्र राज्य
-                        </div>
-                        <div className="text-[8px] text-slate-200 font-semibold">
-                          नोंदणी क्र. महाराष्ट्र - 3038 - अकोला | एफ-2238
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Card Body */}
-                    <div className="p-2.5 sm:p-3 bg-gradient-to-b from-white to-slate-50/70">
-                      <div className="flex items-start justify-between gap-2 mb-1.5">
-                        <div className="flex-1 text-center pl-14">
-                          <span className="font-serifDevanagari text-[11px] sm:text-xs font-extrabold text-slate-800">
-                            आजीवन सदस्य
-                          </span>
-                        </div>
-                        <div className="text-right leading-none shrink-0">
-                          <span className="block text-[8px] font-bold text-slate-600">सदस्य क्र:</span>
-                          <span className="block text-[9px] font-mono font-black text-[#091e42]">
-                            MSS/2026/XXXX
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2.5 sm:gap-3">
-                        {/* Exact ID Card Golden-Bordered Passport Photo Ratio (154:189 ≈ 360:440) */}
-                        <div
-                          onClick={() => {
-                            if (photoDataUrl) {
-                              if (!rawCropPhotoSrc) setRawCropPhotoSrc(photoDataUrl);
-                              setShowPhotoCropModal(true);
-                            } else {
-                              fileInputRef.current?.click();
-                            }
-                          }}
-                          title={photoDataUrl ? 'फोटो पुन्हा अ‍ॅडजस्ट करा' : 'फोटो अपलोड करा'}
-                          className="w-[74px] sm:w-[82px] aspect-[360/440] rounded-lg border-[2.5px] border-[#d4af37] bg-slate-100 overflow-hidden shrink-0 flex items-center justify-center shadow-xs cursor-pointer relative group"
-                        >
-                          {photoDataUrl ? (
-                            <img
-                              src={photoDataUrl}
-                              alt="आय-कार्ड फोटो पूर्वावलोकन"
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <div className="text-center p-1 text-slate-400">
-                              <ImageIcon className="w-5 h-5 mx-auto mb-0.5 opacity-60" />
-                              <span className="text-[9px] block leading-tight font-bold">
-                                आपला फोटो
-                              </span>
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Live Member Details */}
-                        <div className="flex-1 min-w-0 space-y-0.5 text-[10px] sm:text-[11px] leading-snug">
-                          <div className="font-serifDevanagari font-black text-[#b91c1c] text-xs sm:text-[13px] truncate">
-                            {fullName.trim()
-                              ? `${salutation} ${fullName.trim()}`
-                              : `${salutation} आपले संपूर्ण नाव`}
-                          </div>
-                          <div className="font-bold text-slate-800 truncate">
-                            पद / कक्ष: {professional || 'मराठा सेवा संघ सभासद'}
-                          </div>
-                          <div className="font-bold text-slate-800 truncate">
-                            कार्यक्षेत्र:{' '}
-                            {district
-                              ? taluka
-                                ? `${district} (ता. ${taluka})`
-                                : district
-                              : 'जिल्हा (ता. तालुका)'}
-                          </div>
-                          <div className="font-bold text-slate-800 truncate">
-                            मोबाईल:{' '}
-                            <span className="font-mono">
-                              {toEnglishDigits(phone).replace(/\D/g, '') || '98XXXXXXXX'}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Mini QR Placeholder */}
-                        <div className="hidden xs:flex sm:flex flex-col items-center shrink-0">
-                          <div className="w-11 h-11 rounded border border-slate-300 bg-white flex items-center justify-center text-[8px] font-mono font-bold text-slate-400">
-                            QR
-                          </div>
-                          <span className="text-[7px] font-bold text-slate-600 mt-1">
-                            शि. पुरुषोत्तमजी खेडेकर
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="mt-2 pt-1 border-t border-slate-200/80 flex items-center justify-between text-[8px] sm:text-[9px] font-extrabold">
-                        <span className="text-[#991b1b]">आजीवन डिजिटल आय-कार्ड (नमुना)</span>
-                        <span className="text-[#0b2559]">संस्थापक अध्यक्ष स्वाक्षरी</span>
-                      </div>
-                    </div>
-
-                    {/* Bottom Gold + Navy Strip */}
-                    <div className="h-2.5 bg-gradient-to-r from-[#09244f] via-[#133875] to-[#0b2559] border-t-2 border-[#d4af37]" />
-                  </div>
-                  <span className="text-[11px] sm:text-xs font-semibold text-slate-600 mt-1.5 text-center">
-                    आय-कार्डवर आपला फोटो असा दिसेल (चेहरा स्पष्ट दिसत असल्याची खात्री करा)
-                  </span>
+                      <span>{option}</span>
+                    </label>
+                  ))}
                 </div>
+              </div>
+
+              <div className="sm:col-span-6">
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  जन्मदिनांक <span className="text-[#C2410C]">*</span>
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={birthDate}
+                  onChange={(e) => setBirthDate(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
+                />
+              </div>
+
+              <div className="sm:col-span-6">
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  मोबाईल नं <span className="text-[#C2410C]">*</span>
+                </label>
+                <input
+                  type="tel"
+                  inputMode="numeric"
+                  required
+                  placeholder="10 अंकी मोबाईल क्रमांक"
+                  value={phone}
+                  onChange={(e) => {
+                    const clean = toEnglishDigits(e.target.value).replace(/\D/g, '').slice(0, 10);
+                    setPhone(clean);
+                  }}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] font-mono tabular-nums focus:outline-none focus:border-[#1E40AF]"
+                />
+              </div>
+
+              <div className="sm:col-span-6">
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  पर्यायी मोबाईल नं
+                </label>
+                <input
+                  type="tel"
+                  inputMode="numeric"
+                  placeholder="पर्यायी 10 अंकी क्रमांक (ऐच्छिक)"
+                  value={alternatePhone}
+                  onChange={(e) => {
+                    const clean = toEnglishDigits(e.target.value).replace(/\D/g, '').slice(0, 10);
+                    setAlternatePhone(clean);
+                  }}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] font-mono tabular-nums focus:outline-none focus:border-[#1E40AF]"
+                />
+              </div>
+
+              <div className="sm:col-span-12">
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  ईमेल <span className="text-[#C2410C]">*</span>
+                </label>
+                <input
+                  type="email"
+                  required
+                  placeholder="उदा. name@gmail.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
+                />
+                <p className="text-xs sm:text-sm text-[#64748B] mt-1">
+                  सदस्यत्व मंजूर झाल्यावर आपला अधिकृत आजीवन सदस्य क्रमांक या ईमेलवर पाठवला जाईल.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 2. संपुर्ण पत्ता */}
+          <div className="mss-glossy-card rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#1E40AF] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
+            <h2 className="font-serifDevanagari text-lg sm:text-xl font-extrabold text-[#1E293B] pb-2 border-b border-[#E2E8F0]">
+              संपुर्ण पत्ता
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-sm sm:text-base">
+              <div>
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  जिल्हा <span className="text-[#C2410C]">*</span>
+                </label>
+                <select
+                  value={district}
+                  onChange={(e) => {
+                    setDistrict(e.target.value);
+                    setTaluka('');
+                  }}
+                  required
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
+                >
+                  <option value="">-- जिल्हा निवडा --</option>
+                  {MAHARASHTRA_DISTRICTS.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  तालुका <span className="text-[#C2410C]">*</span>
+                </label>
+                <select
+                  value={taluka}
+                  onChange={(e) => setTaluka(e.target.value)}
+                  required
+                  disabled={!district}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#1E40AF] disabled:bg-[#F8FAFC] disabled:cursor-not-allowed font-medium text-[#1E293B]"
+                >
+                  <option value="">{district ? '-- तालुका निवडा --' : '-- आधी जिल्हा निवडा --'}</option>
+                  {availableTalukas.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  गाव / शहर / शाखा
+                </label>
+                <input
+                  type="text"
+                  placeholder="उदा. सिंदखेड राजा / अकोला"
+                  value={centerName}
+                  onChange={(e) => setCenterName(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl text-[#1E293B] focus:outline-none"
+                />
+              </div>
+
+              <div className="sm:col-span-3">
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  संपुर्ण पत्ता <span className="text-[#C2410C]">*</span>
+                </label>
+                <textarea
+                  required
+                  rows={2}
+                  placeholder="घर क्र. / कॉलनी / परिसर, गाव/शहर, पोस्ट, तालुका, जिल्हा व पिनकोड"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl text-[#1E293B] focus:outline-none transition-colors"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 3. व्यवसाय माहिती */}
+          <div className="mss-glossy-card rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#EA580C] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
+            <h2 className="font-serifDevanagari text-lg sm:text-xl font-extrabold text-[#1E293B] pb-2 border-b border-[#E2E8F0]">
+              व्यवसाय माहिती
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-sm sm:text-base">
+              <div>
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  व्यवसाय प्रकार <span className="text-[#C2410C]">*</span>
+                </label>
+                <select
+                  value={occupationType}
+                  onChange={(e) => setOccupationType(e.target.value)}
+                  required
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
+                >
+                  <option value="">-- व्यवसाय प्रकार निवडा --</option>
+                  {OCCUPATION_TYPE_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  सेवेतील पद
+                </label>
+                <input
+                  type="text"
+                  placeholder="उदा. प्राध्यापक / अभियंता / संचालक"
+                  value={serviceDesignation}
+                  onChange={(e) => setServiceDesignation(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl text-[#1E293B] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  सेवानिवृत्ती दिनांक
+                </label>
+                <input
+                  type="date"
+                  value={retirementDate}
+                  onChange={(e) => setRetirementDate(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 4. कौटुंबिक माहिती */}
+          <div className="mss-glossy-card rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#10945D] p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
+            <h2 className="font-serifDevanagari text-lg sm:text-xl font-extrabold text-[#1E293B] pb-2 border-b border-[#E2E8F0]">
+              कौटुंबिक माहिती
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 text-sm sm:text-base">
+              <div className="sm:col-span-4">
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  कुटुंबातील एकूण सदस्य
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  placeholder="उदा. 4"
+                  value={familyMembers}
+                  onChange={(e) => setFamilyMembers(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
+                />
+              </div>
+
+              <div className="sm:col-span-8">
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  कौटुंबिक माहिती (तपशील)
+                </label>
+                <textarea
+                  rows={2}
+                  placeholder="कुटुंबातील सदस्यांचा तपशील (पती/पत्नी, मुले, आई-वडील इ.)"
+                  value={familyDetails}
+                  onChange={(e) => setFamilyDetails(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl text-[#1E293B] focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 5. सभासद आदर्श आचारसंहिता व हमीपत्र */}
+          <div className="mss-glossy-card rounded-2xl border border-[#E2E8F0] overflow-hidden">
+            <div className="mss-sapphire-showcase border-b-2 border-[#EA580C] px-4 py-4 sm:px-6 sm:py-5 text-center space-y-1">
+              <span className="text-xs sm:text-sm font-bold text-[#C2410C] tracking-wide block">
+                सभासद आदर्श आचारसंहिता
+              </span>
+              <h2 className="font-serifDevanagari text-xl sm:text-2xl font-extrabold text-[#1E293B]">
+                मराठा सेवा संघ
+              </h2>
+              <p className="font-serifDevanagari text-base sm:text-lg font-bold text-[#1E3A8A]">
+                आजीवन सभासद : आदर्श आचारसंहिता व हमीपत्र
+              </p>
+              <p className="text-xs sm:text-sm font-bold text-[#C2410C]">
+                शिका • संघटित व्हा • विवेकाने जगा
+              </p>
+              <p className="text-sm sm:text-base font-extrabold text-[#1E293B] italic pt-0.5">
+                &quot;बुडती हे जन । न देखवे डोळा&quot;
+              </p>
+            </div>
+
+            <div className="p-3.5 sm:p-6 space-y-5 text-sm sm:text-[15px] text-[#1E293B] leading-relaxed">
+              {/* भाग 1 : आदर्श आचारसंहिता */}
+              <div className="mss-glossy-blue border border-[#E2E8F0] rounded-2xl p-3.5 sm:p-5 space-y-3">
+                <h3 className="font-serifDevanagari text-base sm:text-lg font-extrabold text-[#1E3A8A] border-b border-[#CBD5E1] pb-2">
+                  भाग 1 : आदर्श आचारसंहिता
+                </h3>
+                <p className="text-[#334155]">
+                  संत तुकोबारायांच्या या भावनेतून 1 सप्टेंबर 1990 रोजी अकोला येथे पुरुषोत्तम खेडेकर साहेब यांनी मराठा सेवा संघाची स्थापना केली. शिव-फुले-शाहू-आंबेडकर विचारांवर उभ्या असलेल्या या चळवळीचा आजीवन सभासद म्हणून पुढील आचारसंहिता पाळणे बंधनकारक राहील:
+                </p>
+                <ol className="list-decimal pl-5 space-y-2 text-[#1E293B]">
+                  <li>
+                    <strong>विचारनिष्ठा:</strong> संघाची विचारधारा, संविधान आणि ध्येयधोरणे यांच्याशी प्रामाणिक राहणे.
+                  </li>
+                  <li>
+                    <strong>पंचसत्तेसाठी सहभाग:</strong> शिक्षणसत्ता, अर्थसत्ता, धर्मसत्ता, प्रसारमाध्यमसत्ता आणि राजसत्ता या परिवर्तनाच्या प्रक्रियेत यथाशक्ती सहभागी होणे.
+                  </li>
+                  <li>
+                    <strong>पंचदान:</strong> कौशल्य, बुद्धी, श्रम, पैसा आणि वेळ यांपैकी जमेल ते योगदान गरजू समाजबांधवांसाठी नियमितपणे देणे.
+                  </li>
+                  <li>
+                    <strong>विज्ञाननिष्ठ आचरण:</strong> वैयक्तिक व कौटुंबिक जीवनात कर्मकांड, अंधश्रद्धा आणि विषमता यांपासून दूर राहून समतेचा व विवेकाचा विचार आचरणात आणणे.
+                  </li>
+                  <li>
+                    <strong>उपक्रमांत सहभाग:</strong> संघाच्या बैठका, प्रशिक्षण शिबिरे आणि समाजोपयोगी उपक्रमांत शक्य तितका सहभाग घेणे.
+                  </li>
+                  <li>
+                    <strong>संघटनवाढ:</strong> नवे आजीवन व वार्षिक सभासद जोडण्यासाठी प्रयत्न करणे.
+                  </li>
+                  <li>
+                    <strong>आर्थिक पारदर्शकता:</strong> संघाच्या नावाने निधी किंवा देणगी गोळा केल्यास अधिकृत पावती देणे आणि त्याचा हिशेब कार्यकारिणीकडे जमा करणे.
+                  </li>
+                  <li>
+                    <strong>नैतिक आचरण:</strong> संघाच्या नावाचा वैयक्तिक स्वार्थासाठी वापर न करणे. संघटनेची प्रतिमा मलिन होईल असे कोणतेही वर्तन न करणे.
+                  </li>
+                  <li>
+                    <strong>शिस्त:</strong> आचारसंहितेचा भंग झाल्यास सभासदत्वाबाबत योग्य ती कार्यवाही करण्याचे सर्व अधिकार केंद्रीय कार्यकारिणीकडे राहतील.
+                  </li>
+                </ol>
+              </div>
+
+              {/* भाग 2 : हमीपत्र */}
+              <div className="mss-glossy-amber border border-[#F4DFB4] rounded-2xl p-3.5 sm:p-5 space-y-3">
+                <h3 className="font-serifDevanagari text-base sm:text-lg font-extrabold text-[#9A3412] border-b border-[#F4DFB4] pb-2">
+                  भाग 2 : हमीपत्र
+                </h3>
+                <p className="font-medium text-[#1E293B]">
+                  मी,{' '}
+                  <span className="inline-block min-w-[160px] border-b-2 border-[#C2410C] px-2 font-extrabold text-[#1E3A8A]">
+                    {fullName.trim() ? `${salutation} ${fullName.trim()}` : '______________________'}
+                  </span>
+                  , मराठा सेवा संघाचे आजीवन सभासदत्व स्वीकारताना सत्य व गांभीर्यपूर्वक प्रतिज्ञा करतो/करते की:
+                </p>
+                <ol className="list-decimal pl-5 space-y-2 text-[#1E293B]">
+                  <li>
+                    राष्ट्रमाता जिजाऊ, छत्रपती शिवाजी महाराज, छत्रपती संभाजी महाराज, महात्मा जोतीराव फुले, राजर्षी छत्रपती शाहू महाराज, डॉ. बाबासाहेब आंबेडकर आणि इतर सर्व बहुजन महापुरुषांच्या पुरोगामी व विज्ञाननिष्ठ विचारांचा वारसा पुढे नेण्यासाठी मी कटिबद्ध राहीन.
+                  </li>
+                  <li>
+                    वरील आदर्श आचारसंहितेतील सर्व तरतुदींचे पालन करणे माझ्यावर बंधनकारक राहील.
+                  </li>
+                  <li>
+                    कोणताही वैयक्तिक स्वार्थ न ठेवता मी पंचदानातून समाजप्रबोधन आणि संघटनेच्या बळकटीकरणासाठी प्रामाणिकपणे काम करेन.
+                  </li>
+                  <li>
+                    आचारसंहितेचा भंग झाल्यास केंद्रीय कार्यकारिणी जी कार्यवाही करेल, तिला माझी पूर्ण संमती असेल.
+                  </li>
+                </ol>
+                <p className="font-semibold text-[#1E293B] pt-1">
+                  वरील सर्व अटी व नियम मला पूर्णपणे मान्य आहेत. हे हमीपत्र मी स्वखुशीने आणि कोणत्याही दबावाशिवाय लिहून देत आहे.
+                </p>
+
+                <label
+                  className={`mt-2 flex items-start gap-2.5 p-3 rounded-xl border transition-colors cursor-pointer select-none ${
+                    declarationAccepted
+                      ? 'bg-[#ECFDF5] border-[#10945D] text-[#065F46]'
+                      : 'bg-white border-[#CBD5E1] text-[#1E293B]'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={declarationAccepted}
+                    onChange={(e) => {
+                      setDeclarationAccepted(e.target.checked);
+                      if (formAlert) setFormAlert('');
+                    }}
+                    className="w-4 h-4 mt-1 text-[#10945D] rounded border-[#CBD5E1] focus:ring-[#1E40AF] shrink-0 cursor-pointer"
+                  />
+                  <span className="text-sm sm:text-[15px] font-bold leading-relaxed">
+                    वरील भाग 1 (आदर्श आचारसंहिता) आणि भाग 2 (हमीपत्र) मधील सर्व अटी व नियम मला पूर्णपणे मान्य आहेत. <span className="text-[#C2410C]">*</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          {/* 6. सर्वात खालचा भाग: दिनांक, ठिकाण, साक्षीदार / शिफारसकर्ता, पासपोर्ट फोटो प्रिव्ह्यू व सभासदाची स्वाक्षरी */}
+          <div className="mss-glossy-card rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#1E3A8A] p-3.5 sm:p-6 space-y-5">
+            <h2 className="font-serifDevanagari text-lg sm:text-xl font-extrabold text-[#1E293B] pb-2 border-b border-[#E2E8F0]">
+              दिनांक, ठिकाण, फोटो व सभासदाची स्वाक्षरी
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-sm sm:text-base">
+              <div>
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  दिनांक : <span className="text-[#C2410C]">*</span>
+                </label>
+                <input
+                  type="date"
+                  required
+                  value={applicationDate}
+                  onChange={(e) => setApplicationDate(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  ठिकाण : <span className="text-[#C2410C]">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="उदा. अकोला / पुणे"
+                  value={applicationPlace}
+                  onChange={(e) => setApplicationPlace(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl text-[#1E293B] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-[#1E293B] block mb-1">
+                  साक्षीदार / शिफारसकर्ता :
+                </label>
+                <input
+                  type="text"
+                  placeholder="साक्षीदार किंवा शिफारसकर्त्याचे नाव"
+                  value={witnessRecommender}
+                  onChange={(e) => setWitnessRecommender(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl text-[#1E293B] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {/* फोटो (फक्त फोटोचा प्रिव्ह्यू) व सभासदाची स्वाक्षरी — सर्वात खालच्या भागात */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2 border-t border-[#E2E8F0] items-start">
+              {/* पासपोर्ट फोटो अपलोड व फक्त फोटो प्रिव्ह्यू */}
+              <div className="lg:col-span-6 mss-glossy-blue border border-[#E2E8F0] rounded-2xl p-3.5 sm:p-4 space-y-3">
+                <div>
+                  <label className="font-bold text-[#1E293B] block text-sm sm:text-base">
+                    सभासदाचा पासपोर्ट फोटो <span className="text-[#C2410C]">*</span>
+                  </label>
+                  <p className="text-xs text-[#64748B] mt-0.5">
+                    फोटो निवडताच क्रॉप चौकट उघडेल. चेहरा स्पष्ट मध्यभागी सेट करा.
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-center gap-3.5">
+                  {/* Only Photo Preview Box (NO ID card mockup) */}
+                  <div
+                    onClick={() => {
+                      if (photoDataUrl) {
+                        if (!rawCropPhotoSrc) setRawCropPhotoSrc(photoDataUrl);
+                        setShowPhotoCropModal(true);
+                      } else {
+                        fileInputRef.current?.click();
+                      }
+                    }}
+                    title={photoDataUrl ? 'फोटो पुन्हा अ‍ॅडजस्ट करा' : 'फोटो अपलोड करा'}
+                    className="w-[116px] aspect-[360/440] rounded-xl border-2 border-[#D99B26] bg-white overflow-hidden shrink-0 flex items-center justify-center shadow-xs cursor-pointer"
+                  >
+                    {photoDataUrl ? (
+                      <img
+                        src={photoDataUrl}
+                        alt="सभासदाचा फोटो प्रिव्ह्यू"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="text-center p-2 text-[#94A3B8]">
+                        <ImageIcon className="w-7 h-7 mx-auto mb-1 opacity-70" />
+                        <span className="text-[11px] block leading-tight font-bold">
+                          फोटो प्रिव्ह्यू
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Upload & Crop Controls */}
+                  <div className="flex-1 w-full space-y-2">
+                    <div
+                      onClick={() => fileInputRef.current?.click()}
+                      className="border-2 border-dashed border-[#CBD5E1] hover:border-[#1E40AF] bg-white rounded-xl p-3 text-center cursor-pointer transition-colors"
+                    >
+                      <Upload className="w-5 h-5 text-[#1E40AF] mx-auto mb-1" />
+                      <p className="text-xs sm:text-sm font-bold text-[#1E293B]">
+                        {photoDataUrl ? 'दुसरा फोटो निवडा' : 'फोटो निवडण्यासाठी क्लिक करा'}
+                      </p>
+                      <p className="text-[11px] text-[#64748B]">JPG / PNG · पासपोर्ट आकार</p>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handlePhotoSelect}
+                        className="hidden"
+                      />
+                    </div>
+
+                    {photoDataUrl && (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!rawCropPhotoSrc) setRawCropPhotoSrc(photoDataUrl);
+                            setShowPhotoCropModal(true);
+                          }}
+                          className="flex-1 min-h-[36px] px-2.5 py-1.5 rounded-xl mss-btn-royal-blue text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <Crop className="w-3.5 h-3.5 text-[#FBBF24]" />
+                          <span>क्रॉप / अ‍ॅडजस्ट करा</span>
+                        </button>
+                      </div>
+                    )}
+
+                    {isUploadingPhoto && (
+                      <p className="text-xs text-[#1E293B] font-semibold">फोटो प्रक्रिया सुरू आहे...</p>
+                    )}
+                    {photoError && (
+                      <p className="text-xs text-[#C2410C] font-semibold">{photoError}</p>
+                    )}
+                    {photoSizeKb > 0 && !photoError && !isUploadingPhoto && (
+                      <p className="text-xs text-[#10945D] font-semibold flex items-center gap-1">
+                        <Check className="w-3.5 h-3.5" />
+                        फोटो प्रिव्ह्यू तयार (आकार: {photoSizeKb} KB)
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* सभासदाची स्वाक्षरी */}
+              <div className="lg:col-span-6 mss-glossy-blue border border-[#E2E8F0] rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+                <div>
+                  <label className="font-bold text-[#1E293B] block text-sm sm:text-base">
+                    सभासदाची स्वाक्षरी : <span className="text-[#C2410C]">*</span>
+                  </label>
+                  <p className="text-xs text-[#64748B] mt-0.5">
+                    आपण स्क्रीनवर बोटाने स्वाक्षरी करू शकता किंवा स्वाक्षरीचा फोटो अपलोड करू शकता.
+                  </p>
+                </div>
+                <SignaturePadInput value={signatureDataUrl} onChange={setSignatureDataUrl} />
               </div>
             </div>
 
@@ -1655,368 +2018,6 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 onConfirm={(croppedFile) => handleConfirmCroppedPhoto(croppedFile)}
               />
             )}
-
-            {/* Personal Details Inputs with Strict Marathi Guidance */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 text-sm sm:text-base pt-1 sm:pt-2">
-              <div>
-                <label className="font-bold text-[#1E293B] block mb-1">
-                  पद / आदरार्थी (Salutation) <span className="text-[#C2410C]">*</span>
-                </label>
-                <select
-                  value={salutation}
-                  onChange={(e) => setSalutation(e.target.value)}
-                  required
-                  className="w-full p-2 sm:p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
-                >
-                  <option value="श्री">श्री</option>
-                  <option value="सौ">सौ</option>
-                  <option value="श्रीमती">श्रीमती</option>
-                  <option value="कुमारी">कुमारी</option>
-                  <option value="डॉ">डॉ</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="font-bold text-[#1E293B] block mb-1">
-                  संपूर्ण नाव (प्रथम, मधले, आडनाव) <span className="text-[#C2410C]">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl text-[#1E293B] focus:outline-none transition-colors"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-[#1E293B] block mb-1">
-                  WhatsApp मोबाईल नंबर <span className="text-[#C2410C]">*</span>
-                </label>
-                <input
-                  type="tel"
-                  required
-                  value={phone}
-                  onChange={(e) => {
-                    const clean = toEnglishDigits(e.target.value).replace(/\D/g, '').slice(0, 10);
-                    setPhone(clean);
-                  }}
-                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-[#1E293B] block mb-1">
-                  ई-मेल पत्ता (Email) <span className="text-[#C2410C]">*</span>
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
-                />
-                <p className="text-xs sm:text-sm text-[#64748B] mt-1">
-                  सदस्यत्व मंजूर झाल्यावर आपले अधिकृत सदस्य क्रमांक व अभिनंदन संदेश थेट या ई-मेलवर पाठवला जाईल.
-                </p>
-              </div>
-
-              <div>
-                <label className="font-bold text-[#1E293B] block mb-1">
-                  सध्या आपण कार्यरत असणारा जिल्हा निवडा <span className="text-[#C2410C]">*</span>
-                </label>
-                <select
-                  value={district}
-                  onChange={(e) => {
-                    setDistrict(e.target.value);
-                    setTaluka('');
-                    setCenterName('');
-                  }}
-                  required
-                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
-                >
-                  <option value="">-- सध्या आपण कार्यरत असणारा जिल्हा निवडा --</option>
-                  {MAHARASHTRA_DISTRICTS.map((d) => (
-                    <option key={d} value={d}>
-                      {d}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="font-bold text-[#1E293B] block mb-1">
-                  सध्या आपण कार्यरत असलेला तालुका निवडा <span className="text-[#C2410C]">*</span>
-                </label>
-                <select
-                  value={taluka}
-                  onChange={(e) => setTaluka(e.target.value)}
-                  required
-                  disabled={!district}
-                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl focus:outline-none focus:border-[#1E40AF] disabled:bg-[#F8FAFC] disabled:cursor-not-allowed font-medium text-[#1E293B]"
-                >
-                  <option value="">{district ? '-- सध्या आपण कार्यरत असलेला तालुका निवडा --' : '-- आधी जिल्हा निवडा --'}</option>
-                  {availableTalukas.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* तालुका निवडल्यास कार्यक्षेत्र / गाव प्रविष्ट करण्याचा बॉक्स */}
-              {taluka && (
-                <div className="sm:col-span-2 mss-glossy-blue p-4 rounded-xl border border-[#E2E8F0] space-y-1.5">
-                  <label className="font-bold text-[#1E293B] block text-sm sm:text-base">
-                    कार्यक्षेत्र / गाव / शाखा नाव लिहा <span className="text-[#C2410C]">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={centerName}
-                    onChange={(e) => setCenterName(e.target.value)}
-                    className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl focus:outline-none text-sm sm:text-base font-semibold text-[#1E293B]"
-                  />
-                  <p className="text-xs sm:text-sm text-[#64748B]">
-                    आपण ज्या गाव / शहर / मराठा सेवा संघ शाखेत कार्यरत आहात त्याचे नाव मराठीत प्रविष्ट करा.
-                  </p>
-                </div>
-              )}
-
-              <div>
-                <label className="font-bold text-[#1E293B] block mb-1">
-                  कुटुंबातील एकूण सदस्य
-                </label>
-                <input
-                  type="number"
-                  min="1"
-                  value={familyMembers}
-                  onChange={(e) => setFamilyMembers(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
-                />
-              </div>
-
-              <div>
-                <label className="font-bold text-[#1E293B] block mb-1">
-                  छंद / विशेष आवड
-                </label>
-                <input
-                  type="text"
-                  value={hobby}
-                  onChange={(e) => setHobby(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl text-[#1E293B] focus:outline-none transition-colors"
-                />
-              </div>
-
-              <div className="sm:col-span-2">
-                <label className="font-bold text-[#1E293B] block mb-1">
-                  पूर्ण निवासी व कार्यालयीन पत्ता / कार्यक्षेत्र <span className="text-[#C2410C]">*</span>
-                </label>
-                <textarea
-                  required
-                  rows={2}
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-[#E2E8F0] focus:border-[#1E40AF] rounded-xl text-[#1E293B] focus:outline-none transition-colors"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Section 2: Educational & Professional Qualifications */}
-          <div className="mss-glossy-card rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#EA580C] p-3 sm:p-6 space-y-3 sm:space-y-4">
-            <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#1E293B] pb-2 border-b border-[#E2E8F0]">
-              2. शैक्षणिक व व्यावसायिक माहिती
-            </h2>
-
-            <div className="space-y-2.5 sm:space-y-4 text-sm sm:text-base">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
-                {/* 1. शैक्षणिक पात्रता */}
-                <div>
-                  <label className="font-bold text-[#1E293B] block mb-1">
-                    शैक्षणिक पात्रता <span className="text-[#C2410C]">*</span>
-                  </label>
-                  <select
-                    value={education}
-                    onChange={(e) => setEducation(e.target.value)}
-                    required
-                    className="w-full p-2 sm:p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
-                  >
-                    <option value="">शैक्षणिक पात्रता निवडा</option>
-                    <option value="बारावी (12th)">बारावी (12th)</option>
-                    <option value="पदविका (Diploma)">पदविका (Diploma)</option>
-                    <option value="पदवी (B.A. / B.Sc. / B.Com.)">पदवी (B.A. / B.Sc. / B.Com.)</option>
-                    <option value="पदव्युत्तर पदवी (M.A. / M.Sc. / M.Com.)">पदव्युत्तर पदवी (M.A. / M.Sc. / M.Com.)</option>
-                    <option value="एम.फिल. (M.Phil.)">एम.फिल. (M.Phil.)</option>
-                    <option value="पीएच.डी. (Ph.D.)">पीएच.डी. (Ph.D.)</option>
-                    <option value="इतर शिक्षण क्षेत्रातील पात्रता">इतर शिक्षण क्षेत्रातील पात्रता</option>
-                  </select>
-                </div>
-
-                {/* 2. व्यवसाय / क्षेत्र */}
-                <div>
-                  <label className="font-bold text-[#1E293B] block mb-1">
-                    व्यवसाय / कार्यक्षेत्र <span className="text-[#C2410C]">*</span>
-                  </label>
-                  <select
-                    value={professionalQualification}
-                    onChange={(e) => setProfessionalQualification(e.target.value)}
-                    required
-                    className="w-full p-2.5 bg-white border border-[#E2E8F0] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
-                  >
-                    <option value="">व्यवसाय / कार्यक्षेत्र निवडा</option>
-                    {TEACHER_PROFESSIONAL_QUALIFICATIONS.map((qual) => (
-                      <option key={qual} value={qual}>
-                        {qual}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* 3. संबंधित कक्ष / सभासद संवर्ग */}
-              <div className="space-y-3">
-                <div>
-                  <label className="font-bold text-[#1E293B] block mb-1">
-                    संबंधित कक्ष / सभासद संवर्ग <span className="text-[#C2410C]">*</span>
-                  </label>
-                  <select
-                    value={professional}
-                    onChange={(e) => setProfessional(e.target.value)}
-                    required
-                    className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#EA580C]"
-                  >
-                    <option value="">संबंधित कक्ष / संवर्ग निवडा</option>
-                    {OFFICIAL_CADRES.map((cadre) => (
-                      <option key={cadre} value={cadre}>
-                        {cadre}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="font-bold text-[#1E293B] block mb-1">
-                    आवडता विशेष कक्ष (33 कक्षांमधून निवडा — ऐच्छिक)
-                  </label>
-                  <select
-                    value={preferredWing}
-                    onChange={(e) => setPreferredWing(e.target.value)}
-                    className="w-full p-2.5 bg-white border border-[#CBD5E1] rounded-xl text-[#1E293B] focus:outline-none focus:border-[#1E40AF]"
-                  >
-                    <option value="">-- सहभागी होण्यासाठी आवडता कक्ष निवडा (ऐच्छिक) --</option>
-                    {MARATHA_SEVA_SANGH_34_CELLS.map((cell) => (
-                      <option key={cell.num} value={cell.name}>
-                        {String(cell.num).padStart(2, '0')}. {cell.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Section 3: Membership Fee & Consolidated Official Support Notice */}
-          <div className="mss-glossy-card rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#10945D] p-3 sm:p-6 space-y-3 sm:space-y-4">
-            <h2 className="font-serifDevanagari text-lg sm:text-xl font-bold text-[#1E293B] pb-2 border-b border-[#E2E8F0]">
-              3. सदस्यत्व शुल्क तपशील व पेमेंट सूचना
-            </h2>
-
-            {/* Official Fee Structure Table */}
-            <div className="border border-[#E2E8F0] rounded-xl overflow-hidden">
-              <table className="w-full text-sm text-left border-collapse">
-                <thead className="bg-[#FFF7ED] text-[#1E293B] border-b border-[#E2E8F0]">
-                  <tr>
-                    <th className="py-2 px-3 sm:py-2.5 sm:px-4 font-bold">शुल्काचा तपशील</th>
-                    <th className="py-2 px-3 sm:py-2.5 sm:px-4 font-bold text-right w-32 sm:w-36">रक्कम (INR)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E2E8F0] text-[#1E293B]">
-                  <tr>
-                    <td className="py-2 px-3 sm:py-2.5 sm:px-4">
-                      सदस्यत्व शुल्क{' '}
-                      <span className="text-xs text-[#64748B] block sm:inline">
-                        (सविस्तर तपशील लवकरच अद्ययावत केला जाईल)
-                      </span>
-                    </td>
-                    <td className="py-2 px-3 sm:py-2.5 sm:px-4 text-right font-mono tabular-nums font-semibold">₹ 5,000.00</td>
-                  </tr>
-                  <tr className="bg-[#F8FAFC] font-bold text-[#1E293B]">
-                    <td className="py-2 px-3 sm:py-2.5 sm:px-4">एकूण देय रक्कम</td>
-                    <td className="py-2 px-3 sm:py-2.5 sm:px-4 text-right font-mono tabular-nums text-base text-[#1E40AF]">₹ 5,000.00</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div className="mss-glossy-blue border border-[#E2E8F0] rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 text-sm sm:text-base text-[#334155] leading-relaxed flex items-start gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#1E40AF] shrink-0 mt-1" />
-              <span>
-                अर्ज सबमिट केल्यानंतर सुरक्षित <strong>Razorpay Payment Window</strong> उघडेल. त्याद्वारे UPI (PhonePe / GPay / Paytm) किंवा डेबिट/क्रेडिट कार्डने ₹5,000 शुल्क भरता येईल.
-              </span>
-            </div>
-
-            {/* Single Consolidated Support & Instruction Notice */}
-            <div className="mss-glossy-amber border border-[#F4DFB4] rounded-xl p-3 sm:p-4 text-sm sm:text-base text-[#1E293B] space-y-1.5 leading-relaxed">
-              <div className="font-bold text-base sm:text-lg text-[#1E293B] flex items-center gap-1.5">
-                <Phone className="w-4 h-4 text-[#C2410C] shrink-0" />
-                <span>महत्त्वाची सूचना व पेमेंट साहाय्य</span>
-              </div>
-              <ol className="list-decimal pl-5 space-y-1 text-[#334155]">
-                <li>
-                  पेमेंट पूर्ण झाल्यानंतर आपले अधिकृत PDF आय-कार्ड तयार होण्यास सुमारे <strong>5 मिनिटे</strong> लागू शकतात; त्यानंतर वरील <strong>"अर्जाची स्थिती तपासा"</strong> विभागातून आय-कार्ड डाऊनलोड करता येईल.
-                </li>
-                <li>
-                  पेमेंट कट होऊनही 10 मिनिटांनंतर अर्ज मंजूर न झाल्यास अथवा पेमेंट पूर्ण करण्यासंदर्भात काही तांत्रिक अडचण असल्यास मराठा सेवा संघाच्या अधिकृत संपर्क क्रमांकावर किंवा <a href="mailto:contact@marathasewasangh.org" className="font-bold text-[#1E40AF] underline">contact@marathasewasangh.org</a> वर पेमेंटचा स्क्रीनशॉट शेअर करावा.
-                </li>
-              </ol>
-            </div>
-          </div>
-
-          {/* Terms & Conditions (सदस्यत्वाचे नियम व अटी) */}
-          <div className="mss-glossy-blue border border-[#E2E8F0] rounded-2xl p-3 sm:p-5 space-y-2 text-sm sm:text-base text-[#1E293B]">
-            <h3 className="font-serifDevanagari text-base sm:text-lg font-bold text-[#1E293B] pb-2 border-b border-[#E2E8F0] flex items-center gap-2">
-              <span>सदस्यत्वाचे नियम व अटी (Terms & Conditions)</span>
-            </h3>
-            <ol className="list-decimal pl-5 space-y-1.5 sm:space-y-2 text-[#334155] leading-relaxed">
-              <li>
-                <strong>पात्रता व माहितीची सत्यता:</strong> मराठा सेवा संघाची घटना, पंचसूत्री व शिव-फुले-शाहू-आंबेडकर विचारधारा मान्य असणाऱ्या कोणत्याही सुज्ञ नागरिकास सभासदत्वासाठी अर्ज करता येईल. अर्जात भरलेली सर्व वैयक्तिक माहिती अचूक आणि खरी असणे बंधनकारक आहे.
-              </li>
-              <li>
-                <strong>मंजुरी व रद्द करण्याचे सर्वस्वी अधिकार:</strong> अर्जाची पडताळणी करून सदस्यत्व मंजूर करण्याचा किंवा नाकारण्याचा सर्वस्वी अधिकार मराठा सेवा संघ महाराष्ट्र राज्यकडे राखीव आहे. दिलेली माहिती किंवा कागदपत्रे चुकीची अथवा बनावट आढळल्यास कोणतीही पूर्वसूचना न देता सदस्यत्व व आय-कार्ड तात्काळ रद्द केले जाईल.
-              </li>
-              <li>
-                <strong>शुल्क व परतावा धोरण:</strong> एकूण ₹5,000/- सदस्यत्व शुल्क भरणे आवश्यक आहे (शुल्काचा सविस्तर तपशील लवकरच अद्ययावत केला जाईल). एकदा भरलेले शुल्क कोणत्याही कारणास्तव परत (Non-Refundable) मिळणार नाही.
-              </li>
-              <li>
-                <strong>शिस्त व नियमांतील बदल:</strong> प्रत्येक सदस्याने मराठा सेवा संघाची घटना व कार्यकारिणीचे निर्णय पाळणे बंधनकारक राहील. या नियम व अटींमध्ये बदल करण्याचा अंतिम अधिकार राज्य कार्यकारिणीकडे राखीव असेल.
-              </li>
-            </ol>
-          </div>
-
-          {/* Section 4: Mandatory Applicant Declaration */}
-          <div className={`rounded-2xl border p-3 sm:p-5 transition-colors ${
-            declarationAccepted
-              ? 'mss-glossy-emerald border-[#10945D]'
-              : 'mss-glossy-card border-[#E2E8F0]'
-          }`}>
-            <label className="flex items-start gap-2.5 sm:gap-3 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={declarationAccepted}
-                onChange={(e) => {
-                  setDeclarationAccepted(e.target.checked);
-                  if (formAlert) setFormAlert('');
-                }}
-                className="w-4 h-4 mt-1 text-[#10945D] rounded border-[#E2E8F0] focus:ring-[#1E40AF] shrink-0 cursor-pointer"
-              />
-              <div className="text-sm sm:text-base text-[#1E293B] leading-relaxed">
-                <strong className="block text-base sm:text-lg text-[#1E293B] font-serifDevanagari mb-1">
-                  4. सदस्यत्व स्वयंघोषणापत्र <span className="text-[#C2410C]">*</span>
-                </strong>
-                "मी याद्वारे घोषित करतो/करते की, मला मराठा सेवा संघ महाराष्ट्र राज्यची घटना, पंचसूत्री व उद्दिष्टे पूर्णपणे मान्य आहेत. माझ्याद्वारे अर्जात भरलेली सर्व वैयक्तिक माहिती पूर्णपणे सत्य आणि अचूक आहे. अर्जातील कोणतीही माहिती चुकीची आढळल्यास माझे सदस्यत्व व आय-कार्ड तात्काळ रद्द करण्याचा आणि भरलेले शुल्क जप्त करण्याचा सर्वस्वी अधिकार मराठा सेवा संघाकडे राखीव राहील, याची मला पूर्ण जाणीव आहे."
-              </div>
-            </label>
           </div>
 
           {/* Existing Pending Form Recovery Banner */}
@@ -2056,7 +2057,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
                 </div>
               )}
               <p>
-                सर्व माहिती तपासून वरील घोषणापत्रावर टिक करा. अर्ज जतन केल्यानंतर सुरक्षित पेमेंट खिडकी उघडेल.
+                सर्व माहिती तपासून वरील आचारसंहिता व हमीपत्र मान्य करा. नोंदणी जतन केल्यानंतर आजीवन सभासदत्व शुल्क (₹5,000) पेमेंट खिडकी उघडेल.
               </p>
             </div>
             <button
@@ -2065,7 +2066,7 @@ export const MembershipTab: React.FC<MembershipTabProps> = ({
               className="w-full sm:w-auto mss-btn-saffron disabled:opacity-65 font-bold px-6 py-2.5 sm:px-7 sm:py-3 rounded-xl text-base flex items-center justify-center gap-2 shrink-0 cursor-pointer"
             >
               <UserCheck className="w-4 h-4" />
-              <span>{isSubmittingForm ? 'अर्ज जतन होत आहे...' : 'अर्ज जतन करा व ₹5,000 पेमेंट करा'}</span>
+              <span>{isSubmittingForm ? 'नोंदणी जतन होत आहे...' : 'आजीवन सभासद नोंदणी सबमिट करा'}</span>
             </button>
           </div>
         </form>
