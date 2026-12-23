@@ -18,15 +18,18 @@ const loadPrivacyPolicyTab = () => import('./components/PrivacyPolicyTab');
 const loadCenterUpdatePage = () => import('./components/CenterUpdatePage');
 const loadFounderProfileTab = () => import('./components/FounderProfileTab');
 const loadPublicAppointmentLetterPage = () => import('./components/PublicAppointmentLetterPage');
-const loadSambhajiBrigadeTab = () => import('./components/SambhajiBrigadeTab');
-const loadJijauBrigadeTab = () => import('./components/JijauBrigadeTab');
+const loadIdeologyShivdharmaTab = () => import('./components/IdeologyShivdharmaTab');
+const loadWings33Tab = () => import('./components/Wings33Tab');
+const loadInitiativesTab = () => import('./components/InitiativesTab');
+const loadPublicationsTab = () => import('./components/PublicationsTab');
+const loadGalleryTab = () => import('./components/GalleryTab');
+const loadBlogTab = () => import('./components/BlogTab');
 
 const AboutTab = lazy(() => loadAboutTab().then((m) => ({ default: m.AboutTab })));
 const AllOfficeBearersTab = lazy(() =>
   loadAllOfficeBearersTab().then((m) => ({ default: m.AllOfficeBearersTab }))
 );
 const AdvisoryBoardTab = lazy(() => loadAdvisoryBoardTab().then((m) => ({ default: m.AdvisoryBoardTab })));
-const NewsTab = lazy(() => loadNewsTab().then((m) => ({ default: m.NewsTab })));
 const MembershipTab = lazy(() => loadMembershipTab().then((m) => ({ default: m.MembershipTab })));
 const ContactTab = lazy(() => loadContactTab().then((m) => ({ default: m.ContactTab })));
 const AdminTab = lazy(() => loadAdminTab().then((m) => ({ default: m.AdminTab })));
@@ -36,8 +39,14 @@ const FounderProfileTab = lazy(() => loadFounderProfileTab().then((m) => ({ defa
 const PublicAppointmentLetterPage = lazy(() =>
   loadPublicAppointmentLetterPage().then((m) => ({ default: m.PublicAppointmentLetterPage }))
 );
-const SambhajiBrigadeTab = lazy(() => loadSambhajiBrigadeTab().then((m) => ({ default: m.SambhajiBrigadeTab })));
-const JijauBrigadeTab = lazy(() => loadJijauBrigadeTab().then((m) => ({ default: m.JijauBrigadeTab })));
+const IdeologyShivdharmaTab = lazy(() =>
+  loadIdeologyShivdharmaTab().then((m) => ({ default: m.IdeologyShivdharmaTab }))
+);
+const Wings33Tab = lazy(() => loadWings33Tab().then((m) => ({ default: m.Wings33Tab })));
+const InitiativesTab = lazy(() => loadInitiativesTab().then((m) => ({ default: m.InitiativesTab })));
+const PublicationsTab = lazy(() => loadPublicationsTab().then((m) => ({ default: m.PublicationsTab })));
+const GalleryTab = lazy(() => loadGalleryTab().then((m) => ({ default: m.GalleryTab })));
+const BlogTab = lazy(() => loadBlogTab().then((m) => ({ default: m.BlogTab })));
 
 const prefetchTabChunk = (tabId: string) => {
   switch (tabId) {
@@ -52,17 +61,30 @@ const prefetchTabChunk = (tabId: string) => {
     case 'appointments':
       loadAllOfficeBearersTab();
       break;
-    case 'sambhaji_brigade':
-      loadSambhajiBrigadeTab();
+    case 'ideology_shivdharma':
+      loadIdeologyShivdharmaTab();
       break;
+    case 'wings_33':
+    case 'sambhaji_brigade':
     case 'women_leadership':
-      loadJijauBrigadeTab();
+      loadWings33Tab();
+      break;
+    case 'initiatives':
+      loadInitiativesTab();
+      break;
+    case 'publications':
+      loadPublicationsTab();
+      break;
+    case 'gallery':
+    case 'news':
+      loadGalleryTab();
+      loadNewsTab();
+      break;
+    case 'blog':
+      loadBlogTab();
       break;
     case 'advisory':
       loadAdvisoryBoardTab();
-      break;
-    case 'news':
-      loadNewsTab();
       break;
     case 'membership':
       loadMembershipTab();
@@ -86,9 +108,9 @@ const prefetchTabChunk = (tabId: string) => {
 };
 
 const TabLoadingFallback: React.FC = () => (
-  <div className="min-h-[52vh] flex flex-col items-center justify-center py-16 px-4 mss-theme-canvas text-[#3A0E1E]">
-    <div className="w-9 h-9 rounded-full border-[3px] border-[#F5CFC7] border-t-[#EA580C] animate-spin mb-3" />
-    <p className="text-[15px] font-bold text-[#6B1D3A]">विभाग उघडत आहे...</p>
+  <div className="min-h-[52vh] flex flex-col items-center justify-center py-16 px-4 mss-theme-canvas text-[#1E293B]">
+    <div className="w-9 h-9 rounded-full border-[3px] border-[#CBD5E1] border-t-[#EA580C] animate-spin mb-3" />
+    <p className="text-[15px] font-bold text-[#475569]">विभाग उघडत आहे...</p>
   </div>
 );
 import {
@@ -343,7 +365,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (currentTab === 'news') {
+    if (currentTab === 'news' || currentTab === 'gallery') {
       loadSecondaryPublicData();
     }
   }, [currentTab, loadSecondaryPublicData]);
@@ -809,11 +831,18 @@ export function App() {
             ? 'central'
             : 'national';
 
+  const isWingsView =
+    currentTab === 'wings_33' ||
+    currentTab === 'sambhaji_brigade' ||
+    currentTab === 'women_leadership';
+
+  const isGalleryView = currentTab === 'gallery' || currentTab === 'news';
+
   // =========================================================================
   // Public Website View
   // =========================================================================
   return (
-    <div className="min-h-screen flex flex-col mss-theme-canvas text-[#3A0E1E] overflow-x-clip">
+    <div className="min-h-screen flex flex-col mss-theme-canvas text-[#1E293B] overflow-x-clip">
       <Header
         currentTab={currentTab}
         setCurrentTab={navigateToTab}
@@ -824,7 +853,7 @@ export function App() {
       {bookSwipe.previewPage && bookSwipe.direction && (
         <div
           aria-hidden="true"
-          className={`fixed top-1/2 -translate-y-1/2 z-40 pointer-events-none flex items-center gap-1.5 px-3.5 py-2 rounded-full mss-sapphire-showcase text-[#3A0E1E] shadow-lg border border-[#EA580C]/75 text-[13px] font-bold ${
+          className={`fixed top-1/2 -translate-y-1/2 z-40 pointer-events-none flex items-center gap-1.5 px-3.5 py-2 rounded-full mss-sapphire-showcase text-[#1E293B] shadow-lg border border-[#EA580C]/75 text-[13px] font-bold ${
             bookSwipe.direction === 'next' ? 'right-2.5' : 'left-2.5'
           }`}
         >
@@ -880,14 +909,36 @@ export function App() {
               />
             </div>
           )}
-          {(visitedTabs.sambhaji_brigade || currentTab === 'sambhaji_brigade') && (
-            <div className={currentTab === 'sambhaji_brigade' ? 'block mhs-tab-enter' : 'hidden'}>
-              <SambhajiBrigadeTab setCurrentTab={navigateToTab} />
+          {(visitedTabs.ideology_shivdharma || currentTab === 'ideology_shivdharma') && (
+            <div className={currentTab === 'ideology_shivdharma' ? 'block mhs-tab-enter' : 'hidden'}>
+              <IdeologyShivdharmaTab setCurrentTab={navigateToTab} />
             </div>
           )}
-          {(visitedTabs.women_leadership || currentTab === 'women_leadership') && (
-            <div className={currentTab === 'women_leadership' ? 'block mhs-tab-enter' : 'hidden'}>
-              <JijauBrigadeTab setCurrentTab={navigateToTab} />
+          {(visitedTabs.wings_33 ||
+            visitedTabs.sambhaji_brigade ||
+            visitedTabs.women_leadership ||
+            isWingsView) && (
+            <div className={isWingsView ? 'block mhs-tab-enter' : 'hidden'}>
+              <Wings33Tab
+                setCurrentTab={navigateToTab}
+                initialSubView={
+                  currentTab === 'sambhaji_brigade'
+                    ? 'sambhaji_brigade'
+                    : currentTab === 'women_leadership'
+                      ? 'jijau_brigade'
+                      : 'all_wings'
+                }
+              />
+            </div>
+          )}
+          {(visitedTabs.initiatives || currentTab === 'initiatives') && (
+            <div className={currentTab === 'initiatives' ? 'block mhs-tab-enter' : 'hidden'}>
+              <InitiativesTab setCurrentTab={navigateToTab} />
+            </div>
+          )}
+          {(visitedTabs.publications || currentTab === 'publications') && (
+            <div className={currentTab === 'publications' ? 'block mhs-tab-enter' : 'hidden'}>
+              <PublicationsTab />
             </div>
           )}
           {(visitedTabs.advisory || currentTab === 'advisory') && (
@@ -895,16 +946,22 @@ export function App() {
               <AdvisoryBoardTab />
             </div>
           )}
-          {(visitedTabs.news || currentTab === 'news') && (
-            <div className={currentTab === 'news' ? 'block mhs-tab-enter' : 'hidden'}>
-              <NewsTab
+          {(visitedTabs.gallery || visitedTabs.news || isGalleryView) && (
+            <div className={isGalleryView ? 'block mhs-tab-enter' : 'hidden'}>
+              <GalleryTab
                 newsList={newsList}
                 govOrders={govOrders}
                 selectedNews={selectedNews}
                 setSelectedNews={setSelectedNews}
                 onRefreshNews={handleRefreshNews}
                 isRefreshing={isRefreshingNews}
+                initialSubTab={currentTab === 'news' ? 'press' : 'photos'}
               />
+            </div>
+          )}
+          {(visitedTabs.blog || currentTab === 'blog') && (
+            <div className={currentTab === 'blog' ? 'block mhs-tab-enter' : 'hidden'}>
+              <BlogTab />
             </div>
           )}
           {(visitedTabs.membership || currentTab === 'membership') && (
@@ -951,7 +1008,7 @@ export function App() {
         onNavigate={navigateToTab}
         onPrefetchTab={prefetchTabChunk}
       />
-      <Footer />
+      <Footer setCurrentTab={navigateToTab} />
       <OfflineIndicator />
     </div>
   );

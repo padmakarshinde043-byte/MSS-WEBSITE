@@ -1,13 +1,12 @@
 /**
  * Clean client-side URL routing map & History API helpers.
- * Keeps browser address bar, Back/Forward navigation, document <title>,
- * and canonical link synchronized with every public and standalone page.
+ * Synchronizes all 12 main pages, standalone portals, and legacy aliases.
  */
 
 const BASE_TITLE = 'मराठा सेवा संघ महाराष्ट्र राज्य';
 const HOME_TITLE = 'मराठा सेवा संघ महाराष्ट्र राज्य | Maratha Seva Sangh';
 const DEFAULT_DESCRIPTION =
-  'मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत पोर्टल — स्थापना 1 सप्टेंबर 1990 (अकोला), पंचसूत्री, 34 कक्ष, ऑनलाईन सदस्यत्व नोंदणी, डिजिटल ओळखपत्र, पदाधिकारी निर्देशिका व ताज्या घडामोडी.';
+  'मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत पोर्टल — स्थापना 1 सप्टेंबर 1990 (अकोला), पंचसूत्री, 33 कक्ष, शिवधर्म, जिजाऊ सृष्टी, ऑनलाईन सदस्यत्व नोंदणी व पदाधिकारी निर्देशिका.';
 const CANONICAL_ORIGIN = 'https://marathasewasangh.org';
 const DEFAULT_OG_IMAGE = '/images/jijau-janmotsav-2027.jpg';
 const DEFAULT_OG_IMAGE_ALT = 'मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत मानचिन्ह व बॅनर';
@@ -33,114 +32,144 @@ export const APP_ROUTES: RouteMeta[] = [
     aliases: ['/home', '/index.html'],
   },
   {
-    tabId: 'founder_profile',
-    path: '/founder',
-    title: `संस्थापक — युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर | मराठा सेवा संघ`,
-    description:
-      'युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर — संस्थापक अध्यक्ष, मराठा सेवा संघ (स्थापना 1 सप्टेंबर 1990, अकोला). संपूर्ण जीवनचरित्र, ऐतिहासिक वाटचाल, वैचारिक भूमिका, पंचसत्ता सिद्धांत, प्रबोधन कार्य व ग्रंथसंपदा.',
-    ogType: 'profile',
-    ogImage: '/assets/aistudio/images__5__c6222ddd.jpeg',
-    ogImageAlt: `युगनायक शिवश्री पुरुषोत्तम सूर्यभान खेडेकर — संस्थापक अध्यक्ष, मराठा सेवा संघ`,
-    aliases: ['/president', '/rajyadhyaksha', '/purushottam-khedekar'],
-  },
-  {
     tabId: 'about',
     path: '/about',
-    title: `आमच्याबद्दल — ${BASE_TITLE}`,
+    title: `आमच्याविषयी — ${BASE_TITLE}`,
     description:
-      'मराठा सेवा संघ स्थापना (1 सप्टेंबर 1990), नोंदणी क्रमांक, पंचसूत्री, 34 कक्ष, 20 उद्दिष्टे आणि समाजविकास कार्याची सविस्तर माहिती.',
+      'मराठा सेवा संघ स्थापना (1 सप्टेंबर 1990), नोंदणी क्रमांक, ध्येय व उद्दिष्टे, पंचसूत्री आणि 4-स्तरीय संघटनात्मक रचना.',
     aliases: ['/objectives'],
+  },
+  {
+    tabId: 'founder_profile',
+    path: '/founder',
+    title: `संस्थापक — युगनायक शिवश्री पुरुषोत्तम खेडेकर | मराठा सेवा संघ`,
+    description:
+      'संस्थापक अध्यक्ष शिवश्री पुरुषोत्तम खेडेकर यांचा जीवनप्रवास, स्थापत्य अभियांत्रिकी व शासकीय सेवा अनुभव, वैचारिक योगदान, पुस्तके व भाषणे.',
+    ogType: 'profile',
+    ogImage: '/assets/aistudio/images__5__c6222ddd.jpeg',
+    ogImageAlt: 'शिवश्री पुरुषोत्तम खेडेकर — संस्थापक अध्यक्ष, मराठा सेवा संघ',
+    aliases: ['/president', '/rajyadhyaksha', '/purushottam-khedekar'],
   },
   {
     tabId: 'office_bearers',
     path: '/office-bearers',
-    title: `सर्व पदाधिकारी — ${BASE_TITLE}`,
+    title: `पदाधिकारी — ${BASE_TITLE}`,
     description:
-      'मराठा सेवा संघ राष्ट्रीय, केंद्रीय, राज्यांचे प्रदेशाध्यक्ष, विभागीय अध्यक्ष, जिल्हाध्यक्ष, संभाजी ब्रिगेड, वीर भगतसिंग विद्यार्थी परिषद, डॉ. पंजाबराव देशमुख शिक्षक परिषद व जिजाऊ ब्रिगेड पदाधिकाऱ्यांची अधिकृत निर्देशिका.',
+      'राज्य कार्यकारिणी, विभाग व जिल्हा कार्यकारिणी, 33 कक्षांचे प्रदेशाध्यक्ष, सल्लागार मंडळ व नियुक्ती पत्रे.',
     aliases: ['/sarva-padadhikari'],
   },
   {
-    tabId: 'leadership',
-    path: '/leadership',
-    title: `राज्य कार्यकारिणी — ${BASE_TITLE}`,
+    tabId: 'ideology_shivdharma',
+    path: '/ideology-shivdharma',
+    title: `विचारधारा व शिवधर्म — ${BASE_TITLE}`,
     description:
-      'मराठा सेवा संघ महाराष्ट्र राज्य कार्यकारिणीतील पदाधिकाऱ्यांची अधिकृत निर्देशिका.',
-    aliases: ['/state-leadership'],
+      'जिजाऊ, शिवराय, शंभूराजे, संत तुकाराम, फुले-शाहू-आंबेडकर प्रेरणा, 12 जानेवारी 2005 शिवधर्म प्रकटन, शिवध्वज व ग्रंथसंपदा.',
+    aliases: ['/shivdharma', '/ideology'],
   },
   {
-    tabId: 'sambhaji_brigade',
-    path: '/sambhaji-brigade',
-    title: `संभाजी ब्रिगेड — ${BASE_TITLE}`,
+    tabId: 'wings_33',
+    path: '/wings',
+    title: `33 कक्ष — संभाजी ब्रिगेड व जिजाऊ ब्रिगेड | ${BASE_TITLE}`,
     description:
-      'संभाजी ब्रिगेड: संपूर्ण परिचय, स्थापना व पार्श्वभूमी, शिव-फुले-शाहू-आंबेडकर विचारधारा, प्रमुख सामाजिक उपक्रम, ऐतिहासिक आंदोलने, संघटनात्मक रचना व प्रश्नोत्तरे.',
-    aliases: ['/sambhaji_brigade'],
+      'मराठा सेवा संघाचे सर्व 33 कक्ष, संभाजी ब्रिगेड व जिजाऊ ब्रिगेड संपूर्ण माहिती व कार्यविस्तार.',
+    aliases: ['/33-wings', '/kaksha'],
   },
   {
-    tabId: 'women_leadership',
-    path: '/women-leadership',
-    title: `जिजाऊ ब्रिगेड — ${BASE_TITLE}`,
+    tabId: 'initiatives',
+    path: '/projects',
+    title: `प्रमुख उपक्रम व प्रकल्प — ${BASE_TITLE}`,
     description:
-      'जिजाऊ ब्रिगेड: स्त्री सक्षमीकरण, प्रबोधन आणि नेतृत्व चळवळ — स्थापना, विचारधारा, प्रमुख उपक्रम, संघटनात्मक रचना, प्रश्नोत्तरे आणि राज्य कार्यकारिणी पदाधिकाऱ्यांची अधिकृत यादी.',
-    aliases: ['/mahila-aghadi', '/women-wing', '/jijau-brigade'],
+      'जिजाऊ सृष्टी (सिंदखेडराजा), 12 जानेवारी जिजाऊ जन्मोत्सव, बळीराजा संशोधन केंद्र (नागपूर), वधू-वर मेळावे, वसतिगृहे व व्यसनमुक्ती उपक्रम.',
+    aliases: ['/initiatives', '/jijau-srushti', '/baliraja-kendra'],
   },
   {
-    tabId: 'division_leadership',
-    path: '/division-leadership',
-    title: `विभाग नेतृत्व — ${BASE_TITLE}`,
+    tabId: 'publications',
+    path: '/publications',
+    title: `प्रकाशन व साहित्य — ${BASE_TITLE}`,
     description:
-      'मराठा सेवा संघ महाराष्ट्र राज्य विभागीय कार्यकारिणी व विभागीय समन्वयकांची अधिकृत यादी.',
-    aliases: ['/divisional-leadership', '/vibhag-netrutva'],
-  },
-  {
-    tabId: 'district_leadership',
-    path: '/district-leadership',
-    title: `जिल्हा नेतृत्व — ${BASE_TITLE}`,
-    description:
-      'महाराष्ट्रातील सर्व 34 जिल्ह्यांतील मराठा सेवा संघ जिल्हाध्यक्ष व जिल्हा सरचिटणीस यांची अधिकृत संपर्क निर्देशिका.',
-    aliases: ['/district_leadership'],
-  },
-  {
-    tabId: 'appointments',
-    path: '/appointments',
-    title: `जिल्हा पदाधिकारी — ${BASE_TITLE}`,
-    description:
-      'जिल्हा व तालुका कार्यकारिणी पदाधिकारी यादी आणि मराठा सेवा संघ महाराष्ट्र राज्य अधिकृत स्वाक्षरीयुक्त नियुक्ती पत्रे प्रणाली.',
-  },
-  {
-    tabId: 'advisory',
-    path: '/advisory',
-    title: `राज्य सल्लागार मंडळ — ${BASE_TITLE}`,
-    description:
-      'मराठा सेवा संघ महाराष्ट्र राज्य सल्लागार मंडळ, मराठा न्यायदान कक्ष आणि मार्गदर्शक यांची अधिकृत माहिती.',
-    aliases: ['/advisory-board'],
-  },
-  {
-    tabId: 'news',
-    path: '/news',
-    title: `बातम्या — ${BASE_TITLE}`,
-    description:
-      'मराठा सेवा संघ महाराष्ट्र राज्य ताज्या घडामोडी, जिजाऊ जन्मोत्सव सोहळा, अधिवेशने, प्रबोधन उपक्रम व अधिकृत बातम्या वाचा.',
+      'जिजाई प्रकाशन (पुणे) पुस्तकांची यादी, मराठा मार्ग मुखपत्र, जिजाऊ संदेश व वार्षिक शिव-दिनदर्शिका.',
+    aliases: ['/literature', '/jijai-prakashan', '/maratha-marg'],
   },
   {
     tabId: 'membership',
     path: '/membership',
-    title: `सदस्यत्व नोंदणी — ${BASE_TITLE}`,
+    title: `सभासद नोंदणी — ${BASE_TITLE}`,
     description:
-      'मराठा सेवा संघ महाराष्ट्र राज्य ऑनलाईन सदस्यत्व नोंदणी, अर्जाची स्थिती तपासणी, अधिकृत सभासद यादी व डिजिटल ओळखपत्र (PDF).',
+      'ऑनलाईन सभासद नोंदणी फॉर्म, आवडता कक्ष निवड, नियम व फायदे, अर्जाची स्थिती, अधिकृत यादी व डिजिटल ओळखपत्र PDF.',
+  },
+  {
+    tabId: 'gallery',
+    path: '/gallery',
+    title: `गॅलरी व ताज्या घडामोडी — ${BASE_TITLE}`,
+    description:
+      'अधिवेशने, जिजाऊ जन्मोत्सव व सामाजिक उपक्रमांची फोटो व व्हिडिओ गॅलरी, प्रसिद्धी पत्रके व वृत्तपत्र कात्रणे.',
+    aliases: ['/media'],
+  },
+  {
+    tabId: 'blog',
+    path: '/blog',
+    title: `ब्लॉग व लेख — ${BASE_TITLE}`,
+    description:
+      'अभ्यासक, इतिहासकार व विचारवंतांचे विचारप्रवर्तक लेख, वाचक प्रतिक्रिया आणि प्रश्नोत्तरे.',
+    aliases: ['/articles'],
   },
   {
     tabId: 'contact',
     path: '/contact',
     title: `संपर्क — ${BASE_TITLE}`,
     description:
-      'मराठा सेवा संघ महाराष्ट्र राज्य मुख्यालय अकोला पत्ता, अधिकृत संपर्क क्रमांक, ई-मेल व थेट संपर्क फॉर्म.',
+      'मध्यवर्ती राज्य कार्यालय (अकोला) पत्ता व नकाशा, जिल्हानिहाय कार्यालये, हेल्पलाईन, ई-मेल व संपर्क फॉर्म.',
+  },
+  {
+    tabId: 'leadership',
+    path: '/leadership',
+    title: `राज्य कार्यकारिणी — ${BASE_TITLE}`,
+    aliases: ['/state-leadership'],
+  },
+  {
+    tabId: 'sambhaji_brigade',
+    path: '/sambhaji-brigade',
+    title: `संभाजी ब्रिगेड (33 कक्ष) — ${BASE_TITLE}`,
+    aliases: ['/sambhaji_brigade'],
+  },
+  {
+    tabId: 'women_leadership',
+    path: '/women-leadership',
+    title: `जिजाऊ ब्रिगेड (33 कक्ष) — ${BASE_TITLE}`,
+    aliases: ['/mahila-aghadi', '/women-wing', '/jijau-brigade'],
+  },
+  {
+    tabId: 'division_leadership',
+    path: '/division-leadership',
+    title: `विभाग नेतृत्व — ${BASE_TITLE}`,
+    aliases: ['/divisional-leadership', '/vibhag-netrutva'],
+  },
+  {
+    tabId: 'district_leadership',
+    path: '/district-leadership',
+    title: `जिल्हा नेतृत्व — ${BASE_TITLE}`,
+    aliases: ['/district_leadership'],
+  },
+  {
+    tabId: 'appointments',
+    path: '/appointments',
+    title: `जिल्हा पदाधिकारी — ${BASE_TITLE}`,
+  },
+  {
+    tabId: 'advisory',
+    path: '/advisory',
+    title: `राज्य सल्लागार मंडळ — ${BASE_TITLE}`,
+    aliases: ['/advisory-board'],
+  },
+  {
+    tabId: 'news',
+    path: '/news',
+    title: `बातम्या व प्रसिद्धी — ${BASE_TITLE}`,
   },
   {
     tabId: 'privacy',
     path: '/privacy-policy',
     title: `Privacy & Disclaimer Policy — ${BASE_TITLE}`,
-    description:
-      'मराठा सेवा संघ महाराष्ट्र राज्य वेबसाईट व अ‍ॅपचे गोपनीयता धोरण, माहिती स्त्रोत आणि अस्वीकरण.',
     aliases: ['/privacy', '/disclaimer'],
   },
   {
@@ -204,10 +233,7 @@ function normalizePath(rawPath: string): string {
   return withLeadingSlash.replace(/\/+$/, '') || '/';
 }
 
-export function resolveTabFromLocation(
-  pathname?: string,
-  hash?: string
-): string {
+export function resolveTabFromLocation(pathname?: string, hash?: string): string {
   if (typeof window === 'undefined' && pathname === undefined && hash === undefined) {
     return 'home';
   }

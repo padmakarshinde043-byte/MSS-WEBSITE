@@ -21,12 +21,28 @@ const OFFICE_BEARER_ALIAS_TABS = new Set([
   'division_leadership',
   'district_leadership',
   'appointments',
+  'advisory',
 ]);
+
+const WINGS_ALIAS_TABS = new Set([
+  'wings_33',
+  'sambhaji_brigade',
+  'women_leadership',
+]);
+
+const GALLERY_ALIAS_TABS = new Set(['gallery', 'news']);
 
 export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPrefetchTab }) => {
   const scrollNavRef = useRef<HTMLDivElement | null>(null);
 
   const navItems = MAIN_NAV_PAGES;
+
+  const isNavItemActive = (itemId: string) => {
+    if (itemId === 'office_bearers') return OFFICE_BEARER_ALIAS_TABS.has(currentTab);
+    if (itemId === 'wings_33') return WINGS_ALIAS_TABS.has(currentTab);
+    if (itemId === 'gallery') return GALLERY_ALIAS_TABS.has(currentTab);
+    return currentTab === itemId;
+  };
 
   const handleNavClick = (id: string) => {
     setCurrentTab(id);
@@ -43,13 +59,13 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
   }, [currentTab]);
 
   return (
-    <header className="sticky top-0 z-50 mss-glass-header shadow-[0_6px_20px_-10px_rgba(190,24,93,0.18)]">
-      {/* Ornate Bowl-Rim Mosaic Trim Strip */}
-      <div className="h-[4px] sm:h-[4.5px] w-full mss-ornate-mosaic" />
+    <header className="sticky top-0 z-50 mss-glass-header border-b border-[#E2E8F0]">
+      {/* Heritage Saffron-Blue Top Accent Line */}
+      <div className="h-[3.5px] sm:h-[4px] w-full mss-ornate-mosaic" />
 
       {/* Main Identity Row */}
-      <div className="border-b border-[#F5CFC7]/80">
-        <div className="max-w-[1320px] mx-auto px-2 sm:px-5 lg:px-6 py-2.5 sm:py-3.5 md:py-4 flex items-center justify-between gap-2 sm:gap-3.5 md:gap-5">
+      <div className="border-b border-[#FED7AA]/70">
+        <div className="max-w-[1320px] mx-auto px-2 sm:px-5 lg:px-6 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Rajmata Jijau rectangular rounded portrait */}
           <div className="flex items-center shrink-0">
             <RoyalMedallionPortrait
@@ -61,18 +77,18 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
             />
           </div>
 
-          {/* Center: Bold Trustworthy Organization Lockup */}
+          {/* Center: Clean Authoritative Organization Lockup */}
           <button
             type="button"
             onClick={() => handleNavClick('home')}
-            className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-0.5 focus:outline-none group cursor-pointer"
+            className="flex-1 min-w-0 flex flex-col items-center justify-center text-center px-1 focus:outline-none group cursor-pointer"
           >
-            <span className="block font-serifDevanagari font-extrabold text-[19px] min-[370px]:text-[21px] min-[420px]:text-[24px] sm:text-[31px] md:text-[37px] lg:text-[41px] text-[#3A0E1E] group-hover:text-[#C2410C] transition-colors tracking-tight leading-[1.18] drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
+            <span className="block font-serifDevanagari font-extrabold text-[19px] min-[370px]:text-[21px] min-[420px]:text-[24px] sm:text-[30px] md:text-[35px] lg:text-[39px] text-[#1E293B] group-hover:text-[#C2410C] transition-colors tracking-tight leading-[1.16]">
               मराठा सेवा संघ महाराष्ट्र राज्य
             </span>
 
-            <span className="hidden sm:block text-xs sm:text-[14px] text-[#6B1D3A] font-bold tracking-wide leading-tight truncate max-w-full mt-1">
-              नोंदणी क्र. {ORG_DETAILS.registrationShort} · मुख्यालय: अकोला
+            <span className="hidden sm:block text-xs sm:text-[13.5px] text-[#475569] font-semibold tracking-wide leading-tight truncate max-w-full mt-1">
+              नोंदणी क्र. {ORG_DETAILS.registrationShort} · मुख्यालय: अकोला · जय जिजाऊ, जय शिवराय
             </span>
           </button>
 
@@ -96,27 +112,25 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
         </div>
       </div>
 
-      {/* Navigation Bar: Glossy Pearl-White Buttons with Saffron-Rose Trim */}
-      <div className="max-w-[1320px] mx-auto px-2 sm:px-4">
+      {/* Navigation Bar: All 12 Pages Directly Visible (Zero "More" Dropdown) */}
+      <div className="max-w-[1360px] mx-auto px-2 sm:px-4 bg-white/90">
         <nav
-          className="hidden lg:flex flex-nowrap items-center justify-center gap-1.5 xl:gap-2 py-2.5 overflow-x-auto no-scrollbar"
-          aria-label="मुख्य नेव्हिगेशन"
+          className="hidden lg:flex flex-wrap items-center justify-center gap-1.5 py-2"
+          aria-label="मुख्य नेव्हिगेशन — सर्व 12 पाने"
         >
           {navItems.map((item) => {
-            const isActive =
-              item.id === 'office_bearers'
-                ? OFFICE_BEARER_ALIAS_TABS.has(currentTab)
-                : currentTab === item.id;
+            const isActive = isNavItemActive(item.id);
             return (
               <button
                 key={item.id}
+                type="button"
                 onMouseEnter={() => onPrefetchTab?.(item.id)}
                 onFocus={() => onPrefetchTab?.(item.id)}
                 onClick={() => handleNavClick(item.id)}
-                className={`mhs-btn-press relative whitespace-nowrap shrink-0 text-[14.5px] xl:text-[15px] px-3.5 py-2 rounded-xl transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
+                className={`mhs-btn-press whitespace-nowrap shrink-0 text-[13.5px] xl:text-[14px] px-3 py-1.5 rounded-lg transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] ${
                   isActive
-                    ? 'bg-gradient-to-b from-[#FEF3C7] via-[#FED7AA] to-[#FB923C] text-[#3A0E1E] font-extrabold border-[#EA580C] shadow-[inset_0_1px_0_rgba(255,255,255,0.88),0_4px_12px_-3px_rgba(234,88,12,0.38)]'
-                    : 'bg-white/90 hover:bg-white text-[#4A1228] border-[#F5CFC7] hover:border-[#DB2777] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.98),0_2px_6px_-3px_rgba(190,24,93,0.14)]'
+                    ? 'bg-[#EA580C] text-white font-bold border-[#C2410C] shadow-xs'
+                    : 'bg-[#F8FAFC] hover:bg-[#FFF7ED] text-[#1E293B] hover:text-[#C2410C] border-[#E2E8F0] hover:border-[#FDBA74] font-semibold'
                 }`}
               >
                 {item.label}
@@ -125,28 +139,26 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
           })}
         </nav>
 
-        {/* Mobile Scrolling Sub-Nav */}
-        <div className="lg:hidden py-2">
+        {/* Mobile Scrolling Sub-Nav (All 12 Pages Accessible Directly) */}
+        <div className="lg:hidden py-1.5">
           <div
             ref={scrollNavRef}
-            className="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth px-0.5"
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth px-0.5"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {navItems.map((item) => {
-              const isActive =
-                item.id === 'office_bearers'
-                  ? OFFICE_BEARER_ALIAS_TABS.has(currentTab)
-                  : currentTab === item.id;
+              const isActive = isNavItemActive(item.id);
               return (
                 <button
                   key={item.id}
+                  type="button"
                   data-active={isActive ? 'true' : 'false'}
                   onTouchStart={() => onPrefetchTab?.(item.id)}
                   onClick={() => handleNavClick(item.id)}
-                  className={`mhs-btn-press shrink-0 text-[14px] px-3.5 py-1.5 rounded-xl transition-all whitespace-nowrap border ${
+                  className={`mhs-btn-press shrink-0 text-[13px] px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap border ${
                     isActive
-                      ? 'bg-gradient-to-b from-[#FEF3C7] via-[#FED7AA] to-[#FB923C] text-[#3A0E1E] font-extrabold border-[#EA580C] shadow-[inset_0_1px_0_rgba(255,255,255,0.88),0_4px_10px_-3px_rgba(234,88,12,0.35)]'
-                      : 'bg-white/90 text-[#4A1228] border-[#F5CFC7] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.98)]'
+                      ? 'bg-[#EA580C] text-white font-bold border-[#C2410C]'
+                      : 'bg-white text-[#1E293B] border-[#CBD5E1] font-semibold'
                   }`}
                 >
                   {item.label}
@@ -157,7 +169,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, setCurrentTab, onPre
         </div>
       </div>
 
-      {/* Ornate Mosaic + Fort Kangura Battlement Divider */}
+      {/* Heritage Mosaic + Fort Kangura Battlement Divider */}
       <KanguraBorderStrip />
     </header>
   );

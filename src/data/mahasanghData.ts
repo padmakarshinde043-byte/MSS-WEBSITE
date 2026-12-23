@@ -58,6 +58,7 @@ export interface MembershipApplication {
   education: string;
   professionalQualification?: string;
   professional: string;
+  preferredWing?: string;
   status: 'pending' | 'approved' | 'rejected';
   memberNumber?: string;
   createdAt: string;

@@ -78,9 +78,9 @@ export const AdvisoryBoardTab: React.FC = () => {
     return (
       <div
         key={(leader.id || leader.name) + (leader.region || '')}
-        className="mss-glossy-card rounded-2xl hover:border-[#DB2777] transition-all flex flex-col items-center p-2.5 sm:p-3.5 text-center group overflow-hidden"
+        className="mss-glossy-card rounded-2xl hover:border-[#EA580C] transition-all flex flex-col items-center p-2.5 sm:p-3.5 text-center group overflow-hidden"
       >
-        <div className="w-full h-36 sm:h-60 lg:h-64 bg-white flex items-center justify-center mb-2 sm:mb-3 rounded-xl overflow-hidden border border-[#F5CFC7] group-hover:border-[#DB2777] transition-colors relative shrink-0">
+        <div className="w-full h-36 sm:h-60 lg:h-64 bg-white flex items-center justify-center mb-2 sm:mb-3 rounded-xl overflow-hidden border border-[#E2E8F0] group-hover:border-[#EA580C] transition-colors relative shrink-0">
           {resolvedPhoto ? (
             <img
               src={resolvedPhoto}
@@ -89,22 +89,22 @@ export const AdvisoryBoardTab: React.FC = () => {
               className="w-full h-full object-cover object-top"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center text-[#7D4C5D] bg-[#FFF7F2]">
-              <ImageIcon className="w-8 h-8 sm:w-9 sm:h-9 opacity-45 text-[#BE185D]" />
-              <span className="text-xs sm:text-sm font-semibold mt-1 text-[#7D4C5D]">फोटो उपलब्ध नाही</span>
+            <div className="w-full h-full flex flex-col items-center justify-center text-[#64748B] bg-[#F8FAFC]">
+              <ImageIcon className="w-8 h-8 sm:w-9 sm:h-9 opacity-45 text-[#1E40AF]" />
+              <span className="text-xs sm:text-sm font-semibold mt-1 text-[#64748B]">फोटो उपलब्ध नाही</span>
             </div>
           )}
         </div>
 
         <div className="flex-1 w-full space-y-0.5 flex flex-col justify-center">
-          <h3 className="font-serifDevanagari text-[15px] sm:text-lg font-extrabold text-[#3A0E1E] leading-tight group-hover:text-[#BE185D] transition-colors">
+          <h3 className="font-serifDevanagari text-[15px] sm:text-lg font-extrabold text-[#1E293B] leading-tight group-hover:text-[#1E40AF] transition-colors">
             {leader.name}
           </h3>
-          <p className="text-[13px] sm:text-base font-bold text-[#BE185D] tracking-wide leading-tight">
+          <p className="text-[13px] sm:text-base font-bold text-[#1E40AF] tracking-wide leading-tight">
             {leader.role}
           </p>
           {leader.region && leader.region !== '.' && (
-            <p className="text-xs sm:text-sm font-medium text-[#7D4C5D] leading-tight">
+            <p className="text-xs sm:text-sm font-medium text-[#64748B] leading-tight">
               {leader.region}
             </p>
           )}
@@ -114,7 +114,7 @@ export const AdvisoryBoardTab: React.FC = () => {
   };
 
   return (
-    <div className="mss-theme-canvas pt-2.5 pb-5 sm:pt-5 sm:pb-12 text-[#3A0E1E]">
+    <div className="mss-theme-canvas pt-2.5 pb-5 sm:pt-5 sm:pb-12 text-[#1E293B]">
       {/* Page Header */}
       <div className="max-w-[1240px] mx-auto px-2 sm:px-6 mb-3 sm:mb-6">
         <div className="mss-sapphire-showcase rounded-2xl p-3.5 sm:p-6 relative overflow-hidden">
@@ -122,7 +122,7 @@ export const AdvisoryBoardTab: React.FC = () => {
           <span className="text-xs sm:text-sm uppercase tracking-widest font-extrabold text-[#C2410C] block mt-2">
             मार्गदर्शन व कायदेशीर सल्ला
           </span>
-          <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#3A0E1E] mt-0.5">
+          <h1 className="font-serifDevanagari text-xl sm:text-3xl font-extrabold text-[#1E293B] mt-0.5">
             राज्य सल्लागार मंडळ
           </h1>
         </div>
@@ -131,21 +131,21 @@ export const AdvisoryBoardTab: React.FC = () => {
       <div className="max-w-[1240px] mx-auto px-2 sm:px-6 space-y-3.5 sm:space-y-8">
         {/* 1. कायदेविषयक सल्लागार */}
         <section className="mss-glossy-card p-3 sm:p-8 rounded-2xl">
-          <div className="pb-2.5 mb-3 sm:pb-4 sm:mb-6 border-b border-[#F5CFC7] flex flex-wrap items-center justify-between gap-2">
+          <div className="pb-2.5 mb-3 sm:pb-4 sm:mb-6 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl mss-icon-blue flex items-center justify-center shrink-0">
                 <Scale className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-serifDevanagari text-lg sm:text-2xl font-extrabold text-[#3A0E1E]">
+                <h2 className="font-serifDevanagari text-lg sm:text-2xl font-extrabold text-[#1E293B]">
                   कायदेविषयक सल्लागार
                 </h2>
-                <p className="text-xs sm:text-sm text-[#7D4C5D]">
+                <p className="text-xs sm:text-sm text-[#64748B]">
                   मराठा सेवा संघ महाराष्ट्र राज्यचे कायदेशीर व संवैधानिक सल्लागार
                 </p>
               </div>
             </div>
-            <span className="text-xs sm:text-sm font-bold text-[#BE185D] bg-[#FDF2F8] border border-[#F9A8D4] px-3 py-1 rounded-lg tabular-nums">
+            <span className="text-xs sm:text-sm font-bold text-[#1E40AF] bg-[#EFF6FF] border border-[#BFDBFE] px-3 py-1 rounded-lg tabular-nums">
               एकूण: {legalAdvisors.length}
             </span>
           </div>
@@ -155,7 +155,7 @@ export const AdvisoryBoardTab: React.FC = () => {
               {legalAdvisors.map((leader) => renderPersonCard(leader))}
             </div>
           ) : (
-            <div className="py-6 sm:py-10 text-center text-[#7D4C5D] text-sm sm:text-base mss-glossy-blue rounded-xl border border-dashed border-[#F5CFC7]">
+            <div className="py-6 sm:py-10 text-center text-[#64748B] text-sm sm:text-base mss-glossy-blue rounded-xl border border-dashed border-[#E2E8F0]">
               कायदेविषयक सल्लागार माहिती अद्ययावत केली जात आहे.
             </div>
           )}
@@ -165,16 +165,16 @@ export const AdvisoryBoardTab: React.FC = () => {
 
         {/* 2. राज्य सल्लागार */}
         <section className="mss-glossy-card p-3 sm:p-8 rounded-2xl">
-          <div className="pb-2.5 mb-3 sm:pb-4 sm:mb-6 border-b border-[#F5CFC7] flex flex-wrap items-center justify-between gap-2">
+          <div className="pb-2.5 mb-3 sm:pb-4 sm:mb-6 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl mss-icon-amber flex items-center justify-center shrink-0">
                 <Compass className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-serifDevanagari text-lg sm:text-2xl font-extrabold text-[#3A0E1E]">
+                <h2 className="font-serifDevanagari text-lg sm:text-2xl font-extrabold text-[#1E293B]">
                   राज्य सल्लागार
                 </h2>
-                <p className="text-xs sm:text-sm text-[#7D4C5D]">
+                <p className="text-xs sm:text-sm text-[#64748B]">
                   मराठा सेवा संघ महाराष्ट्र राज्यचे सन्माननीय मार्गदर्शक व राज्य सल्लागार
                 </p>
               </div>

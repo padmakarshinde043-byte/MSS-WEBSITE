@@ -6,15 +6,17 @@ export interface NavPageItem {
 }
 
 export const MAIN_NAV_PAGES: readonly NavPageItem[] = [
-  { id: 'home', label: 'मुख्यपृष्ठ' },
-  { id: 'about', label: 'आमच्याबद्दल' },
+  { id: 'home', label: 'मुख्य पृष्ठ' },
+  { id: 'about', label: 'आमच्याविषयी' },
   { id: 'founder_profile', label: 'संस्थापक' },
-  { id: 'office_bearers', label: 'सर्व पदाधिकारी' },
-  { id: 'sambhaji_brigade', label: 'संभाजी ब्रिगेड' },
-  { id: 'women_leadership', label: 'जिजाऊ ब्रिगेड' },
-  { id: 'advisory', label: 'राज्य सल्लागार मंडळ' },
-  { id: 'news', label: 'बातम्या' },
-  { id: 'membership', label: 'सदस्यत्व नोंदणी' },
+  { id: 'office_bearers', label: 'पदाधिकारी' },
+  { id: 'ideology_shivdharma', label: 'विचारधारा व शिवधर्म' },
+  { id: 'wings_33', label: '33 कक्ष' },
+  { id: 'initiatives', label: 'प्रमुख उपक्रम व प्रकल्प' },
+  { id: 'publications', label: 'प्रकाशन व साहित्य' },
+  { id: 'membership', label: 'सभासद नोंदणी' },
+  { id: 'gallery', label: 'गॅलरी' },
+  { id: 'blog', label: 'ब्लॉग व लेख' },
   { id: 'contact', label: 'संपर्क' },
 ] as const;
 
@@ -35,9 +37,14 @@ export function getAdjacentPages(currentTab: string): AdjacentPagesResult {
     normalized === 'leadership' ||
     normalized === 'division_leadership' ||
     normalized === 'district_leadership' ||
-    normalized === 'appointments'
+    normalized === 'appointments' ||
+    normalized === 'advisory'
       ? 'office_bearers'
-      : normalized;
+      : normalized === 'sambhaji_brigade' || normalized === 'women_leadership'
+        ? 'wings_33'
+        : normalized === 'news'
+          ? 'gallery'
+          : normalized;
 
   const totalPages = MAIN_NAV_PAGES.length;
 
